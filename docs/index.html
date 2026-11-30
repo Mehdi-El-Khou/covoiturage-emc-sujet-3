@@ -1,15 +1,42 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://curriculum-selecting-potential-lonely.trycloudflare.com/">
-  <title>Covoiturage EMC - redirection</title>
-  <script>location.replace("https://curriculum-selecting-potential-lonely.trycloudflare.com/");</script>
+  <title>Covoiturage EMC — PFE Challenge</title>
+  <style>
+    :root { --green:#0f6b52; --ink:#14201b; --muted:#5b6b63; --bg:#f4f7f5; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background:linear-gradient(160deg,#e8f3ee,#f7f5ef 45%,#fff); min-height:100vh; }
+    .wrap { max-width:720px; margin:0 auto; padding:4rem 1.5rem 3rem; }
+    .eyebrow { display:inline-block; font-family:system-ui,sans-serif; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--green); background:#fff; border:1px solid #cfe3da; border-radius:999px; padding:.35rem .75rem; }
+    h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.15; margin:.9rem 0 .5rem; }
+    p { font-size:1.05rem; line-height:1.55; color:var(--muted); }
+    .actions { display:flex; flex-wrap:wrap; gap:.75rem; margin:2rem 0 1.5rem; }
+    a.btn { font-family:system-ui,sans-serif; text-decoration:none; border-radius:.7rem; padding:.85rem 1.15rem; font-weight:600; }
+    a.primary { background:var(--green); color:#fff; }
+    a.ghost { background:#fff; color:var(--ink); border:1px solid #d5ddd8; }
+    ul { padding-left:1.1rem; color:var(--muted); }
+    li { margin:.35rem 0; }
+    footer { margin-top:2.5rem; font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); }
+  </style>
 </head>
-<body style="font-family:system-ui,sans-serif;max-width:560px;margin:4rem auto;padding:0 1rem">
-  <p>Redirection vers la plateforme&hellip; <a href="https://curriculum-selecting-potential-lonely.trycloudflare.com/">Ouvrir le site</a></p>
-  <p style="color:#666;font-size:.9rem">Si le site ne répond pas : <a href="vitrine.html">présentation du projet</a> ·
-  <a href="https://github.com/Mehdi-El-Khou/covoiturage-emc-sujet-3">code GitHub</a></p>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">PFE Challenge EMC · Sujet 3</span>
+    <h1>Covoiturage régional entre les villes du Maroc</h1>
+    <p>Application Symfony&nbsp;7.4 : trajets à étapes, places par segment, OSRM/Nominatim, suggestion de prix ML, vision photos, Docker.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Mehdi-El-Khou/covoiturage-emc-sujet-3">Voir le code sur GitHub</a>
+      <a class="btn ghost" href="https://mehdi-el-khou.github.io/#projets">Voir sur mon portfolio</a>
+      <a class="btn ghost" href="https://github.com/Mehdi-El-Khou/covoiturage-emc-sujet-3/blob/master/INSTALL.md">INSTALL.md</a>
+    </div>
+    <ul>
+      <li>Niveaux 1→5 du challenge</li>
+      <li>Docs : MODELE.md, DECISIONS.md, note conceptuelle</li>
+      <li>Lancement : <code>docker compose up --build -d</code> → :8080</li>
+    </ul>
+    <footer>GitHub Pages sert cette vitrine statique. L’app PHP/MySQL tourne en local ou via Docker (Pages ne exécute pas Symfony).</footer>
+  </main>
 </body>
 </html>

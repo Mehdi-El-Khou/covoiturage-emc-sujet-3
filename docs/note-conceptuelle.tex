@@ -19,7 +19,7 @@
 \begin{center}
 {\LARGE\bfseries Note conceptuelle}\\[0.25em]
 {\large PFE Challenge EMC --- Sujet~3 : covoiturage régional}\\[0.15em]
-{\normalsize Mehdi \hfill 2~décembre~2026}
+{\normalsize Mehdi \hfill 1~décembre~2026}
 \end{center}
 \vspace{-0.4em}
 \hrule
@@ -48,7 +48,11 @@ Modèle et fixtures $\rightarrow$ règles + tests PHPUnit $\rightarrow$ produit 
 L'IA (assistant de code) a accéléré le boilerplate, les tests et le debug, mais les règles métier, les refus (ex.\ vérification e-mail au registre) et la validation manuelle restent les miens. Dans le produit, l'IA sert aussi de \emph{fonctionnalité} : suggestion de prix (scikit-learn) et contrôle photos (YOLOv8 + EasyOCR), toujours avec repli si le service est éteint.
 
 \section*{Avec une semaine de plus}
-Vérification d'e-mail à l'inscription ; IA de reconnaissance faciale pour croiser le visage de la photo de profil avec la CNIE (et, côté véhicule, renforcer le lien plaque~/~carte grise) ; back-office admin ; réentraînement du modèle de prix sur de vrais trajets ; édition contrôlée des trajets sans réservation ; notifications d'annulation.
+\begin{itemize}
+  \item \textbf{Confiance \& identité :} vérification d'e-mail à l'inscription ; matching facial photo de profil $\leftrightarrow$ CNIE ; contrôle plus strict plaque $\leftrightarrow$ carte grise (modèle dédié, pas seulement OCR générique).
+  \item \textbf{Produit :} back-office admin (modération trajets~/~avis) ; édition contrôlée d'un trajet \emph{sans} réservation ; notifications (annulation, rappel départ).
+  \item \textbf{Data / ML :} réentraîner le prix sur de vrais tronçons réservés ; mesurer précision vision sur un jeu de photos marocaines annotées.
+\end{itemize}
 
 \vspace{0.4em}
 \hrule

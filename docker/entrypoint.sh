@@ -30,10 +30,11 @@ USER_COUNT=$(php -r '
 ')
 if [ "$USER_COUNT" = "0" ]; then
   echo "[entrypoint] Chargement des fixtures de démonstration…"
-  php bin/console doctrine:fixtures:load --no-interaction
+  php bin/console doctrine:fixtures:load --no-interaction || echo "[entrypoint] Fixtures ignorées (erreur)."
 fi
 
 php bin/console cache:clear --no-warmup || true
 php bin/console cache:warmup || true
 
+echo "[entrypoint] Apache prêt sur le port 80."
 exec "$@"

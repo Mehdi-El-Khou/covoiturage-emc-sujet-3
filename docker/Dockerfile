@@ -18,14 +18,14 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
 WORKDIR /var/www/html
 
 COPY composer.json composer.lock symfony.lock ./
-RUN composer install --no-dev --prefer-dist --no-scripts --no-interaction --no-progress || \
-    composer install --prefer-dist --no-scripts --no-interaction --no-progress
+# Dépendances complètes (fixtures de démo nécessaires au premier boot Docker).
+RUN composer install --prefer-dist --no-scripts --no-interaction --no-progress
 
 COPY . .
 RUN mkdir -p var/cache var/log public/uploads \
     && composer dump-autoload --optimize \
-    && php bin/console assets:install public --no-interaction || true \
-    && php bin/console asset-map:compile --no-interaction || true \
+    && APP_ENV=prod APP_DEBUG=0 APP_SECRET=build php bin/console assets:install public --no-interaction || true \
+    && APP_ENV=prod APP_DEBUG=0 APP_SECRET=build php bin/console asset-map:compile --no-interaction || true \
     && chown -R www-data:www-data var public/uploads
 
 COPY docker/entrypoint.sh /entrypoint.sh

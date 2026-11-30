@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ app_brand }} — {{ 'app.tagline'|trans }}{% endblock %}
+
+{# Page vitrine : elle présente le service. Les fonctionnalités (recherche,
+   réservation, espace conducteur) ne sont accessibles qu'une fois connecté. #}
+{% block body %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">{{ icon('route', 'icon-sm') }}{{ 'home.eyebrow'|trans }}</p>
+            <h1>{{ 'home.headline'|trans }}</h1>
+            <p class="hero-lead">{{ 'home.subtitle'|trans }}</p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" href="{{ path('app_register') }}">{{ 'home.cta_register'|trans }}{{ icon('arrow', 'icon-sm flip') }}</a>
+                <a class="btn btn-ghost btn-lg" href="{{ path('app_login') }}">{{ 'home.cta_login'|trans }}</a>
+            </div>
+        </div>
+
+        <div class="hero-map">
+            {% if map_routes is not empty %}
+                {{ include('_partials/trips_map.html.twig', {
+                    map_routes: map_routes,
+                    compact: true,
+                    guest: true,
+                    click_hint: 'home.map_book',
+                }) }}
+            {% else %}
+                <div class="hero-map-empty">
+                    <p>{{ 'home.map_empty'|trans }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-head section-head-center">
+            <div>
+                <h2>{{ 'home.features_title'|trans }}</h2>
+                <p>{{ 'home.features_subtitle'|trans }}</p>
+            </div>
+        </div>
+
+        <ul class="features">
+            {% for name, icon_name in {price: 'wallet', seats: 'seat', safe: 'shield', cancel: 'clock', reviews: 'star', lang: 'globe'} %}
+                <li class="feature">
+                    <span class="step-icon">{{ icon(icon_name) }}</span>
+                    <h3>{{ ('home.feature_' ~ name ~ '_title')|trans }}</h3>
+                    <p>{{ ('home.feature_' ~ name ~ '_text')|trans }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="section section-tint" id="modes">
+    <div class="container">
+        <div class="section-head section-head-center">
+            <div>
+                <h2>{{ 'home.modes_title'|trans }}</h2>
+                <p>{{ 'home.modes_subtitle'|trans }}</p>
+            </div>
+        </div>
+
+        <div class="audiences">
+            {% for audience, icon_name in {passenger: 'user', driver: 'car'} %}
+                <article class="audience audience-{{ audience }}">
+                    <div class="audience-head">
+                        <span class="audience-icon">{{ icon(icon_name) }}</span>
+                        <div>
+                            <h3>{{ ('home.' ~ audience ~ '_title')|trans }}</h3>
+                            <p>{{ ('home.' ~ audience ~ '_text')|trans }}</p>
+                        </div>
+                    </div>
+                    <ul class="check-list">
+                        {% for i in 1..4 %}
+                            <li>{{ icon('check', 'icon-sm') }}<span>{{ ('home.' ~ audience ~ '_point' ~ i)|trans }}</span></li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" id="cta">
+    <div class="container">
+        <div class="cta">
+            <div>
+                <h2>{{ 'home.cta_title'|trans }}</h2>
+                <p>{{ 'home.cta_text'|trans }}</p>
+            </div>
+            <div class="cta-actions">
+                <a class="btn btn-light btn-lg" href="{{ path('app_register') }}">{{ 'home.cta_register'|trans }}</a>
+                <a class="btn btn-outline-light btn-lg" href="{{ path('app_login') }}">{{ 'home.cta_login'|trans }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

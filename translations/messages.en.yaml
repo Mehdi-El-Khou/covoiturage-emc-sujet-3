@@ -1,0 +1,445 @@
+app:
+  name: EMC Carpooling
+  tagline: Travel between Moroccan cities — and pay only for the part of the ride you take.
+
+common:
+  price: '%amount% MAD'
+  back: Back
+  cancel: Cancel
+  keep: Keep
+
+nav:
+  skip: Skip to content
+  menu: Menu
+  features: Why us
+  modes: Who it's for
+  how: How it works
+  search: Rides
+  bookings: Bookings
+  my_trips: Dashboard
+  publish: Publish
+  vehicles: Vehicles
+  language: Language
+  account: My account
+  public_profile: Public profile
+  driver_space: Driver area
+  login: Log in
+  register: Sign up
+  logout: Log out
+
+mode:
+  label: Mode
+  passenger: Passenger
+  driver: Driver
+
+footer:
+  simulated: Academic demo — payments are simulated; nothing is charged.
+
+date:
+  format:
+    short: '%weekday% %day% %month%'
+    long: '%weekday% %day% %month% %year%'
+  duration:
+    minutes: '%minutes% min'
+    hours: '%hours% h %minutes%'
+  weekday:
+    1: Monday
+    2: Tuesday
+    3: Wednesday
+    4: Thursday
+    5: Friday
+    6: Saturday
+    7: Sunday
+  weekday_short:
+    1: Mon
+    2: Tue
+    3: Wed
+    4: Thu
+    5: Fri
+    6: Sat
+    7: Sun
+  month:
+    1: January
+    2: February
+    3: March
+    4: April
+    5: May
+    6: June
+    7: July
+    8: August
+    9: September
+    10: October
+    11: November
+    12: December
+  month_short:
+    1: Jan
+    2: Feb
+    3: Mar
+    4: Apr
+    5: May
+    6: Jun
+    7: Jul
+    8: Aug
+    9: Sep
+    10: Oct
+    11: Nov
+    12: Dec
+
+home:
+  eyebrow: Across Moroccan cities
+  headline: Get in where you need. Pay only for the road you take.
+  subtitle: Travel with peace of mind. Clear rules, verified reviews and secure booking for every part of your journey.
+  map_empty: Published rides will appear here on the map.
+  map_book: Book
+  map_guest_notice: To book this seat, log in or create an account.
+  map_help: Hover a ride to preview it, click to open booking.
+  map_title: The map of rides across Morocco
+  map_subtitle: '%count% cities covered — the lines show rides published right now.'
+  map_legend_cities: '%count% cities'
+  map_legend_routes: '%count% upcoming rides'
+  map_note: Hover a city or a line to see the route. Booking starts after you log in.
+  map_price: '%amount% MAD'
+  map_seats: '%count% seats left'
+  demo:
+    badge: On the road
+    seat: 1 seat
+    city_a: Agadir
+    city_b: Essaouira
+    city_c: Marrakech
+    passenger_a: Salma
+    passenger_b: Youssef
+    caption: One seat, two travellers. Salma gets out in Essaouira — Youssef takes over to Marrakech.
+  cta_register: Create my account
+  cta_login: I already have an account
+  features_title: Built for the road, not for the fine print
+  features_subtitle: Clear rules, written for real travellers.
+  feature_price_title: You only pay for your portion
+  feature_price_text: Every stretch has its own price. Agadir–Essaouira is not the same fare as Essaouira–Marrakech — and that is fair.
+  feature_seats_title: Seats free up at the right stop
+  feature_seats_text: When a passenger gets out, their seat becomes available for someone joining further along.
+  feature_safe_title: One seat, one traveller
+  feature_safe_text: The same seat cannot be booked twice on the same stretch — even if two people click at the same time.
+  feature_cancel_title: Cancellation, explained upfront
+  feature_cancel_text: Full refund up to 24 hours before departure, 50% between 24 and 2 hours, none after that. If the driver cancels, everyone is refunded.
+  feature_reviews_title: Reviews after the ride, not before
+  feature_reviews_text: Only people who actually travelled together can rate each other — once, after arrival.
+  feature_lang_title: French, English, and Arabic
+  feature_lang_text: Switch language whenever you like. In Arabic, the whole interface reads naturally from right to left.
+  modes_title: One account. Two ways to hit the road.
+  modes_subtitle: Switch from passenger to driver in one click — without starting over.
+  passenger_title: I am travelling
+  passenger_text: Find a ride, book your seat, and follow your booking until you arrive.
+  passenger_point1: Search by departure city, arrival city and date
+  passenger_point2: Book one or more seats on the portion that suits you
+  passenger_point3: Check your bookings and cancel if your plans change
+  passenger_point4: Leave a review for the driver after the ride
+  driver_title: I am driving
+  driver_text: Offer your empty seats, set your prices, and keep track of your passengers.
+  driver_point1: Add your vehicle, with a photo
+  driver_point2: Publish your stops and the price of each portion
+  driver_point3: Follow free seats and your expected earnings
+  driver_point4: Rate your passengers once the ride is done
+  how_title: Three steps to get going
+  how_subtitle: Easy to understand. Quick to start.
+  step1_title: Create your account
+  step1_text: Signing up is free. One profile is enough to travel and to drive.
+  step2_title: Choose your role
+  step2_text: As a passenger, you look for a seat. As a driver, you offer one.
+  step3_title: Travel, then leave a review
+  step3_text: After arrival, each person can rate the other. Those reviews help the next travellers choose with confidence.
+  cta_title: Ready to hit the road?
+  cta_text: Create your account to search for a ride, book a seat, or publish your own.
+
+map:
+  title: Trip map
+  title_trip: Trip on the map
+  subtitle_search: '%count% rides shown — click a line to see times and stops.'
+  subtitle_trip: Every stop with its passing time.
+  legend_routes: '%count% rides'
+  price: '%amount% MAD'
+  seats: '%count% seats left'
+  duration: '%minutes% min'
+  click_hint: View ride
+  help: Hover a city for the time. Click a line for the full detail.
+
+search:
+  title: Find a ride
+  from: From
+  to: To
+  date: Date
+  seats: Seats
+  submit: Search
+  any_city: Any city
+  all_upcoming: All upcoming departures
+  results: '{0} No rides found|{1} 1 ride found|]1,Inf[ %count% rides found'
+  empty_title: No ride matches your search
+  empty_text: Try another date, or clear the destination to see every departure.
+  reset: See all rides
+
+trip:
+  direct: Direct
+  stops_count: '{0} Direct|{1} 1 stop|]1,Inf[ %count% stops'
+  partial: Part of the ride
+  per_seat: per seat
+  seats_left: '{0} Full|{1} 1 seat left|]1,Inf[ %count% seats left'
+  full: Full
+  departure: Departure
+  arrival: Arrival
+  back_to_search: Back to search
+  itinerary: Itinerary
+  itinerary_help: Each leg has its own price and number of free seats. The selected leg is highlighted.
+  driver: Driver
+  vehicle: Vehicle
+  seats_offered: Seats offered
+  description: A word from the driver
+  status:
+    published: Published
+    in_progress: In progress
+    finished: Completed
+    departed: Already departed
+    cancelled: Cancelled
+  error:
+    not_yours: This ride is not yours.
+    already_cancelled: This ride is already cancelled.
+    already_departed: This ride has already departed and can no longer be cancelled.
+    already_finished: This ride is already finished.
+
+booking:
+  title: My bookings
+  subtitle: Your booked seats, upcoming and past.
+  upcoming: Upcoming
+  past: History
+  empty_title: No upcoming bookings
+  empty_text: Search for a ride and book your leg in a few seconds.
+  box_title: Book
+  box_cancelled: This ride was cancelled by the driver.
+  box_owner: This is your own ride. You cannot book it yourself.
+  box_manage: Manage this ride
+  box_departed: This ride has already departed and can no longer be booked.
+  from: I get in at
+  to: I get out at
+  seats: Number of seats
+  portion: Leg
+  price_per_seat: Price per seat
+  seats_available: Free seats
+  total: Total to pay
+  portion_full: There are no seats left on this leg. Try another one.
+  submit: Book and pay
+  simulated_payment: Simulated payment — no card details are requested.
+  login_to_book: Log in to book
+  view_trip: View ride
+  cancel: Cancel
+  cancel_confirm_title: Cancel this booking?
+  cancel_confirm: 'You will be refunded %percent%% of the amount.'
+  cancel_confirm_ok: Confirm cancellation
+  refund_now: 'If you cancel now, you are refunded %percent%%.'
+  refunded: 'Refunded: %amount%'
+  seats_count: '{0} 0 seats|{1} 1 seat|]1,Inf[ %count% seats'
+  status:
+    confirmed: Confirmed
+    completed: Completed
+    cancelled_passenger: Cancelled by you
+    cancelled_driver: Cancelled by the driver
+  error:
+    trip_not_found: This ride does not exist.
+    trip_cancelled: This ride has been cancelled.
+    own_trip: You cannot book your own ride.
+    invalid_portion: This leg is not valid.
+    departed: The vehicle has already passed this stop.
+    invalid_seats: The number of seats requested is not valid.
+    not_enough_seats: 'Only %available% seat(s) left on this leg.'
+    not_yours: This booking is not yours.
+    already_cancelled: This booking is already cancelled.
+    too_late_to_cancel: The ride has started, it is too late to cancel.
+
+review:
+  title: Leave a review
+  leave: Leave a review
+  yours: Your rating
+  submit: Publish my review
+  error:
+    not_allowed: A review can be left only once, and only after a completed ride.
+
+driver:
+  title: Driver area
+  subtitle: Your published rides, your passengers and your earnings.
+  no_vehicle: Add a vehicle first to be able to offer a ride.
+  stat_upcoming: Upcoming rides
+  stat_seats: Seats booked
+  stat_revenue: Expected earnings
+  stat_rating: '{0} No reviews yet|{1} Average rating · 1 review|]1,Inf[ Average rating · %count% reviews'
+  upcoming: Upcoming
+  past: History
+  empty_title: No upcoming rides
+  empty_text: Publish your next ride with its stops.
+  booked_seats: '{0} No seats booked|{1} 1 seat booked|]1,Inf[ %count% seats booked'
+  new_title: Offer a ride
+  new_subtitle: Describe your route stop by stop. Passengers will be able to book any leg of it.
+  section_vehicle: Vehicle and seats
+  section_stops: Itinerary
+  section_stops_help: Add the stops in travel order. For each stop, give the price per seat from the previous stop.
+  section_details: Information for passengers
+  stop: Stop
+  add_stop: Add a stop
+  remove_stop: Remove this stop
+  suggest_label: Suggested price
+  suggest_range: 'between %low% and %high% MAD'
+  suggest_apply: Apply
+  suggest_applied: Applied
+  suggest_distance: '≈ %km% km'
+  suggest_source_model: calculated by our model
+  suggest_source_estimate: estimate based on distance
+  publish_submit: Publish the ride
+  public_page: View public page
+  cancel_trip: Cancel the ride
+  cancel_confirm_title: Cancel this ride?
+  cancel_confirm: Every passenger will be refunded in full.
+  cancel_confirm_ok: Confirm cancellation
+  start_trip: Confirm departure
+  start_confirm_title: Confirm departure?
+  start_confirm: Passengers will no longer be able to cancel. The ride becomes in progress.
+  start_confirm_ok: Start
+  finish_trip: Confirm arrival
+  finish_confirm_title: Confirm arrival?
+  finish_confirm: The ride will be marked as completed. Reviews open.
+  finish_confirm_ok: Finish
+  itinerary_help: Seats still free on each leg.
+  passengers: Passengers
+  no_passengers: No bookings yet.
+  booking_status:
+    cancelled_passenger: Cancelled by the passenger
+    cancelled_driver: Cancelled with the ride
+
+vehicle:
+  title: My vehicles
+  subtitle: The vehicles you offer rides with.
+  add: Add a vehicle
+  add_submit: Save vehicle
+  empty_title: No vehicle yet
+  empty_text: Add your vehicle to publish your first ride.
+  seats: '{0} 0 passenger seats|{1} 1 passenger seat|]1,Inf[ %count% passenger seats'
+  delete: Delete this vehicle
+  delete_confirm_title: Delete this vehicle?
+  delete_confirm: This cannot be undone. Already published rides are not affected.
+  delete_confirm_ok: Delete
+  photo_front: Front
+  photo_rear: Rear
+  registration_card: Registration card
+  card_photos_ok: front / back provided
+  ai_help: Vehicle photos (front/rear) and registration card (front/back) are checked automatically.
+  ai:
+    not_a_car: The front photo does not show a car. Upload a real vehicle photo.
+    rear_not_a_car: The rear photo does not show a car.
+    brand_mismatch: The car in the photo does not match the make / model you entered.
+    plate_mismatch: The plate visible in the photo does not match the plate you entered. Please resubmit a clear rear photo.
+    plate_unreadable: The plate is not readable on the rear photo. Please resubmit a sharper, better-framed image.
+    plate_card_mismatch: The plate you entered does not match the one read on the registration card. Please resubmit clearer photos.
+    card_plate_unreadable: The plate is not readable on the registration card. Please resubmit sharper recto/verso photos.
+    card_unreadable: The registration-card photos are unreadable or do not look like a registration card. Please resubmit them.
+    front_unreadable: The front photo is unreadable or too small. Please resubmit a better image.
+    rear_unreadable: The rear photo is unreadable or too small. Please resubmit a better image.
+    rejected: The vehicle photos were rejected by the automatic check.
+    offline_warning: 'Partial AI check — install ultralytics+easyocr (or set OPENAI_API_KEY) for car / plate detection.'
+    service_unavailable: The photo-check service is unavailable. Try again later.
+
+account:
+  title: My account
+  subtitle: Update your photo and details. They are visible to the people you travel with.
+  section_identity: Identity
+  section_identity_help: Your name and phone number, as they appear on your rides.
+  section_national_id: National ID card
+  section_national_id_help: Add the front and back. These photos stay private on your account.
+  section_license: Driving licence
+  section_license_help: Add the front and back of your licence. These photos stay private on your account.
+  section_about: About you
+  section_about_help: A few words to reassure your travel companions.
+  save: Save changes
+
+profile:
+  no_rating: New member
+  reviews_count: '{0} No reviews|{1} 1 review|]1,Inf[ %count% reviews'
+  trips_done: '{0} no completed rides|{1} 1 completed ride|]1,Inf[ %count% completed rides'
+  member_since: 'Member since %date%'
+  stat_driver: Rides as a driver
+  stat_passenger: Rides as a passenger
+  stat_cancelled: Cancelled rides
+  reviews: Reviews received
+  no_reviews_title: No reviews yet
+  no_reviews_text: Reviews appear here after each completed ride.
+
+auth:
+  login_title: Log in
+  login_subtitle: Access your rides and bookings.
+  login_submit: Log in
+  no_account: No account yet?
+  create_account: Sign up
+  have_account: Already have an account?
+  register_title: Create an account
+  register_subtitle: Sign up to travel or to offer your seats.
+  register_submit: Create my account
+  demo_title: Demo accounts
+  demo_password: 'Password:'
+
+form:
+  email: Email address
+  password: Password
+  password_help: At least 8 characters.
+  password_confirm: Confirm password
+  first_name: First name
+  last_name: Last name
+  phone: Phone (optional)
+  bio: About you
+  bio_help: A few words to introduce yourself to your travel companions.
+  profile_photo: Profile photo
+  profile_photo_help: JPEG, PNG or WebP — 3 MB max. Optional.
+  national_id_recto: National ID — front
+  national_id_recto_help: Front photo. JPEG, PNG or WebP — 3 MB max. Optional.
+  national_id_verso: National ID — back
+  national_id_verso_help: Back photo. JPEG, PNG or WebP — 3 MB max. Optional.
+  license_photo_recto: Licence — front
+  license_photo_recto_help: Front photo. JPEG, PNG or WebP — 3 MB max. Optional.
+  license_photo_verso: Licence — back
+  license_photo_verso_help: Back photo. JPEG, PNG or WebP — 3 MB max. Optional.
+  vehicle_brand: Make
+  vehicle_model: Model
+  vehicle_color: Colour (optional)
+  vehicle_plate: Licence plate
+  vehicle_seats: Passenger seats
+  vehicle_seats_help: Number of passengers the vehicle can carry, not counting the driver.
+  vehicle_photo: Vehicle photo
+  vehicle_photo_help: JPEG, PNG or WebP — 3 MB max. Required.
+  vehicle_photo_front: Front photo of the vehicle
+  vehicle_photo_front_help: Front view. JPEG, PNG or WebP — 3 MB max. Checked by AI.
+  vehicle_photo_rear: Rear photo of the vehicle
+  vehicle_photo_rear_help: Rear view (plate visible if possible). JPEG, PNG or WebP — 3 MB max.
+  vehicle_card_recto: Registration card — front
+  vehicle_card_recto_help: Front photo. JPEG, PNG or WebP — 3 MB max. Required.
+  vehicle_card_verso: Registration card — back
+  vehicle_card_verso_help: Back photo. JPEG, PNG or WebP — 3 MB max. Required.
+  trip_vehicle: Vehicle
+  trip_seats: Seats offered
+  trip_seats_help: Cannot exceed the number of seats of the vehicle.
+  trip_description: Message to passengers (optional)
+  trip_description_help: Meeting point, luggage allowed, planned breaks…
+  stop_city: City
+  stop_city_placeholder: Choose a city
+  stop_time: Date and time
+  stop_price: Price from the previous stop (MAD)
+  review_rating: Your rating
+  review_comment: Your comment (optional)
+
+flash:
+  registered: Welcome! Your account has been created.
+  invalid_token: Your session has expired. Reload the page and try again.
+  booked: Booking confirmed. The payment was simulated.
+  booking_cancelled: Your booking has been cancelled.
+  review_saved: Thank you, your review is published.
+  vehicle_needed: Add a vehicle before offering a ride.
+  vehicle_added: Vehicle added.
+  vehicle_deleted: Vehicle deleted.
+  vehicle_in_use: This vehicle is used by one of your rides and cannot be deleted.
+  trip_published: Your ride is published.
+  trip_started: Departure confirmed. Safe travels!
+  trip_finished: Arrival confirmed. You can rate your passengers.
+  trip_cancelled: Ride cancelled. Passengers have been refunded.
+  profile_saved: Your profile has been saved.

@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+joblib>=1.3
+openai>=1.40
+Pillow>=10.0
+# 2e modèle (vision locale) — détection véhicule + OCR plaque / carte grise
+ultralytics>=8.3
+easyocr>=1.7
+opencv-python-headless>=4.8

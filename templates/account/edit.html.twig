@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container container-narrow">
+        <header class="page-head">
+            <div>
+                <h1>{{ 'account.title'|trans }}</h1>
+                <p>{{ 'account.subtitle'|trans }}</p>
+            </div>
+        </header>
+
+        {{ form_start(form, {attr: {class: 'form account-form'}}) }}
+            {{ form_errors(form) }}
+
+            <div class="account-hero">
+                <div class="account-hero-photo">
+                    {{ include('_partials/avatar.html.twig', {user: app.user, size: 'xl'}) }}
+                    <div class="account-photo-field">
+                        {{ form_label(form.photoFile) }}
+                        {{ form_widget(form.photoFile, {attr: {
+                            'aria-label': 'form.profile_photo'|trans,
+                            title: 'form.profile_photo'|trans,
+                        }}) }}
+                        {{ form_help(form.photoFile) }}
+                        {{ form_errors(form.photoFile) }}
+                    </div>
+                </div>
+                <div class="account-hero-meta">
+                    <p class="account-hero-name">{{ app.user.fullName }}</p>
+                    <p class="account-hero-email" dir="ltr">{{ app.user.email }}</p>
+                    <a class="btn btn-ghost btn-sm" href="{{ path('app_profile_show', {id: app.user.id}) }}">{{ 'nav.public_profile'|trans }}</a>
+                </div>
+            </div>
+
+            <div class="account-section">
+                <h2>{{ 'account.section_identity'|trans }}</h2>
+                <p class="account-section-lead">{{ 'account.section_identity_help'|trans }}</p>
+                <div class="field-pair">
+                    {{ form_row(form.firstName) }}
+                    {{ form_row(form.lastName) }}
+                </div>
+                {{ form_row(form.phone) }}
+            </div>
+
+            <div class="account-section">
+                <h2>{{ 'account.section_national_id'|trans }}</h2>
+                <p class="account-section-lead">{{ 'account.section_national_id_help'|trans }}</p>
+                {% if app.user.nationalIdRectoPath or app.user.nationalIdVersoPath %}
+                    <div class="account-doc-previews">
+                        {% if app.user.nationalIdRectoPath %}
+                            <img src="{{ app.user.nationalIdRectoPath }}" alt="{{ 'form.national_id_recto'|trans }}" width="180" height="110" loading="lazy">
+                        {% endif %}
+                        {% if app.user.nationalIdVersoPath %}
+                            <img src="{{ app.user.nationalIdVersoPath }}" alt="{{ 'form.national_id_verso'|trans }}" width="180" height="110" loading="lazy">
+                        {% endif %}
+                    </div>
+                {% endif %}
+                <div class="field-pair">
+                    {{ form_row(form.nationalIdRectoFile) }}
+                    {{ form_row(form.nationalIdVersoFile) }}
+                </div>
+            </div>
+
+            <div class="account-section">
+                <h2>{{ 'account.section_license'|trans }}</h2>
+                <p class="account-section-lead">{{ 'account.section_license_help'|trans }}</p>
+                {% if app.user.licensePhotoRectoPath or app.user.licensePhotoVersoPath %}
+                    <div class="account-doc-previews">
+                        {% if app.user.licensePhotoRectoPath %}
+                            <img src="{{ app.user.licensePhotoRectoPath }}" alt="{{ 'form.license_photo_recto'|trans }}" width="180" height="110" loading="lazy">
+                        {% endif %}
+                        {% if app.user.licensePhotoVersoPath %}
+                            <img src="{{ app.user.licensePhotoVersoPath }}" alt="{{ 'form.license_photo_verso'|trans }}" width="180" height="110" loading="lazy">
+                        {% endif %}
+                    </div>
+                {% endif %}
+                <div class="field-pair">
+                    {{ form_row(form.licensePhotoRectoFile) }}
+                    {{ form_row(form.licensePhotoVersoFile) }}
+                </div>
+            </div>
+
+            <div class="account-section">
+                <h2>{{ 'account.section_about'|trans }}</h2>
+                <p class="account-section-lead">{{ 'account.section_about_help'|trans }}</p>
+                {{ form_row(form.bio, {help: false}) }}
+            </div>
+
+            <div class="form-actions account-actions">
+                <a class="btn btn-ghost" href="{{ path('app_profile_show', {id: app.user.id}) }}">{{ 'common.cancel'|trans }}</a>
+                <button class="btn btn-primary" type="submit">{{ icon('check') }}{{ 'account.save'|trans }}</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

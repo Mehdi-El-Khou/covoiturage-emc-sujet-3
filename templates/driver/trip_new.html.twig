@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'driver.new_title'|trans }} — {{ app_brand }}{% endblock %}
+
+{# Une étape du formulaire ; sert aussi de modèle pour les étapes ajoutées en JavaScript. #}
+{% macro stop_row(stop) %}
+    <div class="stop-row" data-stops-target="row">
+        <div class="stop-row-head">
+            <span class="stop-number" data-stops-number>1</span>
+            <strong>{{ 'driver.stop'|trans }}</strong>
+            <button type="button" class="btn-icon" data-action="stops#remove" data-stops-remove title="{{ 'driver.remove_stop'|trans }}" aria-label="{{ 'driver.remove_stop'|trans }}">
+                {{ icon('trash') }}
+            </button>
+        </div>
+        {{ form_errors(stop) }}
+        <div class="stop-row-fields">
+            {{ form_row(stop.city) }}
+            {{ form_row(stop.scheduledAt) }}
+            <div data-stops-price>{{ form_row(stop.priceFromPrevious) }}</div>
+        </div>
+        <div class="price-hint" data-stops-hint hidden aria-live="polite"></div>
+    </div>
+{% endmacro %}
+
+{% block body %}
+<section class="page">
+    <div class="container container-narrow">
+        <a class="back-link" href="{{ path('app_driver_dashboard') }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'driver.title'|trans }}</a>
+
+        <header class="page-head">
+            <div>
+                <h1>{{ 'driver.new_title'|trans }}</h1>
+                <p>{{ 'driver.new_subtitle'|trans }}</p>
+            </div>
+        </header>
+
+        {{ form_start(form, {attr: {class: 'form'}}) }}
+            {{ form_errors(form) }}
+
+            <div class="card card-pad">
+                <h2>{{ 'driver.section_vehicle'|trans }}</h2>
+                <div class="field-pair">
+                    {{ form_row(form.vehicle) }}
+                    {{ form_row(form.seatsTotal) }}
+                </div>
+            </div>
+
+            {# Prochain indice libre : après le plus grand indice déjà utilisé, même si des étapes ont été retirées. #}
+            {% set next_index = form.stops.children is empty ? 0 : max(form.stops.children|keys) + 1 %}
+            <div class="card card-pad" data-controller="stops" data-stops-index-value="{{ next_index }}"
+                 data-stops-suggest-url-value="{{ path('app_driver_price_suggestion') }}"
+                 data-stops-price-template-value="{{ 'common.price'|trans({'%amount%': '%amount%'}) }}"
+                 data-stops-label-value="{{ 'driver.suggest_label'|trans }}"
+                 data-stops-range-value="{{ 'driver.suggest_range'|trans({'%low%': '%low%', '%high%': '%high%'}) }}"
+                 data-stops-apply-value="{{ 'driver.suggest_apply'|trans }}"
+                 data-stops-applied-value="{{ 'driver.suggest_applied'|trans }}"
+                 data-stops-distance-value="{{ 'driver.suggest_distance'|trans({'%km%': '%km%'}) }}"
+                 data-stops-source-model-value="{{ 'driver.suggest_source_model'|trans }}"
+                 data-stops-source-estimate-value="{{ 'driver.suggest_source_estimate'|trans }}">
+                <h2>{{ 'driver.section_stops'|trans }}</h2>
+                <p class="card-lead">{{ 'driver.section_stops_help'|trans }}</p>
+
+                {{ form_errors(form.stops) }}
+
+                <div class="stop-list" data-stops-target="list">
+                    {% for stop in form.stops %}
+                        {{ _self.stop_row(stop) }}
+                    {% endfor %}
+                </div>
+
+                <template data-stops-target="template">
+                    {{ _self.stop_row(form.stops.vars.prototype) }}
+                </template>
+                {% do form.stops.setRendered %}
+
+                <button type="button" class="btn btn-ghost" data-action="stops#add">{{ icon('plus') }}{{ 'driver.add_stop'|trans }}</button>
+            </div>
+
+            <div class="card card-pad">
+                <h2>{{ 'driver.section_details'|trans }}</h2>
+                {{ form_row(form.description) }}
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-ghost" href="{{ path('app_driver_dashboard') }}">{{ 'common.cancel'|trans }}</a>
+                <button class="btn btn-primary" type="submit">{{ icon('check') }}{{ 'driver.publish_submit'|trans }}</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</section>
+{% endblock %}

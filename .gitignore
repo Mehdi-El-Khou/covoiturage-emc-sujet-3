@@ -1,0 +1,47 @@
+
+###> symfony/framework-bundle ###
+/.env
+/.env.local
+/.env.local.php
+/.env.*.local
+/EMC Carpooling/
+/emc sujet 3/
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+###> app uploads ###
+/public/uploads/vehicles/*
+!/public/uploads/vehicles/.gitkeep
+/public/uploads/profiles/*
+!/public/uploads/profiles/.gitkeep
+/public/uploads/licenses/*
+!/public/uploads/licenses/.gitkeep
+/public/uploads/ids/*
+!/public/uploads/ids/.gitkeep
+###< app uploads ###
+
+###> ml ###
+# Mod�le et tron�ons export�s : r�g�n�r�s par python ml/train.py et php bin/console app:ml:export.
+/ml/models/*.joblib
+/ml/yolov8n.pt
+/ml/yolov8*.pt
+**/yolov8n.pt
+ml/_serve_out.txt
+ml/_serve_err.txt
+/ml/data/real_segments.csv
+__pycache__/
+*.pyc
+###< ml ###

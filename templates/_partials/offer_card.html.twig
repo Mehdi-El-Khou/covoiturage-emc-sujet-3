@@ -1,0 +1,52 @@
+{#
+    Carte d'un trajet proposé à la réservation.
+    Variables : offer (App\Service\TripOffer), ratings (indexé par id de conducteur).
+#}
+{% set trip = offer.trip %}
+{% set driver = trip.driver %}
+<a class="offer" href="{{ path('app_trip_show', {id: trip.id, from: offer.fromStop.id, to: offer.toStop.id}) }}">
+    <div class="offer-main">
+        <p class="offer-date">{{ icon('calendar', 'icon-sm') }}{{ offer.fromStop.scheduledAt|day }}</p>
+
+        <div class="offer-route">
+            <div class="offer-point">
+                <time datetime="{{ offer.fromStop.scheduledAt|date('c') }}">{{ offer.fromStop.scheduledAt|date('H:i') }}</time>
+                <span class="offer-city">{{ offer.fromStop.city|city }}</span>
+            </div>
+            <div class="offer-line">
+                <span class="offer-duration">{{ offer.durationMinutes|duration }}</span>
+                <span class="offer-track" aria-hidden="true">
+                    {% for i in 0..offer.intermediateStopsCount %}{% if not loop.first %}<i></i>{% endif %}{% endfor %}
+                </span>
+                <span class="offer-stops">
+                    {% if offer.intermediateStopsCount > 0 %}
+                        {{ 'trip.stops_count'|trans({'%count%': offer.intermediateStopsCount}) }}
+                    {% else %}
+                        {{ 'trip.direct'|trans }}
+                    {% endif %}
+                </span>
+            </div>
+            <div class="offer-point offer-point-end">
+                <time datetime="{{ offer.toStop.scheduledAt|date('c') }}">{{ offer.toStop.scheduledAt|date('H:i') }}</time>
+                <span class="offer-city">{{ offer.toStop.city|city }}</span>
+            </div>
+        </div>
+
+        <div class="offer-driver">
+            {{ include('_partials/avatar.html.twig', {user: driver, size: 'sm'}) }}
+            <span class="offer-driver-name">{{ driver.displayName }}</span>
+            {{ include('_partials/rating.html.twig', {summary: ratings[driver.id]|default(null)}) }}
+            {% if offer.partial %}
+                <span class="badge badge-accent">{{ 'trip.partial'|trans }}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="offer-side">
+        <p class="offer-price">{{ offer.price|money }}</p>
+        <p class="offer-per-seat">{{ 'trip.per_seat'|trans }}</p>
+        <p class="offer-seats{{ offer.availableSeats == 1 ? ' offer-seats-low' }}">
+            {{ icon('seat', 'icon-sm') }}{{ 'trip.seats_left'|trans({'%count%': offer.availableSeats}) }}
+        </p>
+    </div>
+</a>

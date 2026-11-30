@@ -1,0 +1,10 @@
+{# Avatar : photo de profil si présente, sinon initiales colorées.
+   Variables : user (User), size (sm|lg|xl, optionnel) #}
+{% set size_class = size is defined and size ? 'avatar-' ~ size : '' %}
+{% if user.photoPath %}
+    <span class="avatar avatar-photo {{ size_class }}" title="{{ user.displayName }}">
+        <img src="{{ user.photoPath }}" alt="{{ user.displayName }}" loading="lazy" width="84" height="84">
+    </span>
+{% else %}
+    <span class="avatar {{ size_class }} avatar-c{{ user.id % 6 }}" title="{{ user.displayName }}">{{ user.initials }}</span>
+{% endif %}

@@ -1,0 +1,445 @@
+app:
+  name: EMC Carpooling
+  tagline: سافر بين مدن المغرب وادفع فقط ثمن الجزء الذي تقطعه من الرحلة.
+
+common:
+  price: '%amount% درهم'
+  back: رجوع
+  cancel: إلغاء
+  keep: إبقاء
+
+nav:
+  skip: الانتقال إلى المحتوى
+  menu: القائمة
+  features: لماذا نحن
+  modes: لمن المنصة
+  how: كيف تبدأ
+  search: الرحلات
+  bookings: الحجوزات
+  my_trips: لوحة التحكم
+  publish: نشر
+  vehicles: المركبات
+  language: اللغة
+  account: حسابي
+  public_profile: الملف العام
+  driver_space: فضاء السائق
+  login: دخول
+  register: إنشاء حساب
+  logout: خروج
+
+mode:
+  label: الوضع
+  passenger: راكب
+  driver: سائق
+
+footer:
+  simulated: عرض أكاديمي — الدفع وهمي ولا يُخصم أي مبلغ.
+
+date:
+  format:
+    short: '%weekday% %day% %month%'
+    long: '%weekday% %day% %month% %year%'
+  duration:
+    minutes: '%minutes% د'
+    hours: '%hours% س %minutes% د'
+  weekday:
+    1: الاثنين
+    2: الثلاثاء
+    3: الأربعاء
+    4: الخميس
+    5: الجمعة
+    6: السبت
+    7: الأحد
+  weekday_short:
+    1: الاثنين
+    2: الثلاثاء
+    3: الأربعاء
+    4: الخميس
+    5: الجمعة
+    6: السبت
+    7: الأحد
+  month:
+    1: يناير
+    2: فبراير
+    3: مارس
+    4: أبريل
+    5: ماي
+    6: يونيو
+    7: يوليوز
+    8: غشت
+    9: شتنبر
+    10: أكتوبر
+    11: نونبر
+    12: دجنبر
+  month_short:
+    1: يناير
+    2: فبراير
+    3: مارس
+    4: أبريل
+    5: ماي
+    6: يونيو
+    7: يوليوز
+    8: غشت
+    9: شتنبر
+    10: أكتوبر
+    11: نونبر
+    12: دجنبر
+
+home:
+  eyebrow: بين مدن المغرب
+  headline: اركب حيث تحتاج. وادفع فقط ثمن الطريق الذي تقطعه.
+  subtitle: سافر وأنت مطمئن. قواعد واضحة، تقييمات موثوقة وحجز آمن لكل جزء من رحلتك.
+  map_empty: ستظهر الرحلات المنشورة هنا على الخريطة.
+  map_book: احجز
+  map_guest_notice: لحجز هذا المقعد، سجّل الدخول أو أنشئ حسابًا.
+  map_help: مرّر على رحلة لمعاينتها، وانقر لفتح الحجز.
+  map_title: خريطة الرحلات في المغرب
+  map_subtitle: '%count% مدينة مغطاة — الخطوط تُظهر الرحلات المنشورة حاليًا.'
+  map_legend_cities: '%count% مدينة'
+  map_legend_routes: '%count% رحلة قادمة'
+  map_note: مرّر المؤشر على مدينة أو خط لرؤية المسار. الحجز يتم بعد تسجيل الدخول.
+  map_price: '%amount% درهم'
+  map_seats: '%count% مقاعد متاحة'
+  demo:
+    badge: في الطريق
+    seat: مقعد واحد
+    city_a: أكادير
+    city_b: الصويرة
+    city_c: مراكش
+    passenger_a: سلمى
+    passenger_b: يوسف
+    caption: مقعد واحد ومسافران. تنزل سلمى في الصويرة — ويكمل يوسف إلى مراكش.
+  cta_register: أنشئ حسابي
+  cta_login: لدي حساب بالفعل
+  features_title: صُممت للطريق، لا للتعقيد
+  features_subtitle: قواعد واضحة، مكتوبة لمسافرين حقيقيين.
+  feature_price_title: تدفع فقط ثمن جزئك
+  feature_price_text: لكل مقطع ثمنه. أكادير–الصويرة ليست نفس تعريفة الصويرة–مراكش — وهذا منطقي.
+  feature_seats_title: المقاعد تُفرغ في المحطة المناسبة
+  feature_seats_text: عندما ينزل راكب، يعود مقعده متاحًا لمن يصعد لاحقًا.
+  feature_safe_title: مقعد واحد، مسافر واحد
+  feature_safe_text: لا يمكن حجز المقعد نفسه مرتين في المقطع نفسه، حتى لو ضغط شخصان في اللحظة ذاتها.
+  feature_cancel_title: الإلغاء واضح منذ البداية
+  feature_cancel_text: استرجاع كامل حتى 24 ساعة قبل الانطلاق، و50٪ بين 24 ساعة وساعتين، ولا شيء بعدها. إذا ألغى السائق، يُسترجع الجميع.
+  feature_reviews_title: التقييم بعد الرحلة، لا قبلها
+  feature_reviews_text: لا يقيّم بعضهم بعضًا إلا من سافروا معًا فعلًا — مرة واحدة، بعد الوصول.
+  feature_lang_title: بالعربية والفرنسية والإنجليزية
+  feature_lang_text: غيّر اللغة متى شئت. بالعربية تُعرض الواجهة كلها من اليمين إلى اليسار بشكل طبيعي.
+  modes_title: حساب واحد. طريقتان لأخذ الطريق.
+  modes_subtitle: انتقل من راكب إلى سائق بنقرة واحدة — دون البدء من الصفر.
+  passenger_title: أنا أسافر
+  passenger_text: ابحث عن رحلة، احجز مقعدك، وتابع حجزك حتى الوصول.
+  passenger_point1: ابحث حسب مدينة الانطلاق والوصول والتاريخ
+  passenger_point2: احجز مقعدًا أو أكثر في الجزء الذي يناسبك
+  passenger_point3: راجع حجوزاتك وألغِ إن تغيّرت خططك
+  passenger_point4: اترك تقييمًا للسائق بعد الرحلة
+  driver_title: أنا أقود
+  driver_text: اعرض مقاعدك الفارغة، حدّد أسعارك، وتابع ركابك.
+  driver_point1: أضف مركبتك مع صورتها
+  driver_point2: انشر محطاتك وثمن كل جزء
+  driver_point3: تابع المقاعد المتاحة ومداخيلك المتوقعة
+  driver_point4: قيّم ركابك بعد انتهاء الرحلة
+  how_title: ثلاث خطوات للبدء
+  how_subtitle: سهلة الفهم. سريعة الاستخدام.
+  step1_title: أنشئ حسابك
+  step1_text: التسجيل مجاني. ملف واحد يكفي للسفر وللسياقة.
+  step2_title: اختر دورك
+  step2_text: كراكب تبحث عن مقعد. كسائق تعرض مقعدًا.
+  step3_title: سافر ثم قيّم
+  step3_text: بعد الوصول يمكن لكلٍّ تقييم الآخر. هذه التقييمات تساعد المسافرين القادمين على الاختيار بثقة.
+  cta_title: مستعد للانطلاق؟
+  cta_text: أنشئ حسابك للبحث عن رحلة، أو حجز مقعد، أو نشر رحلتك.
+
+map:
+  title: خريطة الرحلات
+  title_trip: الرحلة على الخريطة
+  subtitle_search: '%count% رحلة معروضة — انقر على خط لرؤية الأوقات والمحطات.'
+  subtitle_trip: كل المحطات مع أوقات المرور.
+  legend_routes: '%count% رحلات'
+  price: '%amount% درهم'
+  seats: '%count% مقاعد متاحة'
+  duration: '%minutes% د'
+  click_hint: عرض الرحلة
+  help: مرّر على مدينة لرؤية الساعة. انقر على خط للتفاصيل كاملة.
+
+search:
+  title: ابحث عن رحلة
+  from: الانطلاق
+  to: الوصول
+  date: التاريخ
+  seats: المقاعد
+  submit: بحث
+  any_city: كل المدن
+  all_upcoming: كل الرحلات القادمة
+  results: '{0} لم يُعثر على أي رحلة|{1} رحلة واحدة|{2} رحلتان|[3,10] %count% رحلات|[11,Inf[ %count% رحلة'
+  empty_title: لا توجد رحلة مطابقة
+  empty_text: جرّب تاريخًا آخر، أو احذف مدينة الوصول لعرض كل الرحلات.
+  reset: عرض كل الرحلات
+
+trip:
+  direct: مباشرة
+  stops_count: '{0} مباشرة|{1} محطة واحدة|{2} محطتان|[3,10] %count% محطات|[11,Inf[ %count% محطة'
+  partial: جزء من الرحلة
+  per_seat: للمقعد
+  seats_left: '{0} ممتلئة|{1} مقعد واحد متاح|{2} مقعدان متاحان|[3,10] %count% مقاعد متاحة|[11,Inf[ %count% مقعدًا متاحًا'
+  full: ممتلئة
+  departure: الانطلاق
+  arrival: الوصول
+  back_to_search: العودة إلى البحث
+  itinerary: مسار الرحلة
+  itinerary_help: لكل مقطع ثمنه وعدد مقاعده المتاحة. الجزء المختار يظهر بلون مميز.
+  driver: السائق
+  vehicle: المركبة
+  seats_offered: المقاعد المعروضة
+  description: كلمة السائق
+  status:
+    published: منشورة
+    in_progress: جارية
+    finished: منجزة
+    departed: انطلقت
+    cancelled: ملغاة
+  error:
+    not_yours: هذه الرحلة ليست لك.
+    already_cancelled: هذه الرحلة ملغاة من قبل.
+    already_departed: انطلقت هذه الرحلة ولا يمكن إلغاؤها.
+    already_finished: هذه الرحلة منتهية مسبقاً.
+
+booking:
+  title: حجوزاتي
+  subtitle: مقاعدك المحجوزة، القادمة والسابقة.
+  upcoming: القادمة
+  past: السجل
+  empty_title: لا توجد حجوزات قادمة
+  empty_text: ابحث عن رحلة واحجز الجزء الذي يهمك في ثوانٍ.
+  box_title: احجز
+  box_cancelled: ألغى السائق هذه الرحلة.
+  box_owner: هذه رحلتك، ولا يمكنك حجزها بنفسك.
+  box_manage: تدبير هذه الرحلة
+  box_departed: انطلقت هذه الرحلة ولم يعد حجزها ممكنًا.
+  from: أركب من
+  to: أنزل في
+  seats: عدد المقاعد
+  portion: الجزء
+  price_per_seat: ثمن المقعد
+  seats_available: المقاعد المتاحة
+  total: المبلغ الإجمالي
+  portion_full: لم يبق أي مقعد في هذا الجزء. جرّب جزءًا آخر.
+  submit: احجز وادفع
+  simulated_payment: أداء وهمي — لا تُطلب أي بطاقة بنكية.
+  login_to_book: سجّل الدخول للحجز
+  view_trip: عرض الرحلة
+  cancel: إلغاء
+  cancel_confirm_title: هل تريد إلغاء هذا الحجز؟
+  cancel_confirm: 'ستُسترجع %percent%٪ من المبلغ.'
+  cancel_confirm_ok: تأكيد الإلغاء
+  refund_now: 'إذا ألغيت الآن تسترجع %percent%٪ من المبلغ.'
+  refunded: 'المبلغ المسترجع: %amount%'
+  seats_count: '{0} بدون مقاعد|{1} مقعد واحد|{2} مقعدان|[3,10] %count% مقاعد|[11,Inf[ %count% مقعدًا'
+  status:
+    confirmed: مؤكد
+    completed: منجز
+    cancelled_passenger: ألغيتَه أنت
+    cancelled_driver: ألغاه السائق
+  error:
+    trip_not_found: هذه الرحلة غير موجودة.
+    trip_cancelled: أُلغيت هذه الرحلة.
+    own_trip: لا يمكنك حجز رحلتك.
+    invalid_portion: هذا الجزء غير صالح.
+    departed: مرّت المركبة من هذه المحطة.
+    invalid_seats: عدد المقاعد المطلوب غير صالح.
+    not_enough_seats: 'عدد المقاعد المتبقية في هذا الجزء: %available%.'
+    not_yours: هذا الحجز ليس لك.
+    already_cancelled: هذا الحجز ملغى من قبل.
+    too_late_to_cancel: بدأت الرحلة وفات أوان الإلغاء.
+
+review:
+  title: أكتب تقييمي
+  leave: أضف تقييمًا
+  yours: تقييمك
+  submit: انشر تقييمي
+  error:
+    not_allowed: التقييم يُكتب مرة واحدة، وفقط بعد رحلة منجزة.
+
+driver:
+  title: فضاء السائق
+  subtitle: رحلاتك المنشورة وركابك ومداخيلك.
+  no_vehicle: أضف مركبة أولًا لتتمكن من نشر رحلة.
+  stat_upcoming: رحلات قادمة
+  stat_seats: مقاعد محجوزة
+  stat_revenue: مداخيل متوقعة
+  stat_rating: '{0} لا توجد تقييمات|{1} متوسط التقييم · تقييم واحد|{2} متوسط التقييم · تقييمان|[3,10] متوسط التقييم · %count% تقييمات|[11,Inf[ متوسط التقييم · %count% تقييمًا'
+  upcoming: القادمة
+  past: السجل
+  empty_title: لا توجد رحلات قادمة
+  empty_text: انشر رحلتك القادمة بمحطاتها.
+  booked_seats: '{0} لا مقاعد محجوزة|{1} مقعد واحد محجوز|{2} مقعدان محجوزان|[3,10] %count% مقاعد محجوزة|[11,Inf[ %count% مقعدًا محجوزًا'
+  new_title: نشر رحلة
+  new_subtitle: صف مسارك محطة بمحطة. يستطيع الركاب حجز أي جزء منه.
+  section_vehicle: المركبة والمقاعد
+  section_stops: مسار الرحلة
+  section_stops_help: أضف المحطات بترتيب المسار. حدّد لكل محطة ثمن المقعد انطلاقًا من المحطة السابقة.
+  section_details: معلومات للركاب
+  stop: محطة
+  add_stop: أضف محطة
+  remove_stop: احذف هذه المحطة
+  suggest_label: السعر المقترح
+  suggest_range: 'بين %low% و%high% درهم'
+  suggest_apply: تطبيق
+  suggest_applied: تم التطبيق
+  suggest_distance: '≈ %km% كم'
+  suggest_source_model: محسوب بواسطة نموذجنا
+  suggest_source_estimate: تقدير حسب المسافة
+  publish_submit: انشر الرحلة
+  public_page: عرض الصفحة العامة
+  cancel_trip: إلغاء الرحلة
+  cancel_confirm_title: هل تريد إلغاء هذه الرحلة؟
+  cancel_confirm: سيسترجع كل الركاب مبالغهم كاملة.
+  cancel_confirm_ok: تأكيد الإلغاء
+  start_trip: تأكيد الانطلاق
+  start_confirm_title: تأكيد الانطلاق؟
+  start_confirm: لن يتمكن الركاب من الإلغاء بعد الآن. تصبح الرحلة جارية.
+  start_confirm_ok: انطلاق
+  finish_trip: تأكيد الوصول
+  finish_confirm_title: تأكيد الوصول؟
+  finish_confirm: ستُعتبر الرحلة منجزة. يمكن فتح التقييمات.
+  finish_confirm_ok: إنهاء
+  itinerary_help: المقاعد التي ما زالت متاحة في كل مقطع.
+  passengers: الركاب
+  no_passengers: لا توجد حجوزات حتى الآن.
+  booking_status:
+    cancelled_passenger: ألغاه الراكب
+    cancelled_driver: أُلغي مع الرحلة
+
+vehicle:
+  title: مركباتي
+  subtitle: المركبات التي تقترح بها رحلاتك.
+  add: أضف مركبة
+  add_submit: حفظ المركبة
+  empty_title: لا توجد مركبة
+  empty_text: أضف مركبتك لتنشر أول رحلة.
+  seats: '{0} بدون مقاعد|{1} مقعد واحد للركاب|{2} مقعدان للركاب|[3,10] %count% مقاعد للركاب|[11,Inf[ %count% مقعدًا للركاب'
+  delete: احذف هذه المركبة
+  delete_confirm_title: هل تريد حذف هذه المركبة؟
+  delete_confirm: لا يمكن التراجع عن هذا الإجراء. الرحلات المنشورة مسبقاً غير معنية.
+  delete_confirm_ok: حذف
+  photo_front: الأمام
+  photo_rear: الخلف
+  registration_card: البطاقة الرمادية
+  card_photos_ok: الوجهان مقدّمان
+  ai_help: تُفحص صور المركبة (أمام/خلف) والبطاقة الرمادية (وجه/ظهر) تلقائيًا.
+  ai:
+    not_a_car: صورة الأمام لا تُظهر سيارة. أضف صورة حقيقية للمركبة.
+    rear_not_a_car: صورة الخلف لا تُظهر سيارة.
+    brand_mismatch: السيارة في الصورة لا تطابق العلامة / الطراز المدخلين.
+    plate_mismatch: اللوحة الظاهرة في الصورة لا تطابق رقم التسجيل المدخل. أعد إرسال صورة خلفية أوضح.
+    plate_unreadable: اللوحة غير مقروءة في صورة الخلف. أعد إرسال صورة أوضح ومؤطّرة بشكل أفضل.
+    plate_card_mismatch: رقم التسجيل المدخل لا يطابق ما يُقرأ على البطاقة الرمادية. أعد إرسال صور أوضح.
+    card_plate_unreadable: رقم التسجيل غير مقروء على البطاقة الرمادية. أعد إرسال الوجه والظهر بوضوح أكبر.
+    card_unreadable: صور البطاقة الرمادية غير واضحة أو لا تبدو بطاقة رمادية. أعد إرسالها.
+    front_unreadable: صورة الأمام غير واضحة أو صغيرة جدًا. أعد إرسال صورة أفضل.
+    rear_unreadable: صورة الخلف غير واضحة أو صغيرة جدًا. أعد إرسال صورة أفضل.
+    rejected: رُفضت صور المركبة من الفحص التلقائي.
+    offline_warning: 'فحص جزئي — ثبّت ultralytics+easyocr (أو OPENAI_API_KEY) لكشف السيارة / اللوحة.'
+    service_unavailable: خدمة فحص الصور غير متاحة. أعد المحاولة لاحقًا.
+
+account:
+  title: حسابي
+  subtitle: حدّث صورتك ومعلوماتك. يراها الأشخاص الذين تسافر معهم.
+  section_identity: الهوية
+  section_identity_help: اسمك وهاتفك كما يظهران في رحلاتك.
+  section_national_id: البطاقة الوطنية
+  section_national_id_help: أضف الوجه والظهر. تبقى هذه الصور خاصة في حسابك.
+  section_license: رخصة السياقة
+  section_license_help: أضف وجه رخصتك وظهرها. تبقى هذه الصور خاصة في حسابك.
+  section_about: نبذة عنك
+  section_about_help: كلمات قليلة تطمئن رفقاء الطريق.
+  save: حفظ التعديلات
+
+profile:
+  no_rating: عضو جديد
+  reviews_count: '{0} لا توجد تقييمات|{1} تقييم واحد|{2} تقييمان|[3,10] %count% تقييمات|[11,Inf[ %count% تقييمًا'
+  trips_done: '{0} لا رحلات منجزة|{1} رحلة منجزة واحدة|{2} رحلتان منجزتان|[3,10] %count% رحلات منجزة|[11,Inf[ %count% رحلة منجزة'
+  member_since: 'عضو منذ %date%'
+  stat_driver: رحلات كسائق
+  stat_passenger: رحلات كراكب
+  stat_cancelled: رحلات ملغاة
+  reviews: التقييمات المستلمة
+  no_reviews_title: لا توجد تقييمات بعد
+  no_reviews_text: تظهر التقييمات هنا بعد كل رحلة منجزة.
+
+auth:
+  login_title: تسجيل الدخول
+  login_subtitle: ادخل إلى رحلاتك وحجوزاتك.
+  login_submit: دخول
+  no_account: ليس لديك حساب؟
+  create_account: أنشئ حسابًا
+  have_account: لديك حساب من قبل؟
+  register_title: إنشاء حساب
+  register_subtitle: سجّل للسفر أو لعرض مقاعدك.
+  register_submit: أنشئ حسابي
+  demo_title: حسابات تجريبية
+  demo_password: 'كلمة السر:'
+
+form:
+  email: البريد الإلكتروني
+  password: كلمة السر
+  password_help: 8 أحرف على الأقل.
+  password_confirm: تأكيد كلمة السر
+  first_name: الاسم الشخصي
+  last_name: الاسم العائلي
+  phone: الهاتف (اختياري)
+  bio: نبذة عنك
+  bio_help: كلمات قليلة تعرّف بك رفقاء الطريق.
+  profile_photo: صورة الملف الشخصي
+  profile_photo_help: JPEG أو PNG أو WebP — 3 ميغابايت كحد أقصى. اختيارية.
+  national_id_recto: البطاقة الوطنية — الوجه
+  national_id_recto_help: صورة الوجه. JPEG أو PNG أو WebP — 3 ميغابايت. اختيارية.
+  national_id_verso: البطاقة الوطنية — الظهر
+  national_id_verso_help: صورة الظهر. JPEG أو PNG أو WebP — 3 ميغابايت. اختيارية.
+  license_photo_recto: الرخصة — الوجه
+  license_photo_recto_help: صورة الوجه. JPEG أو PNG أو WebP — 3 ميغابايت. اختيارية.
+  license_photo_verso: الرخصة — الظهر
+  license_photo_verso_help: صورة الظهر. JPEG أو PNG أو WebP — 3 ميغابايت. اختيارية.
+  vehicle_brand: العلامة
+  vehicle_model: الطراز
+  vehicle_color: اللون (اختياري)
+  vehicle_plate: رقم التسجيل
+  vehicle_seats: مقاعد الركاب
+  vehicle_seats_help: عدد الركاب الذين تسعهم المركبة، دون احتساب السائق.
+  vehicle_photo: صورة المركبة
+  vehicle_photo_help: JPEG أو PNG أو WebP — 3 ميغابايت كحد أقصى. إلزامية.
+  vehicle_photo_front: صورة أمام المركبة
+  vehicle_photo_front_help: الواجهة الأمامية. JPEG أو PNG أو WebP — 3 ميغابايت. تُفحص بالذكاء الاصطناعي.
+  vehicle_photo_rear: صورة خلف المركبة
+  vehicle_photo_rear_help: الواجهة الخلفية (اللوحة ظاهرة إن أمكن). JPEG أو PNG أو WebP — 3 ميغابايت.
+  vehicle_card_recto: البطاقة الرمادية — الوجه
+  vehicle_card_recto_help: صورة الوجه. JPEG أو PNG أو WebP — 3 ميغابايت. إلزامية.
+  vehicle_card_verso: البطاقة الرمادية — الظهر
+  vehicle_card_verso_help: صورة الظهر. JPEG أو PNG أو WebP — 3 ميغابايت. إلزامية.
+  trip_vehicle: المركبة
+  trip_seats: المقاعد المعروضة
+  trip_seats_help: لا يمكن أن يتجاوز عدد مقاعد المركبة.
+  trip_description: رسالة إلى الركاب (اختياري)
+  trip_description_help: مكان اللقاء، الأمتعة المسموح بها، الاستراحات المبرمجة…
+  stop_city: المدينة
+  stop_city_placeholder: اختر مدينة
+  stop_time: تاريخ ووقت المرور
+  stop_price: الثمن من المحطة السابقة (درهم)
+  review_rating: تقييمك
+  review_comment: تعليقك (اختياري)
+
+flash:
+  registered: مرحبًا! تم إنشاء حسابك.
+  invalid_token: انتهت الجلسة. أعد تحميل الصفحة وحاول من جديد.
+  booked: تم تأكيد الحجز. الأداء كان وهميًا.
+  booking_cancelled: تم إلغاء حجزك.
+  review_saved: شكرًا، تم نشر تقييمك.
+  vehicle_needed: أضف مركبة قبل نشر رحلة.
+  vehicle_added: تمت إضافة المركبة.
+  vehicle_deleted: تم حذف المركبة.
+  vehicle_in_use: هذه المركبة مستعملة في إحدى رحلاتك ولا يمكن حذفها.
+  trip_published: تم نشر رحلتك.
+  trip_started: تم تأكيد الانطلاق. رحلة سعيدة!
+  trip_finished: تم تأكيد الوصول. يمكنك تقييم الركاب.
+  trip_cancelled: تم إلغاء الرحلة واسترجع الركاب مبالغهم.
+  profile_saved: تم حفظ ملفك.

@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'booking.title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% macro card(row) %}
+    {% set booking = row.booking %}
+    {% set trip = booking.trip %}
+    {% set driver = trip.driver %}
+    <article class="card booking{{ booking.active ? '' : ' booking-off' }}">
+        <div class="booking-main">
+            <p class="offer-date">{{ icon('calendar', 'icon-sm') }}{{ booking.fromStop.scheduledAt|day_long }}</p>
+
+            <div class="offer-route">
+                <div class="offer-point">
+                    <time>{{ booking.fromStop.scheduledAt|date('H:i') }}</time>
+                    <span class="offer-city">{{ booking.fromStop.city|city }}</span>
+                </div>
+                <div class="offer-line"><span class="offer-track" aria-hidden="true"></span></div>
+                <div class="offer-point offer-point-end">
+                    <time>{{ booking.toStop.scheduledAt|date('H:i') }}</time>
+                    <span class="offer-city">{{ booking.toStop.city|city }}</span>
+                </div>
+            </div>
+
+            <div class="booking-facts">
+                <a class="offer-driver" href="{{ path('app_profile_show', {id: driver.id}) }}">
+                    {{ include('_partials/avatar.html.twig', {user: driver, size: 'sm'}) }}
+                    <span class="offer-driver-name">{{ driver.displayName }}</span>
+                </a>
+                <span>{{ icon('car', 'icon-sm') }}{{ trip.vehicle.label }}</span>
+                {% if booking.active and driver.phone %}
+                    <span dir="ltr">{{ icon('phone', 'icon-sm') }}{{ driver.phone }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="booking-side">
+            {% if not booking.active %}
+                <span class="badge badge-danger">{{ ('booking.status.' ~ booking.status.value)|trans }}</span>
+            {% elseif row.completed %}
+                <span class="badge badge-muted">{{ 'booking.status.completed'|trans }}</span>
+            {% else %}
+                <span class="badge badge-success">{{ 'booking.status.confirmed'|trans }}</span>
+            {% endif %}
+
+            <p class="offer-price">{{ booking.totalPrice|money }}</p>
+            <p class="offer-per-seat">{{ 'booking.seats_count'|trans({'%count%': booking.seats}) }} · <span dir="ltr">{{ booking.paymentReference }}</span></p>
+
+            {% if not booking.active %}
+                <p class="booking-refund">{{ 'booking.refunded'|trans({'%amount%': booking.refundAmount|money}) }}</p>
+            {% endif %}
+
+            <div class="booking-actions">
+                <a class="btn btn-ghost btn-sm" href="{{ path('app_trip_show', {id: trip.id, from: booking.fromStop.id, to: booking.toStop.id}) }}">{{ 'booking.view_trip'|trans }}</a>
+
+                {% if row.can_cancel %}
+                    <form method="post" action="{{ path('app_booking_cancel', {id: booking.id}) }}"
+                          data-turbo-confirm="{{ 'booking.cancel_confirm'|trans({'%percent%': row.refund_percent}) }}"
+                          data-confirm-title="{{ 'booking.cancel_confirm_title'|trans }}"
+                          data-confirm-ok="{{ 'booking.cancel_confirm_ok'|trans }}"
+                          data-confirm-cancel="{{ 'common.keep'|trans }}"
+                          data-confirm-tone="danger">
+                        <input type="hidden" name="_token" value="{{ csrf_token('cancel-booking' ~ booking.id) }}">
+                        <button class="btn btn-danger btn-sm" type="submit">{{ 'booking.cancel'|trans }}</button>
+                    </form>
+                {% endif %}
+
+                {% if row.can_review %}
+                    <a class="btn btn-primary btn-sm" href="{{ path('app_review_new', {id: booking.id}) }}">{{ icon('star', 'icon-sm') }}{{ 'review.leave'|trans }}</a>
+                {% elseif row.my_review %}
+                    <span class="stars" title="{{ 'review.yours'|trans }}">
+                        {% for i in 1..5 %}{{ icon('star', i <= row.my_review.rating ? 'icon-sm on' : 'icon-sm') }}{% endfor %}
+                    </span>
+                {% endif %}
+            </div>
+
+            {% if row.can_cancel %}
+                <p class="fine-print">{{ 'booking.refund_now'|trans({'%percent%': row.refund_percent}) }}</p>
+            {% endif %}
+        </div>
+    </article>
+{% endmacro %}
+
+{% block body %}
+<section class="page">
+    <div class="container">
+        <header class="page-head">
+            <div>
+                <h1>{{ 'booking.title'|trans }}</h1>
+                <p>{{ 'booking.subtitle'|trans }}</p>
+            </div>
+            <a class="btn btn-primary" href="{{ path('app_trip_search') }}">{{ icon('search') }}{{ 'nav.search'|trans }}</a>
+        </header>
+
+        <h2 class="list-title">{{ 'booking.upcoming'|trans }} <span class="count">{{ upcoming|length }}</span></h2>
+        {% if upcoming is empty %}
+            <div class="empty">
+                {{ icon('seat') }}
+                <h3>{{ 'booking.empty_title'|trans }}</h3>
+                <p>{{ 'booking.empty_text'|trans }}</p>
+                <a class="btn btn-primary" href="{{ path('app_trip_search') }}">{{ 'nav.search'|trans }}</a>
+            </div>
+        {% else %}
+            <div class="stack">
+                {% for row in upcoming %}{{ _self.card(row) }}{% endfor %}
+            </div>
+        {% endif %}
+
+        {% if past is not empty %}
+            <h2 class="list-title">{{ 'booking.past'|trans }} <span class="count">{{ past|length }}</span></h2>
+            <div class="stack">
+                {% for row in past %}{{ _self.card(row) }}{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'review.title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container container-narrow">
+        <a class="back-link" href="{{ back_url }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'common.back'|trans }}</a>
+
+        <div class="card card-pad">
+            <h1>{{ 'review.title'|trans }}</h1>
+
+            <div class="person person-static">
+                {{ include('_partials/avatar.html.twig', {user: target, size: 'lg'}) }}
+                <span class="person-body">
+                    <strong>{{ target.displayName }}</strong>
+                    <span class="person-meta">
+                        {{ booking.fromStop.city|city }} {{ arrow() }} {{ booking.toStop.city|city }} · {{ booking.fromStop.scheduledAt|day }}
+                    </span>
+                </span>
+            </div>
+
+            {{ form_start(form, {attr: {class: 'form'}}) }}
+                {{ form_errors(form) }}
+
+                <div class="field{{ form.rating.vars.valid ? '' : ' has-error' }}">
+                    <span class="field-label">{{ 'form.review_rating'|trans }}</span>
+                    <div class="star-input">
+                        {% for choice in form.rating %}
+                            {{ form_widget(choice) }}
+                            <label for="{{ choice.vars.id }}">
+                                {{ icon('star') }}<span class="sr-only">{{ choice.vars.value }} / 5</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.rating) }}
+                </div>
+                {% do form.rating.setRendered %}
+
+                {{ form_row(form.comment) }}
+
+                <button class="btn btn-primary" type="submit">{{ 'review.submit'|trans }}</button>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</section>
+{% endblock %}

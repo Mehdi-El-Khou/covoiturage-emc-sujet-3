@@ -1,0 +1,9 @@
+{# Variable : summary = {average: float|null, count: int} ou null. #}
+{% if summary is defined and summary and summary.count > 0 %}
+    <span class="rating" title="{{ 'profile.reviews_count'|trans({'%count%': summary.count}) }}">
+        {{ icon('star', 'icon-sm') }}<strong>{{ summary.average|number_format(1, '.', '') }}</strong>
+        <span class="rating-count">({{ summary.count }})</span>
+    </span>
+{% else %}
+    <span class="rating rating-new">{{ 'profile.no_rating'|trans }}</span>
+{% endif %}

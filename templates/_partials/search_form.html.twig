@@ -1,0 +1,43 @@
+{#
+    Formulaire de recherche (GET /trips).
+    Variables : cities, criteria (facultatif : from, to, date, seats), compact (facultatif).
+#}
+{% set criteria = criteria|default({}) %}
+{% set selected_from = criteria.from is defined and criteria.from ? criteria.from.id : null %}
+{% set selected_to = criteria.to is defined and criteria.to ? criteria.to.id : null %}
+<form class="search-card{{ compact|default(false) ? ' search-card-compact' }}" method="get" action="{{ path('app_trip_search') }}" role="search">
+    <div class="search-field">
+        <label for="search-from">{{ icon('pin') }}{{ 'search.from'|trans }}</label>
+        <select id="search-from" name="from">
+            <option value="">{{ 'search.any_city'|trans }}</option>
+            {% for city in cities %}
+                <option value="{{ city.id }}"{% if city.id == selected_from %} selected{% endif %}>{{ city|city }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="search-field">
+        <label for="search-to">{{ icon('pin') }}{{ 'search.to'|trans }}</label>
+        <select id="search-to" name="to">
+            <option value="">{{ 'search.any_city'|trans }}</option>
+            {% for city in cities %}
+                <option value="{{ city.id }}"{% if city.id == selected_to %} selected{% endif %}>{{ city|city }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="search-field">
+        <label for="search-date">{{ icon('calendar') }}{{ 'search.date'|trans }}</label>
+        <input id="search-date" type="date" name="date" min="{{ 'now'|date('Y-m-d') }}"
+               value="{{ criteria.date is defined and criteria.date ? criteria.date|date('Y-m-d') }}">
+    </div>
+    <div class="search-field search-field-sm">
+        <label for="search-seats">{{ icon('users') }}{{ 'search.seats'|trans }}</label>
+        <select id="search-seats" name="seats">
+            {% for n in 1..4 %}
+                <option value="{{ n }}"{% if (criteria.seats|default(1)) == n %} selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="btn btn-primary search-submit" type="submit">
+        {{ icon('search') }}<span>{{ 'search.submit'|trans }}</span>
+    </button>
+</form>

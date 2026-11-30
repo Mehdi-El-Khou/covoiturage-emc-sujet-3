@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'auth.login_title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="auth">
+    <div class="auth-shell">
+        <div class="auth-card">
+            <header class="auth-card-head">
+                <h1>{{ 'auth.login_title'|trans }}</h1>
+                <p>{{ 'auth.login_subtitle'|trans }}</p>
+            </header>
+
+            {% if error %}
+                <div class="alert alert-error" role="alert">
+                    {{ icon('info') }}<span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>
+                </div>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_login') }}" class="form auth-form">
+                <div class="field">
+                    <label for="username">{{ 'form.email'|trans }}</label>
+                    <input type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="email" dir="ltr" required autofocus placeholder="vous@email.com">
+                </div>
+                <div class="field">
+                    <label for="password">{{ 'form.password'|trans }}</label>
+                    <input type="password" id="password" name="_password" autocomplete="current-password" required>
+                </div>
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+                <button class="btn btn-primary btn-block btn-lg" type="submit">{{ 'auth.login_submit'|trans }}</button>
+            </form>
+
+            <p class="auth-switch">
+                {{ 'auth.no_account'|trans }}
+                <a href="{{ path('app_register') }}">{{ 'auth.create_account'|trans }}</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{
+  "model_version": "1.0",
+  "trained_at": "2026-11-30T19:38:39Z",
+  "data": {
+    "synthetic_rows": 8000,
+    "database_rows": 29,
+    "database_weight": 3.0,
+    "note": "Jeu d'amorçage simulé à partir d'hypothèses documentées (generate_data.py) : les chiffres ci-dessous mesurent la cohérence avec ces hypothèses, pas la réalité du marché."
+  },
+  "assumptions": {
+    "road_factor": 1.25,
+    "baseline_mad_per_km": 0.33
+  },
+  "best_params": {
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+  },
+  "holdout_synthetic": {
+    "n": 1600,
+    "random_forest": {
+      "mae": 7.4,
+      "rmse": 10.4,
+      "r2": 0.9812
+    },
+    "baseline_km": {
+      "mae": 13.52,
+      "rmse": 18.53,
+      "r2": 0.9404
+    },
+    "noise_floor_mae": 5.93
+  },
+  "database_check": {
+    "n": 29,
+    "random_forest": {
+      "mae": 6.4,
+      "rmse": 8.56,
+      "r2": 0.8527
+    },
+    "baseline_km": {
+      "mae": 7.59,
+      "rmse": 11.82,
+      "r2": 0.7193
+    }
+  },
+  "residual_quantiles": {
+    "low": -0.0817,
+    "high": 0.0899
+  },
+  "feature_importances": {
+    "distance_km": 0.9817,
+    "depart_hour": 0.0071,
+    "seats_total": 0.0068,
+    "depart_weekday": 0.0042,
+    "major_origin": 0.0001,
+    "major_dest": 0.0001
+  }
+}

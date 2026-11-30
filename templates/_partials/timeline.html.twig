@@ -1,0 +1,38 @@
+{#
+    Itinéraire d'un trajet avec, pour chaque segment, son prix et ses places libres.
+    Variables : stops (triés), availability (places libres par segment),
+                from_position / to_position (facultatif : portion à mettre en avant).
+#}
+{% set from_position = from_position|default(0) %}
+{% set to_position = to_position|default(stops|length - 1) %}
+<ol class="timeline">
+    {% for stop in stops %}
+        {% set in_portion = stop.position >= from_position and stop.position <= to_position %}
+        {% set segment_in_portion = stop.position >= from_position and stop.position < to_position %}
+        <li class="timeline-stop{{ in_portion ? ' is-active' }}{{ segment_in_portion ? ' has-active-segment' }}{{ loop.last ? ' is-last' }}">
+            <time class="timeline-time" datetime="{{ stop.scheduledAt|date('c') }}">{{ stop.scheduledAt|date('H:i') }}</time>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+                <strong class="timeline-city">{{ stop.city|city }}</strong>
+                {% if loop.first %}
+                    <span class="timeline-role">{{ 'trip.departure'|trans }}</span>
+                {% elseif loop.last %}
+                    <span class="timeline-role">{{ 'trip.arrival'|trans }}</span>
+                {% endif %}
+
+                {% if not loop.last %}
+                    {% set next = stops[loop.index] %}
+                    {% set free = availability[loop.index0] %}
+                    <p class="timeline-segment{{ segment_in_portion ? ' is-active' }}">
+                        <span class="chip">{{ next.priceFromPrevious|money }}</span>
+                        {% if free > 0 %}
+                            <span class="chip chip-seats">{{ icon('seat', 'icon-sm') }}{{ 'trip.seats_left'|trans({'%count%': free}) }}</span>
+                        {% else %}
+                            <span class="chip chip-full">{{ 'trip.full'|trans }}</span>
+                        {% endif %}
+                    </p>
+                {% endif %}
+            </div>
+        </li>
+    {% endfor %}
+</ol>

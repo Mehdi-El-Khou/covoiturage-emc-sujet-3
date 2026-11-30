@@ -1,0 +1,136 @@
+{% set locale = app.request.locale %}
+{% set mode = current_mode() %}
+{% set route = app.request.attributes.get('_route') %}
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ locale == 'ar' ? 'rtl' : 'ltr' }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{{ app_brand }}{% endblock %}</title>
+        <meta name="description" content="{{ 'app.tagline'|trans }}">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230f6b52%22/><path d=%22M9 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm14-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 19h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/></svg>">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        {% if locale == 'ar' %}
+            <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+            <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+        {% else %}
+            <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+            <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+        {% endif %}
+
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    {% set is_auth = route in ['app_login', 'app_register'] %}
+    <body class="mode-{{ mode }}{{ is_auth ? ' page-auth' }}">
+        <a class="skip-link" href="#main">{{ 'nav.skip'|trans }}</a>
+
+        <header class="site-header">
+            <div class="container nav">
+                <a class="brand" href="{{ path('app_home') }}" aria-label="{{ app_brand }}">
+                    <span class="brand-mark" aria-hidden="true">{{ icon('route') }}</span>
+                    <span class="brand-text">
+                        <span class="brand-name">{{ app_brand }}</span>
+                    </span>
+                </a>
+
+                <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+                <label for="nav-toggle" class="nav-burger" aria-label="{{ 'nav.menu'|trans }}">
+                    <span></span><span></span><span></span>
+                </label>
+
+                <div class="nav-panel">
+                    <nav class="nav-links" aria-label="{{ 'nav.menu'|trans }}">
+                        {% if not app.user %}
+                            <a href="{{ path('app_home') }}#features">{{ 'nav.features'|trans }}</a>
+                            <a href="{{ path('app_home') }}#modes">{{ 'nav.modes'|trans }}</a>
+                        {% elseif mode == 'driver' %}
+                            <a href="{{ path('app_driver_dashboard') }}" class="{{ route == 'app_driver_dashboard' or route == 'app_driver_trip_show' ? 'is-active' }}">{{ 'nav.my_trips'|trans }}</a>
+                            <a href="{{ path('app_driver_trip_new') }}" class="{{ route == 'app_driver_trip_new' ? 'is-active' }}">{{ 'nav.publish'|trans }}</a>
+                            <a href="{{ path('app_driver_vehicles') }}" class="{{ route == 'app_driver_vehicles' ? 'is-active' }}">{{ 'nav.vehicles'|trans }}</a>
+                        {% else %}
+                            <a href="{{ path('app_trip_search') }}" class="{{ route == 'app_trip_search' or route == 'app_trip_show' ? 'is-active' }}">{{ 'nav.search'|trans }}</a>
+                            <a href="{{ path('app_booking_index') }}" class="{{ route == 'app_booking_index' ? 'is-active' }}">{{ 'nav.bookings'|trans }}</a>
+                        {% endif %}
+                    </nav>
+
+                    <div class="nav-tools">
+                        {% if app.user %}
+                            <div class="mode-switch" role="group" aria-label="{{ 'mode.label'|trans }}">
+                                <a href="{{ path('app_mode_switch', {mode: 'passenger'}) }}" class="mode-link {{ mode == 'passenger' ? 'is-active' }}"{% if mode == 'passenger' %} aria-current="true"{% endif %}>{{ 'mode.passenger'|trans }}</a>
+                                <a href="{{ path('app_mode_switch', {mode: 'driver'}) }}" class="mode-link {{ mode == 'driver' ? 'is-active' }}"{% if mode == 'driver' %} aria-current="true"{% endif %}>{{ 'mode.driver'|trans }}</a>
+                            </div>
+                        {% endif %}
+
+                        <div class="lang-switch" role="navigation" aria-label="{{ 'nav.language'|trans }}">
+                            {% for code, label in {fr: 'FR', en: 'EN', ar: 'AR'} %}
+                                <a href="{{ path('app_locale_switch', {locale: code}) }}" data-turbo="false" lang="{{ code }}" class="lang-link {{ locale == code ? 'is-active' }}" title="{{ {fr: 'Français', en: 'English', ar: 'العربية'}[code] }}"{% if locale == code %} aria-current="true"{% endif %}>{{ label }}</a>
+                            {% endfor %}
+                        </div>
+
+                        {% if app.user %}
+                            <details class="menu" data-controller="dropdown">
+                                <summary class="menu-trigger menu-user">
+                                    {{ include('_partials/avatar.html.twig', {user: app.user, size: 'sm'}) }}
+                                    <span class="menu-user-name">{{ app.user.firstName }}</span>
+                                    {{ icon('chevron', 'icon-sm') }}
+                                </summary>
+                                <div class="menu-list menu-list-end">
+                                    <p class="menu-label">{{ app.user.fullName }}</p>
+                                    <a href="{{ path('app_account') }}">{{ 'nav.account'|trans }}</a>
+                                    <a href="{{ path('app_profile_show', {id: app.user.id}) }}">{{ 'nav.public_profile'|trans }}</a>
+                                    <hr>
+                                    <a href="{{ path('app_booking_index') }}">{{ 'nav.bookings'|trans }}</a>
+                                    <a href="{{ path('app_driver_dashboard') }}">{{ 'nav.driver_space'|trans }}</a>
+                                    <hr>
+                                    <a class="menu-danger" href="{{ path('app_logout') }}" data-turbo="false">{{ 'nav.logout'|trans }}</a>
+                                </div>
+                            </details>
+                        {% else %}
+                            <div class="nav-auth">
+                                <a class="nav-login" href="{{ path('app_login') }}">{{ 'nav.login'|trans }}</a>
+                                <a class="btn btn-primary btn-sm" href="{{ path('app_register') }}">{{ 'nav.register'|trans }}</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main">
+            {% set flashes = app.flashes %}
+            {% if flashes is not empty %}
+                <div class="container flashes" role="status">
+                    {% for type, messages in flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ type }}">
+                                {{ icon(type == 'success' ? 'check' : 'info') }}
+                                <span>{{ message|trans }}</span>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block body %}{% endblock %}
+        </main>
+
+        {% if not is_auth %}
+            <footer class="site-footer">
+                <div class="container footer-inner">
+                    <div>
+                        <span class="brand brand-footer">
+                            <span class="brand-mark" aria-hidden="true">{{ icon('route') }}</span>
+                            <span class="brand-name">{{ app_brand }}</span>
+                        </span>
+                        <p>{{ 'app.tagline'|trans }}</p>
+                    </div>
+                    <p class="footer-note">{{ 'footer.simulated'|trans }}</p>
+                </div>
+            </footer>
+        {% endif %}
+    </body>
+</html>

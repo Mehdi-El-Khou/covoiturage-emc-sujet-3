@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ profile.displayName }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container container-narrow">
+        <div class="card card-pad profile-head">
+            {{ include('_partials/avatar.html.twig', {user: profile, size: 'xl'}) }}
+            <div>
+                <h1>{{ profile.displayName }}</h1>
+                <p class="person-meta">
+                    {{ include('_partials/rating.html.twig', {summary: rating}) }}
+                    <span>· {{ 'profile.member_since'|trans({'%date%': profile.createdAt|day_long}) }}</span>
+                </p>
+                {% if profile.bio %}
+                    <p class="quote">{{ profile.bio }}</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-icon">{{ icon('car') }}</span>
+                <strong>{{ trips_as_driver }}</strong>
+                <span>{{ 'profile.stat_driver'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('seat') }}</span>
+                <strong>{{ trips_as_passenger }}</strong>
+                <span>{{ 'profile.stat_passenger'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('x') }}</span>
+                <strong>{{ cancelled_trips }}</strong>
+                <span>{{ 'profile.stat_cancelled'|trans }}</span>
+            </div>
+        </div>
+
+        <h2 class="list-title">{{ 'profile.reviews'|trans }} <span class="count">{{ rating.count }}</span></h2>
+        {% if reviews is empty %}
+            <div class="empty">
+                {{ icon('star') }}
+                <h3>{{ 'profile.no_reviews_title'|trans }}</h3>
+                <p>{{ 'profile.no_reviews_text'|trans }}</p>
+            </div>
+        {% else %}
+            <div class="stack">
+                {% for review in reviews %}
+                    <article class="card card-pad review">
+                        <div class="review-head">
+                            {{ include('_partials/avatar.html.twig', {user: review.author, size: 'sm'}) }}
+                            <strong>{{ review.author.displayName }}</strong>
+                            <span class="stars">
+                                {% for i in 1..5 %}{{ icon('star', i <= review.rating ? 'icon-sm on' : 'icon-sm') }}{% endfor %}
+                            </span>
+                            <time class="review-date">{{ review.createdAt|day }}</time>
+                        </div>
+                        {% if review.comment %}
+                            <p>{{ review.comment }}</p>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

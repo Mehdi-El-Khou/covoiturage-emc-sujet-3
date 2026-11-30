@@ -1,0 +1,54 @@
+user:
+  email:
+    taken: An account already exists with this email address.
+  phone:
+    invalid: This phone number is not valid.
+  password:
+    mismatch: The two passwords do not match.
+  photo:
+    type: The profile photo must be JPEG, PNG or WebP.
+    size: The profile photo must not exceed 3 MB.
+  national_id:
+    invalid: Enter a valid national ID number.
+
+stop:
+  city:
+    required: Choose the city for this stop.
+  time:
+    required: Enter the date and time for this stop.
+
+trip:
+  vehicle:
+    required: Choose a vehicle.
+  seats:
+    exceeds_vehicle: 'This vehicle cannot offer more than {{ limit }} seat(s).'
+  stops:
+    min: A ride has at least two stops, a departure and an arrival.
+    duplicate_city: This city is already part of the ride.
+    chronology: This stop must take place after the previous one.
+    price: Enter a price of at least 1 MAD for this leg.
+    past: The departure must be in the future.
+
+vehicle:
+  photo:
+    required: Add a photo of the vehicle.
+    type: The photo must be JPEG, PNG or WebP.
+    size: The photo must not exceed 3 MB.
+  plate:
+    invalid: Enter a valid licence plate (e.g. 12345-A-33).
+  ai:
+    not_a_car: The front photo does not show a car. Upload a real vehicle photo.
+    rear_not_a_car: The rear photo does not show a car.
+    brand_mismatch: The car in the photo does not match the make / model you entered.
+    plate_mismatch: The plate visible in the photo does not match the plate you entered. Please resubmit a clear rear photo.
+    plate_unreadable: The plate is not readable on the rear photo. Please resubmit a sharper, better-framed image.
+    plate_card_mismatch: The plate you entered does not match the one read on the registration card. Please resubmit clearer photos.
+    card_plate_unreadable: The plate is not readable on the registration card. Please resubmit sharper recto/verso photos.
+    card_unreadable: The registration-card photos are unreadable or do not look like a registration card. Please resubmit them.
+    front_unreadable: The front photo is unreadable or too small. Please resubmit a better image.
+    rear_unreadable: The rear photo is unreadable or too small. Please resubmit a better image.
+    rejected: The vehicle photos were rejected by the automatic check.
+
+review:
+  rating:
+    required: Choose a rating from 1 to 5 stars.

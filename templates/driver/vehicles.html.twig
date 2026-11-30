@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'vehicle.title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container">
+        <a class="back-link" href="{{ path('app_driver_dashboard') }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'driver.title'|trans }}</a>
+
+        <header class="page-head">
+            <div>
+                <h1>{{ 'vehicle.title'|trans }}</h1>
+                <p>{{ 'vehicle.subtitle'|trans }}</p>
+            </div>
+        </header>
+
+        <div class="trip-layout trip-layout-even">
+            <div class="stack">
+                {% if vehicles is empty %}
+                    <div class="empty">
+                        {{ icon('car') }}
+                        <h3>{{ 'vehicle.empty_title'|trans }}</h3>
+                        <p>{{ 'vehicle.empty_text'|trans }}</p>
+                    </div>
+                {% else %}
+                    {% for vehicle in vehicles %}
+                        <article class="card vehicle">
+                            <div class="vehicle-photos">
+                                {% if vehicle.photoFrontPath %}
+                                    <img class="vehicle-photo" src="{{ vehicle.photoFrontPath }}" alt="{{ vehicle.label }} — {{ 'vehicle.photo_front'|trans }}" width="96" height="72" loading="lazy">
+                                {% endif %}
+                                {% if vehicle.photoRearPath %}
+                                    <img class="vehicle-photo" src="{{ vehicle.photoRearPath }}" alt="{{ vehicle.label }} — {{ 'vehicle.photo_rear'|trans }}" width="96" height="72" loading="lazy">
+                                {% endif %}
+                                {% if not vehicle.photoFrontPath and not vehicle.photoRearPath %}
+                                    <span class="stat-icon">{{ icon('car') }}</span>
+                                {% endif %}
+                            </div>
+                            <div class="vehicle-body">
+                                <strong>{{ vehicle.label }}</strong>
+                                <span>
+                                    <span dir="ltr">{{ vehicle.plate }}</span>
+                                    {% if vehicle.color %} · {{ vehicle.color }}{% endif %}
+                                    · {{ 'vehicle.seats'|trans({'%count%': vehicle.seats}) }}
+                                </span>
+                                {% if vehicle.registrationCardRectoPath or vehicle.registrationCardVersoPath %}
+                                    <span class="vehicle-card-no">{{ 'vehicle.registration_card'|trans }} · {{ 'vehicle.card_photos_ok'|trans }}</span>
+                                {% endif %}
+                            </div>
+                            <form method="post" action="{{ path('app_driver_vehicle_delete', {id: vehicle.id}) }}"
+                                  data-turbo-confirm="{{ 'vehicle.delete_confirm'|trans }}"
+                                  data-confirm-title="{{ 'vehicle.delete_confirm_title'|trans }}"
+                                  data-confirm-ok="{{ 'vehicle.delete_confirm_ok'|trans }}"
+                                  data-confirm-cancel="{{ 'common.cancel'|trans }}"
+                                  data-confirm-tone="danger">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete-vehicle' ~ vehicle.id) }}">
+                                <button class="btn-icon" type="submit" title="{{ 'vehicle.delete'|trans }}" aria-label="{{ 'vehicle.delete'|trans }}">{{ icon('trash') }}</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="card card-pad">
+                <h2>{{ 'vehicle.add'|trans }}</h2>
+                <p class="card-lead">{{ 'vehicle.ai_help'|trans }}</p>
+                {{ form_start(form, {attr: {class: 'form'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="field-pair">
+                        {{ form_row(form.brand) }}
+                        {{ form_row(form.model) }}
+                    </div>
+                    <div class="field-pair">
+                        {{ form_row(form.plate) }}
+                        {{ form_row(form.color) }}
+                    </div>
+                    {{ form_row(form.seats) }}
+                    <div class="field-pair">
+                        {{ form_row(form.photoFrontFile) }}
+                        {{ form_row(form.photoRearFile) }}
+                    </div>
+                    <div class="field-pair">
+                        {{ form_row(form.registrationCardRectoFile) }}
+                        {{ form_row(form.registrationCardVersoFile) }}
+                    </div>
+                    <button class="btn btn-primary" type="submit">{{ icon('plus') }}{{ 'vehicle.add_submit'|trans }}</button>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

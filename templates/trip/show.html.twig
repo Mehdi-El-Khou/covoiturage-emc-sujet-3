@@ -1,0 +1,172 @@
+{% extends 'base.html.twig' %}
+
+{% set departure = stops|first %}
+{% set arrival = stops|last %}
+{% set driver = trip.driver %}
+
+{% block title %}{{ departure.city|city }} {{ arrow() }} {{ arrival.city|city }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container">
+        <a class="back-link" href="{{ path('app_trip_search') }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'trip.back_to_search'|trans }}</a>
+
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">{{ icon('calendar', 'icon-sm') }}{{ departure.scheduledAt|day_long }}</p>
+                <h1>{{ departure.city|city }} <span class="arrow" aria-hidden="true">{{ arrow() }}</span> {{ arrival.city|city }}</h1>
+            </div>
+            {% if trip.cancelled %}
+                <span class="badge badge-danger badge-lg">{{ 'trip.status.cancelled'|trans }}</span>
+            {% elseif departed %}
+                <span class="badge badge-muted badge-lg">{{ 'trip.status.departed'|trans }}</span>
+            {% endif %}
+        </header>
+
+        <div class="trip-layout">
+            <div class="stack">
+                <article class="card card-pad">
+                    <h2>{{ 'trip.itinerary'|trans }}</h2>
+                    <p class="card-lead">{{ 'trip.itinerary_help'|trans }}</p>
+                    {{ include('_partials/timeline.html.twig', {
+                        stops: stops,
+                        availability: availability,
+                        from_position: offer.fromStop.position,
+                        to_position: offer.toStop.position,
+                    }) }}
+                </article>
+
+                {{ include('_partials/trips_map.html.twig', {
+                    map_routes: map_routes,
+                    compact: true,
+                    title: 'map.title_trip'|trans,
+                    subtitle: 'map.subtitle_trip'|trans,
+                }) }}
+
+                <article class="card card-pad">
+                    <h2>{{ 'trip.driver'|trans }}</h2>
+                    <a class="person" href="{{ path('app_profile_show', {id: driver.id}) }}">
+                        {{ include('_partials/avatar.html.twig', {user: driver, size: 'lg'}) }}
+                        <span class="person-body">
+                            <strong>{{ driver.displayName }}</strong>
+                            <span class="person-meta">
+                                {{ include('_partials/rating.html.twig', {summary: driver_rating}) }}
+                                <span>· {{ 'profile.trips_done'|trans({'%count%': driver_trips}) }}</span>
+                            </span>
+                        </span>
+                        {{ icon('arrow', 'icon-sm flip') }}
+                    </a>
+                    {% if driver.bio %}
+                        <p class="quote">{{ driver.bio }}</p>
+                    {% endif %}
+
+                    <dl class="facts">
+                        <div>
+                            <dt>{{ icon('car', 'icon-sm') }}{{ 'trip.vehicle'|trans }}</dt>
+                            <dd class="vehicle-fact">
+                                {% if trip.vehicle.photoFrontPath %}
+                                    <img class="vehicle-photo vehicle-photo-sm" src="{{ trip.vehicle.photoFrontPath }}" alt="{{ trip.vehicle.label }}" width="72" height="54" loading="lazy">
+                                {% endif %}
+                                {% if trip.vehicle.photoRearPath %}
+                                    <img class="vehicle-photo vehicle-photo-sm" src="{{ trip.vehicle.photoRearPath }}" alt="{{ trip.vehicle.label }}" width="72" height="54" loading="lazy">
+                                {% endif %}
+                                <span>{{ trip.vehicle.label }}{% if trip.vehicle.color %} · {{ trip.vehicle.color }}{% endif %}</span>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>{{ icon('users', 'icon-sm') }}{{ 'trip.seats_offered'|trans }}</dt>
+                            <dd>{{ trip.seatsTotal }}</dd>
+                        </div>
+                    </dl>
+
+                    {% if trip.description %}
+                        <h3>{{ 'trip.description'|trans }}</h3>
+                        <p>{{ trip.description|nl2br }}</p>
+                    {% endif %}
+                </article>
+            </div>
+
+            <aside class="card card-pad booking-box">
+                <h2>{{ 'booking.box_title'|trans }}</h2>
+
+                {% if trip.cancelled %}
+                    <div class="alert alert-error">{{ icon('info') }}<span>{{ 'booking.box_cancelled'|trans }}</span></div>
+                {% elseif is_owner %}
+                    <div class="alert alert-info">{{ icon('info') }}<span>{{ 'booking.box_owner'|trans }}</span></div>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_driver_trip_show', {id: trip.id}) }}">{{ 'booking.box_manage'|trans }}</a>
+                {% elseif not bookable %}
+                    <div class="alert alert-info">{{ icon('info') }}<span>{{ 'booking.box_departed'|trans }}</span></div>
+                {% elseif app.user %}
+                    <form method="post" action="{{ path('app_trip_book', {id: trip.id}) }}" class="form"
+                          data-controller="booking"
+                          data-booking-config-value="{{ booking_data|json_encode }}"
+                          data-booking-price-template-value="{{ 'common.price'|trans({'%amount%': '__AMOUNT__'}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('book' ~ trip.id) }}">
+
+                        <div class="field">
+                            <label for="book-from">{{ 'booking.from'|trans }}</label>
+                            <select id="book-from" name="from" data-booking-target="from" data-action="booking#refresh">
+                                {% for stop in stops %}
+                                    {% if not loop.last %}
+                                        <option value="{{ stop.id }}"{% if stop.id == offer.fromStop.id %} selected{% endif %}{% if stop.scheduledAt <= now %} disabled{% endif %}>
+                                            {{ stop.city|city }} · {{ stop.scheduledAt|date('H:i') }}
+                                        </option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="book-to">{{ 'booking.to'|trans }}</label>
+                            <select id="book-to" name="to" data-booking-target="to" data-action="booking#refresh">
+                                {% for stop in stops %}
+                                    {% if not loop.first %}
+                                        <option value="{{ stop.id }}"{% if stop.id == offer.toStop.id %} selected{% endif %}>
+                                            {{ stop.city|city }} · {{ stop.scheduledAt|date('H:i') }}
+                                        </option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="book-seats">{{ 'booking.seats'|trans }}</label>
+                            <select id="book-seats" name="seats" data-booking-target="seats" data-action="booking#refresh">
+                                {% for n in 1..booking_data.maxSeats %}
+                                    <option value="{{ n }}"{% if n > offer.availableSeats and n > 1 %} disabled{% endif %}>{{ n }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <dl class="summary">
+                            <div><dt>{{ 'booking.price_per_seat'|trans }}</dt><dd data-booking-target="unit">{{ offer.price|money }}</dd></div>
+                            <div><dt>{{ 'booking.seats_available'|trans }}</dt><dd data-booking-target="available">{{ offer.availableSeats }}</dd></div>
+                            <div class="summary-total"><dt>{{ 'booking.total'|trans }}</dt><dd data-booking-target="total">{{ offer.price|money }}</dd></div>
+                        </dl>
+
+                        <p class="field-errors" data-booking-target="full"{% if offer.availableSeats > 0 %} hidden{% endif %}>{{ 'booking.portion_full'|trans }}</p>
+
+                        <button class="btn btn-primary btn-block" type="submit" data-booking-target="submit"{% if offer.availableSeats < 1 %} disabled{% endif %}>
+                            {{ 'booking.submit'|trans }}
+                        </button>
+                        <p class="fine-print">{{ icon('shield', 'icon-sm') }}{{ 'booking.simulated_payment'|trans }}</p>
+                    </form>
+                {% else %}
+                    <dl class="summary">
+                        <div><dt>{{ 'booking.portion'|trans }}</dt><dd>{{ offer.fromStop.city|city }} {{ arrow() }} {{ offer.toStop.city|city }}</dd></div>
+                        <div><dt>{{ 'booking.price_per_seat'|trans }}</dt><dd>{{ offer.price|money }}</dd></div>
+                        <div><dt>{{ 'booking.seats_available'|trans }}</dt><dd>{{ offer.availableSeats }}</dd></div>
+                    </dl>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_trip_book_start', {id: trip.id, from: offer.fromStop.id, to: offer.toStop.id}) }}">
+                        {{ 'booking.login_to_book'|trans }}
+                    </a>
+                    <p class="auth-switch">
+                        {{ 'auth.no_account'|trans }}
+                        <a href="{{ path('app_register') }}">{{ 'auth.create_account'|trans }}</a>
+                    </p>
+                {% endif %}
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

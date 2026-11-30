@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'driver.title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% macro trip_row(trip, now) %}
+    {% set departure = trip.departureStop %}
+    {% set arrival = trip.arrivalStop %}
+    {% set stop_count = trip.stops|length %}
+    <a class="card trip-row{{ trip.cancelled ? ' booking-off' }}" href="{{ path('app_driver_trip_show', {id: trip.id}) }}">
+        <div class="trip-row-date">
+            <strong>{{ departure.scheduledAt|date('H:i') }}</strong>
+            <span>{{ departure.scheduledAt|day }}</span>
+        </div>
+        <div class="trip-row-route">
+            <strong>{{ departure.city|city }} <span class="arrow" aria-hidden="true">{{ arrow() }}</span> {{ arrival.city|city }}</strong>
+            <span>
+                {% if stop_count > 2 %}
+                    {{ 'trip.stops_count'|trans({'%count%': stop_count - 2}) }}
+                {% else %}
+                    {{ 'trip.direct'|trans }}
+                {% endif %}
+                · {{ trip.vehicle.label }}
+            </span>
+        </div>
+        <div class="trip-row-stats">
+            <span>{{ icon('users', 'icon-sm') }}{{ 'driver.booked_seats'|trans({'%count%': trip.bookedSeatsCount}) }}</span>
+            <span>{{ icon('wallet', 'icon-sm') }}{{ trip.expectedRevenue|money }}</span>
+        </div>
+        <div class="trip-row-status">
+            {% if trip.cancelled %}
+                <span class="badge badge-danger">{{ 'trip.status.cancelled'|trans }}</span>
+            {% elseif trip.finished(now) %}
+                <span class="badge badge-muted">{{ 'trip.status.finished'|trans }}</span>
+            {% elseif trip.hasDeparted(now) %}
+                <span class="badge badge-accent">{{ 'trip.status.in_progress'|trans }}</span>
+            {% else %}
+                <span class="badge badge-success">{{ 'trip.status.published'|trans }}</span>
+            {% endif %}
+            {{ icon('arrow', 'icon-sm flip') }}
+        </div>
+    </a>
+{% endmacro %}
+
+{% block body %}
+<section class="page">
+    <div class="container">
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">{{ icon('car', 'icon-sm') }}{{ 'mode.driver'|trans }}</p>
+                <h1>{{ 'driver.title'|trans }}</h1>
+                <p>{{ 'driver.subtitle'|trans }}</p>
+            </div>
+            <a class="btn btn-primary" href="{{ path('app_driver_trip_new') }}">{{ icon('plus') }}{{ 'nav.publish'|trans }}</a>
+        </header>
+
+        {% if not has_vehicle %}
+            <div class="alert alert-info">
+                {{ icon('info') }}
+                <span>{{ 'driver.no_vehicle'|trans }}</span>
+                <a class="btn btn-primary btn-sm" href="{{ path('app_driver_vehicles') }}">{{ 'vehicle.add'|trans }}</a>
+            </div>
+        {% endif %}
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-icon">{{ icon('route') }}</span>
+                <strong>{{ upcoming|length }}</strong>
+                <span>{{ 'driver.stat_upcoming'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('users') }}</span>
+                <strong>{{ booked_seats }}</strong>
+                <span>{{ 'driver.stat_seats'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('wallet') }}</span>
+                <strong>{{ expected_revenue|money }}</strong>
+                <span>{{ 'driver.stat_revenue'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('star') }}</span>
+                <strong>{{ rating.count > 0 ? rating.average|number_format(1, '.', '') : '—' }}</strong>
+                <span>{{ 'driver.stat_rating'|trans({'%count%': rating.count}) }}</span>
+            </div>
+        </div>
+
+        <h2 class="list-title">{{ 'driver.upcoming'|trans }} <span class="count">{{ upcoming|length }}</span></h2>
+        {% if upcoming is empty %}
+            <div class="empty">
+                {{ icon('route') }}
+                <h3>{{ 'driver.empty_title'|trans }}</h3>
+                <p>{{ 'driver.empty_text'|trans }}</p>
+                <a class="btn btn-primary" href="{{ path('app_driver_trip_new') }}">{{ icon('plus') }}{{ 'nav.publish'|trans }}</a>
+            </div>
+        {% else %}
+            <div class="stack">
+                {% for trip in upcoming %}{{ _self.trip_row(trip, now) }}{% endfor %}
+            </div>
+        {% endif %}
+
+        {% if past is not empty %}
+            <h2 class="list-title">{{ 'driver.past'|trans }} <span class="count">{{ past|length }}</span></h2>
+            <div class="stack">
+                {% for trip in past %}{{ _self.trip_row(trip, now) }}{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

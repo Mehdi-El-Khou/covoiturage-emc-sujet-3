@@ -1,0 +1,446 @@
+app:
+  name: EMC Carpooling
+  tagline: Voyagez entre les villes du Maroc, en ne payant que votre portion de trajet.
+
+common:
+  price: '%amount% MAD'
+  back: Retour
+  cancel: Annuler
+  keep: Garder
+
+nav:
+  skip: Aller au contenu
+  menu: Menu
+  features: Pourquoi nous
+  modes: Pour qui
+  how: En pratique
+  search: Trajets
+  bookings: Réservations
+  my_trips: Tableau de bord
+  publish: Publier
+  vehicles: Véhicules
+  language: Langue
+  account: Mon compte
+  public_profile: Profil public
+  driver_space: Espace conducteur
+  login: Connexion
+  register: S'inscrire
+  logout: Déconnexion
+
+mode:
+  label: Mode
+  passenger: Passager
+  driver: Conducteur
+
+footer:
+  simulated: Démonstration académique — les paiements sont simulés, aucun débit n'est effectué.
+
+date:
+  format:
+    short: '%weekday% %day% %month%'
+    long: '%weekday% %day% %month% %year%'
+  duration:
+    minutes: '%minutes% min'
+    hours: '%hours% h %minutes%'
+  weekday:
+    1: lundi
+    2: mardi
+    3: mercredi
+    4: jeudi
+    5: vendredi
+    6: samedi
+    7: dimanche
+  weekday_short:
+    1: lun.
+    2: mar.
+    3: mer.
+    4: jeu.
+    5: ven.
+    6: sam.
+    7: dim.
+  month:
+    1: janvier
+    2: février
+    3: mars
+    4: avril
+    5: mai
+    6: juin
+    7: juillet
+    8: août
+    9: septembre
+    10: octobre
+    11: novembre
+    12: décembre
+  month_short:
+    1: janv.
+    2: févr.
+    3: mars
+    4: avr.
+    5: mai
+    6: juin
+    7: juil.
+    8: août
+    9: sept.
+    10: oct.
+    11: nov.
+    12: déc.
+
+home:
+  eyebrow: Entre les villes du Maroc
+  headline: Montez où vous voulez. Payez seulement le chemin que vous faites.
+  subtitle: Voyagez l'esprit tranquille. Des règles claires, des avis vérifiés et une réservation sécurisée pour chaque portion de trajet.
+  map_empty: Les trajets publiés apparaîtront ici sur la carte.
+  map_book: Réserver
+  map_guest_notice: Pour réserver cette place, connectez-vous ou créez un compte.
+  map_help: Survolez un trajet pour le voir, cliquez pour ouvrir la réservation.
+  map_title: La carte des trajets au Maroc
+  map_subtitle: '%count% villes desservies — les lignes montrent les trajets publiés en ce moment.'
+  map_legend_cities: '%count% villes'
+  map_legend_routes: '%count% trajets à venir'
+  map_note: Survolez une ville ou une ligne pour voir l'itinéraire. La réservation se fait après connexion.
+  map_price: '%amount% MAD'
+  map_seats: '%count% places libres'
+  demo:
+    badge: En route
+    seat: 1 place
+    city_a: Agadir
+    city_b: Essaouira
+    city_c: Marrakech
+    passenger_a: Salma
+    passenger_b: Youssef
+    caption: Une même place, deux voyageurs. Salma descend à Essaouira — Youssef prend le relais jusqu'à Marrakech.
+  cta_register: Créer mon compte
+  cta_login: J'ai déjà un compte
+  features_title: Pensé pour la route, pas pour la paperasse
+  features_subtitle: Des règles simples, transparentes, pour voyager l'esprit tranquille.
+  feature_price_title: Vous ne payez que votre portion
+  feature_price_text: Chaque étape a son prix. Agadir–Essaouira n'est pas le même tarif qu'Essaouira–Marrakech — et c'est normal.
+  feature_seats_title: Les places se libèrent au bon moment
+  feature_seats_text: Quand un passager descend, sa place redevient disponible pour quelqu'un qui monte plus loin.
+  feature_safe_title: Une place, un seul voyageur
+  feature_safe_text: Impossible de réserver deux fois la même place sur le même tronçon, même si deux personnes cliquent en même temps.
+  feature_cancel_title: Annuler, c'est clair dès le départ
+  feature_cancel_text: Remboursement total jusqu'à 24 h avant le départ, 50 % entre 24 h et 2 h, rien ensuite. Si le conducteur annule, tout le monde est remboursé.
+  feature_reviews_title: Des avis après le trajet, pas avant
+  feature_reviews_text: Seules les personnes qui ont vraiment voyagé ensemble peuvent se noter — une fois, après l'arrivée.
+  feature_lang_title: En français, en anglais, en arabe
+  feature_lang_text: Changez de langue quand vous voulez. En arabe, toute l'interface s'affiche naturellement de droite à gauche.
+  modes_title: Un compte. Deux façons de prendre la route.
+  modes_subtitle: Passez de passager à conducteur en un clic — sans tout recommencer.
+  passenger_title: Je voyage
+  passenger_text: Trouvez un trajet, réservez votre place, et suivez votre réservation jusqu'à l'arrivée.
+  passenger_point1: Cherchez par ville de départ, d'arrivée et date
+  passenger_point2: Réservez une ou plusieurs places sur la portion qui vous convient
+  passenger_point3: Consultez vos réservations et annulez si vos plans changent
+  passenger_point4: Laissez un avis au conducteur après le trajet
+  driver_title: Je conduis
+  driver_text: Proposez vos places, fixez vos prix, et gardez le fil de vos passagers.
+  driver_point1: Ajoutez votre véhicule, avec sa photo
+  driver_point2: Publiez vos étapes et le prix de chaque portion
+  driver_point3: Suivez les places libres et vos recettes prévues
+  driver_point4: Notez vos passagers une fois le trajet terminé
+  how_title: Trois gestes pour commencer
+  how_subtitle: Simple à comprendre. Rapide à prendre en main.
+  step1_title: Créez votre compte
+  step1_text: L'inscription est gratuite. Un seul profil suffit pour voyager et pour conduire.
+  step2_title: Choisissez votre rôle
+  step2_text: En mode passager, vous cherchez une place. En mode conducteur, vous en proposez.
+  step3_title: Voyagez, puis donnez votre avis
+  step3_text: Après l'arrivée, chacun peut noter l'autre. Ces retours aident les prochains voyageurs à choisir en confiance.
+  cta_title: Prêt à prendre la route ?
+  cta_text: Créez votre compte pour chercher un trajet, réserver une place ou publier le vôtre.
+
+map:
+  title: Carte des trajets
+  title_trip: Trajet sur la carte
+  subtitle_search: '%count% trajets affichés — cliquez une ligne pour voir horaires et étapes.'
+  subtitle_trip: Toutes les étapes avec leurs heures de passage.
+  legend_routes: '%count% trajets'
+  price: '%amount% MAD'
+  seats: '%count% places libres'
+  duration: '%minutes% min'
+  click_hint: Voir le trajet
+  help: Survolez une ville pour l'heure. Cliquez une ligne pour le détail complet.
+
+search:
+  title: Trouver un trajet
+  from: Départ
+  to: Arrivée
+  date: Date
+  seats: Places
+  submit: Rechercher
+  any_city: Toutes les villes
+  all_upcoming: Tous les départs à venir
+  results: '{0} Aucun trajet trouvé|{1} 1 trajet trouvé|]1,Inf[ %count% trajets trouvés'
+  empty_title: Aucun trajet ne correspond
+  empty_text: Essayez une autre date, ou retirez la ville d'arrivée pour voir tous les départs.
+  reset: Voir tous les trajets
+
+trip:
+  direct: Direct
+  stops_count: '{0} Direct|{1} 1 étape|]1,Inf[ %count% étapes'
+  partial: Portion du trajet
+  per_seat: par place
+  seats_left: '{0} Complet|{1} 1 place libre|]1,Inf[ %count% places libres'
+  full: Complet
+  departure: Départ
+  arrival: Arrivée
+  back_to_search: Retour à la recherche
+  itinerary: Itinéraire
+  itinerary_help: Chaque tronçon a son prix et son nombre de places libres. La portion sélectionnée est mise en avant.
+  driver: Conducteur
+  vehicle: Véhicule
+  seats_offered: Places proposées
+  description: Mot du conducteur
+  status:
+    published: Publié
+    in_progress: En cours
+    finished: Effectué
+    departed: Déjà parti
+    cancelled: Annulé
+  error:
+    not_yours: Ce trajet ne vous appartient pas.
+    already_cancelled: Ce trajet est déjà annulé.
+    already_departed: Ce trajet est déjà parti, il ne peut plus être annulé.
+    already_finished: Ce trajet est déjà terminé.
+
+booking:
+  title: Mes réservations
+  subtitle: Vos places réservées, à venir et passées.
+  upcoming: À venir
+  past: Historique
+  empty_title: Aucune réservation à venir
+  empty_text: Cherchez un trajet et réservez votre portion en quelques secondes.
+  box_title: Réserver
+  box_cancelled: Ce trajet a été annulé par le conducteur.
+  box_owner: C'est votre trajet. Vous ne pouvez pas le réserver vous-même.
+  box_manage: Gérer ce trajet
+  box_departed: Ce trajet est déjà parti, il n'est plus réservable.
+  from: Je monte à
+  to: Je descends à
+  seats: Nombre de places
+  portion: Portion
+  price_per_seat: Prix par place
+  seats_available: Places libres
+  total: Total à payer
+  portion_full: Il n'y a plus de place sur cette portion. Essayez une autre portion.
+  submit: Réserver et payer
+  simulated_payment: Paiement simulé — aucune carte bancaire n'est demandée.
+  login_to_book: Se connecter pour réserver
+  view_trip: Voir le trajet
+  cancel: Annuler
+  cancel_confirm_title: Annuler cette réservation ?
+  cancel_confirm: 'Vous serez remboursé à %percent% % du montant.'
+  cancel_confirm_ok: Confirmer l'annulation
+  refund_now: 'En annulant maintenant, vous êtes remboursé à %percent% %.'
+  refunded: 'Remboursé : %amount%'
+  seats_count: '{0} 0 place|{1} 1 place|]1,Inf[ %count% places'
+  status:
+    confirmed: Confirmée
+    completed: Effectuée
+    cancelled_passenger: Annulée par vous
+    cancelled_driver: Annulée par le conducteur
+  error:
+    trip_not_found: Ce trajet n'existe pas.
+    trip_cancelled: Ce trajet a été annulé.
+    own_trip: Vous ne pouvez pas réserver votre propre trajet.
+    invalid_portion: Cette portion n'est pas valide.
+    departed: Le véhicule est déjà passé par cette étape.
+    invalid_seats: Le nombre de places demandé n'est pas valide.
+    not_enough_seats: 'Il ne reste que %available% place(s) sur cette portion.'
+    not_yours: Cette réservation ne vous appartient pas.
+    already_cancelled: Cette réservation est déjà annulée.
+    too_late_to_cancel: Le trajet a commencé, il est trop tard pour annuler.
+
+review:
+  title: Donner mon avis
+  leave: Laisser un avis
+  yours: Votre note
+  submit: Publier mon avis
+  error:
+    not_allowed: Un avis se laisse une seule fois, et seulement après un trajet effectué.
+
+driver:
+  title: Espace conducteur
+  subtitle: Vos trajets publiés, vos passagers et vos recettes.
+  no_vehicle: Ajoutez d'abord un véhicule pour pouvoir publier un trajet.
+  stat_upcoming: Trajets à venir
+  stat_seats: Places réservées
+  stat_revenue: Recettes prévues
+  stat_rating: '{0} Aucun avis|{1} Note moyenne · 1 avis|]1,Inf[ Note moyenne · %count% avis'
+  upcoming: À venir
+  past: Historique
+  empty_title: Aucun trajet à venir
+  empty_text: Publiez votre prochain trajet avec ses étapes.
+  booked_seats: '{0} Aucune place réservée|{1} 1 place réservée|]1,Inf[ %count% places réservées'
+  new_title: Publier un trajet
+  new_subtitle: Décrivez votre itinéraire étape par étape. Les passagers pourront réserver n'importe quelle portion.
+  section_vehicle: Véhicule et places
+  section_stops: Itinéraire
+  section_stops_help: Ajoutez les étapes dans l'ordre du parcours. Pour chaque étape, indiquez le prix par place depuis l'étape précédente.
+  section_details: Informations pour les passagers
+  stop: Étape
+  add_stop: Ajouter une étape
+  remove_stop: Retirer cette étape
+  suggest_label: Prix conseillé
+  suggest_range: 'entre %low% et %high% MAD'
+  suggest_apply: Appliquer
+  suggest_applied: Appliqué
+  suggest_distance: '≈ %km% km'
+  suggest_source_model: calculé par notre modèle
+  suggest_source_estimate: estimation selon la distance
+  publish_submit: Publier le trajet
+  public_page: Voir la page publique
+  cancel_trip: Annuler le trajet
+  cancel_confirm_title: Annuler ce trajet ?
+  cancel_confirm: Tous les passagers seront remboursés à 100 %.
+  cancel_confirm_ok: Confirmer l'annulation
+  start_trip: Confirmer le départ
+  start_confirm_title: Confirmer le départ ?
+  start_confirm: Les passagers ne pourront plus annuler. Le trajet passe en cours.
+  start_confirm_ok: Démarrer
+  finish_trip: Confirmer l'arrivée
+  finish_confirm_title: Confirmer l'arrivée ?
+  finish_confirm: Le trajet sera marqué comme effectué. Les avis s'ouvrent.
+  finish_confirm_ok: Terminer
+  itinerary_help: Places encore libres sur chaque tronçon.
+  passengers: Passagers
+  no_passengers: Aucune réservation pour le moment.
+  booking_status:
+    cancelled_passenger: Annulée par le passager
+    cancelled_driver: Annulée avec le trajet
+
+vehicle:
+  title: Mes véhicules
+  subtitle: Les véhicules avec lesquels vous proposez des trajets.
+  add: Ajouter un véhicule
+  add_submit: Enregistrer le véhicule
+  empty_title: Aucun véhicule
+  empty_text: Ajoutez votre véhicule pour publier votre premier trajet.
+  seats: '{0} 0 place passager|{1} 1 place passager|]1,Inf[ %count% places passagers'
+  delete: Supprimer ce véhicule
+  delete_confirm_title: Supprimer ce véhicule ?
+  delete_confirm: Cette action est définitive. Les trajets déjà publiés ne sont pas concernés.
+  delete_confirm_ok: Supprimer
+  photo_front: Avant
+  photo_rear: Arrière
+  registration_card: Carte grise
+  card_photos_ok: recto / verso fournis
+  ai_help: Photos véhicule (avant/arrière) et carte grise (recto/verso) vérifiées automatiquement.
+  ai:
+    not_a_car: La photo avant ne montre pas une voiture. Ajoutez une vraie photo du véhicule.
+    rear_not_a_car: La photo arrière ne montre pas une voiture.
+    brand_mismatch: La voiture sur la photo ne correspond pas à la marque / au modèle saisis.
+    plate_mismatch: La plaque visible sur la photo ne correspond pas à l'immatriculation saisie. Renvoyez une photo arrière claire.
+    plate_unreadable: La plaque n'est pas lisible sur la photo arrière. Renvoyez une image plus nette et mieux cadrée.
+    plate_card_mismatch: L'immatriculation saisie ne correspond pas à celle lue sur la carte grise. Renvoyez des photos plus claires.
+    card_plate_unreadable: L'immatriculation n'est pas lisible sur la carte grise. Renvoyez le recto/verso plus nets.
+    card_unreadable: Les photos de carte grise sont illisibles ou ne semblent pas être une carte grise. Renvoyez-les.
+    front_unreadable: La photo avant est illisible ou trop petite. Renvoyez une meilleure image.
+    rear_unreadable: La photo arrière est illisible ou trop petite. Renvoyez une meilleure image.
+    rejected: Les photos du véhicule ont été refusées par le contrôle automatique.
+    offline_warning: 'Contrôle IA partiel — installez ultralytics+easyocr (ou OPENAI_API_KEY) pour détection voiture / plaque.'
+    service_unavailable: Le service de contrôle des photos est indisponible. Réessayez plus tard.
+
+account:
+  title: Mon compte
+  subtitle: Mettez à jour votre photo et vos informations. Elles sont visibles par les personnes avec qui vous voyagez.
+  section_identity: Identité
+  section_identity_help: Votre nom et votre téléphone, tels qu'ils apparaîtront sur vos trajets.
+  section_national_id: Carte nationale (CNIE)
+  section_national_id_help: Ajoutez le recto et le verso. Ces photos restent privées sur votre compte.
+  section_license: Permis de conduire
+  section_license_help: Ajoutez le recto et le verso de votre permis. Ces photos restent privées sur votre compte.
+  section_about: Présentation
+  section_about_help: Quelques mots pour rassurer vos compagnons de route.
+  save: Enregistrer les modifications
+
+profile:
+  no_rating: Nouveau membre
+  reviews_count: '{0} Aucun avis|{1} 1 avis|]1,Inf[ %count% avis'
+  trips_done: '{0} aucun trajet effectué|{1} 1 trajet effectué|]1,Inf[ %count% trajets effectués'
+  member_since: 'Membre depuis le %date%'
+  stat_driver: Trajets comme conducteur
+  stat_passenger: Trajets comme passager
+  stat_cancelled: Trajets annulés
+  reviews: Avis reçus
+  no_reviews_title: Pas encore d'avis
+  no_reviews_text: Les avis apparaissent ici après chaque trajet effectué.
+
+auth:
+  login_title: Connexion
+  login_subtitle: Accédez à vos trajets et réservations.
+  login_submit: Se connecter
+  no_account: Pas encore de compte ?
+  create_account: Créer un compte
+  have_account: Vous avez déjà un compte ?
+  register_title: Créer un compte
+  register_subtitle: Inscrivez-vous pour voyager ou proposer vos places.
+  register_submit: Créer mon compte
+  demo_title: Comptes de démonstration
+  demo_password: 'Mot de passe :'
+
+form:
+  email: Adresse e-mail
+  password: Mot de passe
+  password_help: 8 caractères au minimum.
+  password_confirm: Confirmer le mot de passe
+  first_name: Prénom
+  last_name: Nom
+  phone: Téléphone (facultatif)
+  bio: Présentation
+  bio_help: Quelques mots pour vous présenter à vos compagnons de route.
+  profile_photo: Photo de profil
+  profile_photo_help: JPEG, PNG ou WebP — 3 Mo maximum. Facultatif.
+  national_id_recto: CNIE — recto
+  national_id_recto_help: Photo du recto. JPEG, PNG ou WebP — 3 Mo max. Facultatif.
+  national_id_verso: CNIE — verso
+  national_id_verso_help: Photo du verso. JPEG, PNG ou WebP — 3 Mo max. Facultatif.
+  license_photo_recto: Permis — recto
+  license_photo_recto_help: Photo du recto. JPEG, PNG ou WebP — 3 Mo max. Facultatif.
+  license_photo_verso: Permis — verso
+  license_photo_verso_help: Photo du verso. JPEG, PNG ou WebP — 3 Mo max. Facultatif.
+  vehicle_brand: Marque
+  vehicle_model: Modèle
+  vehicle_color: Couleur (facultatif)
+  vehicle_plate: Immatriculation
+  vehicle_seats: Places passagers
+  vehicle_seats_help: Nombre de passagers que le véhicule peut accueillir, sans compter le conducteur.
+  vehicle_photo: Photo du véhicule
+  vehicle_photo_help: JPEG, PNG ou WebP — 3 Mo maximum. Obligatoire.
+  vehicle_photo_front: Photo avant du véhicule
+  vehicle_photo_front_help: Face avant. JPEG, PNG ou WebP — 3 Mo max. Vérifiée par IA.
+  vehicle_photo_rear: Photo arrière du véhicule
+  vehicle_photo_rear_help: Face arrière (plaque visible si possible). JPEG, PNG ou WebP — 3 Mo max.
+  vehicle_card_recto: Carte grise — recto
+  vehicle_card_recto_help: Photo du recto. JPEG, PNG ou WebP — 3 Mo max. Obligatoire.
+  vehicle_card_verso: Carte grise — verso
+  vehicle_card_verso_help: Photo du verso. JPEG, PNG ou WebP — 3 Mo max. Obligatoire.
+
+  trip_vehicle: Véhicule
+  trip_seats: Places proposées
+  trip_seats_help: Ne peut pas dépasser le nombre de places du véhicule.
+  trip_description: Message aux passagers (facultatif)
+  trip_description_help: Point de rendez-vous, bagages acceptés, pauses prévues…
+  stop_city: Ville
+  stop_city_placeholder: Choisir une ville
+  stop_time: Date et heure de passage
+  stop_price: Prix depuis l'étape précédente (MAD)
+  review_rating: Votre note
+  review_comment: Votre commentaire (facultatif)
+
+flash:
+  registered: Bienvenue ! Votre compte est créé.
+  invalid_token: Votre session a expiré. Rechargez la page et réessayez.
+  booked: Réservation confirmée. Le paiement a été simulé.
+  booking_cancelled: Votre réservation est annulée.
+  review_saved: Merci, votre avis est publié.
+  vehicle_needed: Ajoutez un véhicule avant de publier un trajet.
+  vehicle_added: Véhicule ajouté.
+  vehicle_deleted: Véhicule supprimé.
+  vehicle_in_use: Ce véhicule est utilisé par un de vos trajets, il ne peut pas être supprimé.
+  trip_published: Votre trajet est publié.
+  trip_started: Départ confirmé. Bonne route !
+  trip_finished: Arrivée confirmée. Vous pouvez noter vos passagers.
+  trip_cancelled: Trajet annulé. Les passagers ont été remboursés.
+  profile_saved: Votre profil est enregistré.

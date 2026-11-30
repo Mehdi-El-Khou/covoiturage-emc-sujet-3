@@ -1,0 +1,11 @@
+twig:
+    file_name_pattern: '*.twig'
+    form_themes:
+        - 'form/theme.html.twig'
+    globals:
+        # Nom de marque fixe — jamais traduit (FR / EN / AR).
+        app_brand: 'EMC Carpooling'
+
+when@test:
+    twig:
+        strict_variables: true

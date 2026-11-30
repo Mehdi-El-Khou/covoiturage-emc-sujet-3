@@ -1,0 +1,54 @@
+user:
+  email:
+    taken: Un compte existe déjà avec cette adresse e-mail.
+  phone:
+    invalid: Ce numéro de téléphone n'est pas valide.
+  password:
+    mismatch: Les deux mots de passe ne sont pas identiques.
+  photo:
+    type: La photo de profil doit être au format JPEG, PNG ou WebP.
+    size: La photo de profil ne doit pas dépasser 3 Mo.
+  national_id:
+    invalid: Indiquez un numéro de carte nationale valide.
+
+stop:
+  city:
+    required: Choisissez la ville de cette étape.
+  time:
+    required: Indiquez la date et l'heure de passage.
+
+trip:
+  vehicle:
+    required: Choisissez un véhicule.
+  seats:
+    exceeds_vehicle: 'Ce véhicule ne peut pas proposer plus de {{ limit }} place(s).'
+  stops:
+    min: Un trajet comporte au moins deux étapes, un départ et une arrivée.
+    duplicate_city: Cette ville apparaît déjà dans le trajet.
+    chronology: Cette étape doit avoir lieu après la précédente.
+    price: Indiquez un prix d'au moins 1 MAD pour ce tronçon.
+    past: Le départ doit être dans le futur.
+
+vehicle:
+  photo:
+    required: Ajoutez une photo du véhicule.
+    type: La photo doit être au format JPEG, PNG ou WebP.
+    size: La photo ne doit pas dépasser 3 Mo.
+  plate:
+    invalid: Indiquez une immatriculation valide (ex. 12345-A-33).
+  ai:
+    not_a_car: La photo avant ne montre pas une voiture. Ajoutez une vraie photo du véhicule.
+    rear_not_a_car: La photo arrière ne montre pas une voiture.
+    brand_mismatch: La voiture sur la photo ne correspond pas à la marque / au modèle saisis.
+    plate_mismatch: La plaque visible sur la photo ne correspond pas à l'immatriculation saisie. Renvoyez une photo arrière claire.
+    plate_unreadable: La plaque n'est pas lisible sur la photo arrière. Renvoyez une image plus nette et mieux cadrée.
+    plate_card_mismatch: L'immatriculation saisie ne correspond pas à celle lue sur la carte grise. Renvoyez des photos plus claires.
+    card_plate_unreadable: L'immatriculation n'est pas lisible sur la carte grise. Renvoyez le recto/verso plus nets.
+    card_unreadable: Les photos de carte grise sont illisibles ou ne semblent pas être une carte grise. Renvoyez-les.
+    front_unreadable: La photo avant est illisible ou trop petite. Renvoyez une meilleure image.
+    rear_unreadable: La photo arrière est illisible ou trop petite. Renvoyez une meilleure image.
+    rejected: Les photos du véhicule ont été refusées par le contrôle automatique.
+
+review:
+  rating:
+    required: Choisissez une note de 1 à 5 étoiles.

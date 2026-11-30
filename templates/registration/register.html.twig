@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'auth.register_title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="auth">
+    <div class="auth-shell auth-shell-wide">
+        <div class="auth-card">
+            <header class="auth-card-head">
+                <h1>{{ 'auth.register_title'|trans }}</h1>
+                <p>{{ 'auth.register_subtitle'|trans }}</p>
+            </header>
+
+            {{ form_start(form, {attr: {class: 'form auth-form'}}) }}
+                {{ form_errors(form) }}
+                <div class="field-pair">
+                    {{ form_row(form.firstName) }}
+                    {{ form_row(form.lastName) }}
+                </div>
+                {{ form_row(form.email) }}
+                {{ form_row(form.phone) }}
+                <div class="field-pair">
+                    {{ form_row(form.plainPassword.first) }}
+                    {{ form_row(form.plainPassword.second) }}
+                </div>
+                {{ form_errors(form.plainPassword) }}
+                <button class="btn btn-primary btn-block btn-lg" type="submit">{{ 'auth.register_submit'|trans }}</button>
+            {{ form_end(form) }}
+
+            <p class="auth-switch">
+                {{ 'auth.have_account'|trans }}
+                <a href="{{ path('app_login') }}">{{ 'auth.login_submit'|trans }}</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

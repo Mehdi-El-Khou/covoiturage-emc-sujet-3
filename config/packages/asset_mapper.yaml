@@ -1,0 +1,14 @@
+framework:
+    asset_mapper:
+        # The paths to make available to the asset mapper.
+        paths:
+            - assets/
+        missing_import_mode: strict
+        # false dès que APP_DEBUG=0 : sert public/assets (fichiers statiques).
+        # En debug, chaque .css/.js passe par PHP → site très lent sur php -S.
+        server: '%kernel.debug%'
+
+when@prod:
+    framework:
+        asset_mapper:
+            missing_import_mode: warn

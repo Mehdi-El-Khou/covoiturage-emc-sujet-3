@@ -1,0 +1,17 @@
+when@dev:
+    web_profiler:
+        # Lié à APP_DEBUG : APP_DEBUG=0 = pas de toolbar, pages beaucoup plus rapides.
+        toolbar: '%kernel.debug%'
+        intercept_redirects: false
+
+    framework:
+        profiler:
+            collect: '%kernel.debug%'
+            collect_serializer_data: false
+
+
+when@test:
+    framework:
+        profiler:
+            collect: false
+            collect_serializer_data: true

@@ -1,0 +1,42 @@
+{#
+    Carte interactive des trajets (recherche, fiche ou vitrine).
+    Variables : map_routes (list), compact (bool), title/subtitle (optionnel),
+    guest (bool) : vitrine — clic = fiche réservation, bouton → connexion.
+    Chez les utilisateurs connectés, le détail du trajet s'affiche sous la carte
+    (il ne la masque plus). Sur la vitrine, il reste en overlay.
+#}
+{% set compact = compact|default(false) %}
+{% set guest = guest|default(false) %}
+{% if map_routes is not empty %}
+<section class="trips-map-block{{ compact ? ' trips-map-block-compact' }}{{ guest ? ' trips-map-block-guest' }}">
+    {% if title is defined %}
+        <div class="section-head">
+            <div>
+                <h2>{{ title }}</h2>
+                {% if subtitle is defined %}<p>{{ subtitle }}</p>{% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    <div
+        class="morocco-map-shell"
+        data-controller="morocco-map"
+        data-morocco-map-routes-value="{{ map_routes|json_encode|e('html_attr') }}"
+        data-morocco-map-routes-label-value="{{ 'map.legend_routes'|trans({'%count%': map_routes|length}) }}"
+        data-morocco-map-price-template-value="{{ 'map.price'|trans({'%amount%': '%amount%'}) }}"
+        data-morocco-map-seats-template-value="{{ 'map.seats'|trans({'%count%': '%count%'}) }}"
+        data-morocco-map-duration-template-value="{{ 'map.duration'|trans({'%minutes%': '%minutes%'}) }}"
+        data-morocco-map-click-hint-value="{{ (click_hint|default('map.click_hint'))|trans }}"
+        data-morocco-map-guest-notice-value="{{ guest ? ('home.map_guest_notice'|trans) : '' }}"
+        data-morocco-map-arrow-value="{{ arrow() }}"
+        data-morocco-map-fit-routes-value="true"
+        data-morocco-map-auto-select-value="{{ guest ? 'false' : 'true' }}"
+    >
+        <div class="morocco-map{{ compact ? ' morocco-map-compact' }}">
+            <div class="morocco-map-canvas" data-morocco-map-target="canvas" role="img" aria-label="{{ 'map.title'|trans }}"></div>
+            <div class="morocco-map-legend" data-morocco-map-target="legend"></div>
+        </div>
+        <div class="morocco-map-panel" data-morocco-map-target="panel" hidden></div>
+    </div>
+</section>
+{% endif %}

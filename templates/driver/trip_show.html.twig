@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% set departure = stops|first %}
+{% set arrival = stops|last %}
+
+{% block title %}{{ departure.city|city }} {{ arrow() }} {{ arrival.city|city }} — {{ 'driver.title'|trans }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container">
+        <a class="back-link" href="{{ path('app_driver_dashboard') }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'driver.title'|trans }}</a>
+
+        <header class="page-head">
+            <div>
+                <p class="eyebrow">{{ icon('calendar', 'icon-sm') }}{{ departure.scheduledAt|day_long }}</p>
+                <h1>{{ departure.city|city }} <span class="arrow" aria-hidden="true">{{ arrow() }}</span> {{ arrival.city|city }}</h1>
+            </div>
+            <div class="page-actions">
+                {% if trip.cancelled %}
+                    <span class="badge badge-danger badge-lg">{{ 'trip.status.cancelled'|trans }}</span>
+                {% elseif finished %}
+                    <span class="badge badge-muted badge-lg">{{ 'trip.status.finished'|trans }}</span>
+                {% elseif trip.startedAt or (can_finish and not can_start) %}
+                    <span class="badge badge-success badge-lg">{{ 'trip.status.in_progress'|trans }}</span>
+                {% endif %}
+                <a class="btn btn-ghost" href="{{ path('app_trip_show', {id: trip.id}) }}">{{ 'driver.public_page'|trans }}</a>
+                {% if can_start %}
+                    <form method="post" action="{{ path('app_driver_trip_start', {id: trip.id}) }}"
+                          data-turbo-confirm="{{ 'driver.start_confirm'|trans }}"
+                          data-confirm-title="{{ 'driver.start_confirm_title'|trans }}"
+                          data-confirm-ok="{{ 'driver.start_confirm_ok'|trans }}"
+                          data-confirm-cancel="{{ 'common.keep'|trans }}"
+                          data-confirm-tone="primary">
+                        <input type="hidden" name="_token" value="{{ csrf_token('start-trip' ~ trip.id) }}">
+                        <button class="btn btn-primary" type="submit">{{ 'driver.start_trip'|trans }}</button>
+                    </form>
+                {% endif %}
+                {% if can_finish %}
+                    <form method="post" action="{{ path('app_driver_trip_finish', {id: trip.id}) }}"
+                          data-turbo-confirm="{{ 'driver.finish_confirm'|trans }}"
+                          data-confirm-title="{{ 'driver.finish_confirm_title'|trans }}"
+                          data-confirm-ok="{{ 'driver.finish_confirm_ok'|trans }}"
+                          data-confirm-cancel="{{ 'common.keep'|trans }}"
+                          data-confirm-tone="primary">
+                        <input type="hidden" name="_token" value="{{ csrf_token('finish-trip' ~ trip.id) }}">
+                        <button class="btn btn-primary" type="submit">{{ 'driver.finish_trip'|trans }}</button>
+                    </form>
+                {% endif %}
+                {% if can_cancel %}
+                    <form method="post" action="{{ path('app_driver_trip_cancel', {id: trip.id}) }}"
+                          data-turbo-confirm="{{ 'driver.cancel_confirm'|trans }}"
+                          data-confirm-title="{{ 'driver.cancel_confirm_title'|trans }}"
+                          data-confirm-ok="{{ 'driver.cancel_confirm_ok'|trans }}"
+                          data-confirm-cancel="{{ 'common.keep'|trans }}"
+                          data-confirm-tone="danger">
+                        <input type="hidden" name="_token" value="{{ csrf_token('cancel-trip' ~ trip.id) }}">
+                        <button class="btn btn-danger" type="submit">{{ 'driver.cancel_trip'|trans }}</button>
+                    </form>
+                {% endif %}
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-icon">{{ icon('users') }}</span>
+                <strong>{{ trip.bookedSeatsCount }}</strong>
+                <span>{{ 'driver.stat_seats'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('seat') }}</span>
+                <strong>{{ trip.seatsTotal }}</strong>
+                <span>{{ 'trip.seats_offered'|trans }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">{{ icon('wallet') }}</span>
+                <strong>{{ trip.expectedRevenue|money }}</strong>
+                <span>{{ 'driver.stat_revenue'|trans }}</span>
+            </div>
+        </div>
+
+        <div class="trip-layout trip-layout-even">
+            <article class="card card-pad">
+                <h2>{{ 'trip.itinerary'|trans }}</h2>
+                <p class="card-lead">{{ 'driver.itinerary_help'|trans }}</p>
+                {{ include('_partials/timeline.html.twig', {stops: stops, availability: availability}) }}
+            </article>
+
+            <article class="card card-pad">
+                <h2>{{ 'driver.passengers'|trans }} <span class="count">{{ rows|length }}</span></h2>
+
+                {% if rows is empty %}
+                    <p class="card-lead">{{ 'driver.no_passengers'|trans }}</p>
+                {% else %}
+                    <ul class="passenger-list">
+                        {% for row in rows %}
+                            {% set booking = row.booking %}
+                            {% set passenger = booking.passenger %}
+                            <li class="passenger{{ booking.active ? '' : ' booking-off' }}">
+                                <a class="person" href="{{ path('app_profile_show', {id: passenger.id}) }}">
+                                    {{ include('_partials/avatar.html.twig', {user: passenger}) }}
+                                    <span class="person-body">
+                                        <strong>{{ passenger.displayName }}</strong>
+                                        <span class="person-meta">
+                                            {{ booking.fromStop.city|city }} {{ arrow() }} {{ booking.toStop.city|city }}
+                                            · {{ 'booking.seats_count'|trans({'%count%': booking.seats}) }}
+                                            · {{ booking.totalPrice|money }}
+                                        </span>
+                                        {% if booking.active and passenger.phone %}
+                                            <span class="person-meta" dir="ltr">{{ icon('phone', 'icon-sm') }}{{ passenger.phone }}</span>
+                                        {% endif %}
+                                    </span>
+                                </a>
+                                <div class="passenger-side">
+                                    {% if not booking.active %}
+                                        <span class="badge badge-danger">{{ ('driver.booking_status.' ~ booking.status.value)|trans }}</span>
+                                    {% elseif row.can_review %}
+                                        <a class="btn btn-primary btn-sm" href="{{ path('app_review_new', {id: booking.id}) }}">{{ icon('star', 'icon-sm') }}{{ 'review.leave'|trans }}</a>
+                                    {% elseif row.my_review %}
+                                        <span class="stars" title="{{ 'review.yours'|trans }}">
+                                            {% for i in 1..5 %}{{ icon('star', i <= row.my_review.rating ? 'icon-sm on' : 'icon-sm') }}{% endfor %}
+                                        </span>
+                                    {% else %}
+                                        <span class="badge badge-success">{{ 'booking.status.confirmed'|trans }}</span>
+                                    {% endif %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

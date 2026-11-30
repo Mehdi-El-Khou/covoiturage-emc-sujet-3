@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'search.title'|trans }} — {{ app_brand }}{% endblock %}
+
+{% block body %}
+<section class="page">
+    <div class="container">
+        <header class="page-head">
+            <div>
+                <h1>{{ 'search.title'|trans }}</h1>
+                <p>
+                    {% if criteria.from or criteria.to %}
+                        {{ criteria.from ? criteria.from|city : 'search.any_city'|trans }}
+                        <span class="arrow" aria-hidden="true">{{ arrow() }}</span>
+                        {{ criteria.to ? criteria.to|city : 'search.any_city'|trans }}
+                        {% if criteria.date %} · {{ criteria.date|day_long }}{% endif %}
+                    {% else %}
+                        {{ 'search.all_upcoming'|trans }}
+                    {% endif %}
+                </p>
+            </div>
+        </header>
+
+        {{ include('_partials/search_form.html.twig', {cities: cities, criteria: criteria, compact: true}) }}
+
+        {% if offers is empty %}
+            <div class="empty">
+                {{ icon('search') }}
+                <h3>{{ 'search.empty_title'|trans }}</h3>
+                <p>{{ 'search.empty_text'|trans }}</p>
+                <a class="btn btn-ghost" href="{{ path('app_trip_search') }}">{{ 'search.reset'|trans }}</a>
+            </div>
+        {% else %}
+            <div class="search-results-layout">
+                {{ include('_partials/trips_map.html.twig', {
+                    map_routes: map_routes,
+                }) }}
+
+                <div class="offer-list">
+                    {% for offer in offers %}
+                        {{ include('_partials/offer_card.html.twig', {offer: offer, ratings: ratings}) }}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

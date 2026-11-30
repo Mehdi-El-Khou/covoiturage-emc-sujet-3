@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.15em,topsep=0.2em,parsep=0pt}
+\titleformat{\section}{\bfseries\large}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.55em}{0.25em}
+\pagestyle{empty}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Note conceptuelle}\\[0.25em]
+{\large PFE Challenge EMC --- Sujet~3 : covoiturage régional}\\[0.15em]
+{\normalsize Mehdi \hfill 2~décembre~2026}
+\end{center}
+\vspace{-0.4em}
+\hrule
+\vspace{0.5em}
+
+\section*{Pourquoi ce sujet}
+J'ai choisi le covoiturage parce que le besoin est concret au Maroc (trajets interurbains à étapes) et parce qu'il force des règles métier non triviales : portions, places par segment, annulations distinctes, avis après trajet. C'est aussi un bon terrain pour croiser produit web et une couche AI/Data Science (prix conseillé, contrôle de photos).
+
+\section*{Comprendre et découper le besoin}
+Le client veut qu'un passager ne paie \emph{que} sa portion. J'ai donc placé le \textbf{segment} (tronçon entre deux étapes) au centre du modèle : stock de places, prix unitaire, et réservation = intervalle d'étapes. Ensuite : comptes (un utilisateur, deux modes), recherche/réservation, espace conducteur, puis ouverture au monde (Nominatim/OSRM) et livraison Docker. Trois niveaux solides d'abord, 4 et 5 ensuite --- comme le demande la démarche.
+
+\section*{Grands choix}
+\begin{itemize}
+  \item \textbf{Symfony~7.4 + MySQL + Twig/Stimulus} : stack imposée, UI claire FR/EN/AR (RTL).
+  \item \textbf{Places par segment + verrou pessimiste} : aucune surréservation, même concurrente.
+  \item \textbf{Prix de portion} = somme des tronçons ; suggestion via distance OSRM (+ Random Forest optionnel).
+  \item \textbf{Annulations} : barème passager (100\,\%~/~50\,\%~/~0\,\%) vs remboursement intégral si le conducteur annule.
+  \item \textbf{Pas d'édition structurelle} après réservations : annulation claire plutôt qu'une modification ambiguë.
+  \item \textbf{OSRM/Nominatim} pour distance réelle et carte ; \textbf{Docker + INSTALL.md} pour le rendu.
+\end{itemize}
+
+\section*{Ordre de travail}
+Modèle et fixtures $\rightarrow$ règles + tests PHPUnit $\rightarrow$ produit (auth, recherche, conducteur, profils) $\rightarrow$ ML prix / vision locale $\rightarrow$ OSRM-carte $\rightarrow$ Docker. Chaque étape était démontrable avant d'empiler la suivante.
+
+\section*{Place de l'IA}
+L'IA (assistant de code) a accéléré le boilerplate, les tests et le debug, mais les règles métier, les refus (ex.\ vérification e-mail au registre) et la validation manuelle restent les miens. Dans le produit, l'IA sert aussi de \emph{fonctionnalité} : suggestion de prix (scikit-learn) et contrôle photos (YOLOv8 + EasyOCR), toujours avec repli si le service est éteint.
+
+\section*{Avec une semaine de plus}
+Vérification d'e-mail à l'inscription ; IA de reconnaissance faciale pour croiser le visage de la photo de profil avec la CNIE (et, côté véhicule, renforcer le lien plaque~/~carte grise) ; back-office admin ; réentraînement du modèle de prix sur de vrais trajets ; édition contrôlée des trajets sans réservation ; notifications d'annulation.
+
+\vspace{0.4em}
+\hrule
+\vspace{0.25em}
+{\footnotesize Dépôt et détails : \texttt{README.md}, \texttt{docs/MODELE.md}, \texttt{docs/DECISIONS.md}.}
+
+\end{document}

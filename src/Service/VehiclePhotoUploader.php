@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\Vehicle;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -12,6 +13,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 final class VehiclePhotoUploader
 {
     public function __construct(
+        #[Autowire('%kernel.project_dir%/public/uploads/vehicles')]
         private readonly string $targetDirectory,
     ) {
     }

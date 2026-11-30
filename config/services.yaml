@@ -19,3 +19,17 @@ services:
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
+
+    # Dossiers d'upload (évite le 500 /account et /driver/vehicles si Autowire manque).
+    App\Service\ProfilePhotoUploader:
+        arguments:
+            $targetDirectory: '%kernel.project_dir%/public/uploads/profiles'
+    App\Service\NationalIdPhotoUploader:
+        arguments:
+            $targetDirectory: '%kernel.project_dir%/public/uploads/ids'
+    App\Service\LicensePhotoUploader:
+        arguments:
+            $targetDirectory: '%kernel.project_dir%/public/uploads/licenses'
+    App\Service\VehiclePhotoUploader:
+        arguments:
+            $targetDirectory: '%kernel.project_dir%/public/uploads/vehicles'

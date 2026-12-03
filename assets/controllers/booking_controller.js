@@ -72,7 +72,15 @@ export default class extends Controller {
     }
 
     formatPrice(amount) {
-        const grouped = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        // Séparateur de milliers par blocs de 3 chiffres, sans expression régulière.
+        const digits = String(amount);
+        let grouped = '';
+        for (let i = 0; i < digits.length; i++) {
+            if (i > 0 && (digits.length - i) % 3 === 0) {
+                grouped += ' ';
+            }
+            grouped += digits[i];
+        }
 
         return this.priceTemplateValue.replace('__AMOUNT__', grouped);
     }

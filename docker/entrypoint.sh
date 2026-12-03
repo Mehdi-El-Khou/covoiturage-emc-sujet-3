@@ -28,7 +28,7 @@ USER_COUNT=$(php -r '
     echo (int) $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
   } catch (Throwable $e) { echo 1; }
 ')
-if [ "$USER_COUNT" = "0" ]; then
+if [[ "$USER_COUNT" == "0" ]]; then
   echo "[entrypoint] Chargement des fixtures de démonstration…"
   php bin/console doctrine:fixtures:load --no-interaction || echo "[entrypoint] Fixtures ignorées (erreur)."
 fi

@@ -21,3 +21,12 @@ ml/_tmp*
 vendor
 .env.local
 .env.*.local
+
+# Jamais dans l'image : secrets locaux, données et sorties d'entraînement ML.
+.env.local.php
+.env.test.local
+*.pem
+*.key
+runs
+ml/data
+ml/finetune

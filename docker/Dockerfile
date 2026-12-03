@@ -27,7 +27,10 @@ COPY composer.json composer.lock symfony.lock ./
 RUN composer install --prefer-dist --no-scripts --no-interaction --no-progress
 
 # Uniquement ce dont l'application a besoin (aucune copie récursive de la racine du projet).
-COPY .env* ./
+# Fichiers d'environnement versionnés, nommés un par un (les vrais secrets arrivent par compose.yaml).
+COPY .env.example ./.env
+COPY .env.dev ./.env.dev
+COPY .env.test ./.env.test
 COPY importmap.php phpunit.dist.xml ./
 COPY bin ./bin
 COPY config ./config

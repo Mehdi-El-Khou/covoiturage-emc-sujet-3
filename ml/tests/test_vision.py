@@ -49,6 +49,13 @@ class PlateMatchTest(unittest.TestCase):
         texts = [("N° 48213 A 33 Agadir", 0.85)]
         self.assertTrue(plate_found_in_texts("48213-A-33", texts))
 
+    def test_moroccan_plate_with_arabic_letter_unread_by_ocr(self):
+        texts = [("4631", 0.9), ("40", 0.8)]
+        self.assertTrue(plate_found_in_texts("4631-B-40", texts))
+        self.assertTrue(plate_found_in_texts("4631 B 40", texts))
+        self.assertFalse(plate_found_in_texts("4631-B-41", texts))
+        self.assertFalse(plate_found_in_texts("9999-B-40", texts))
+
 
 class ValidateVehicleTest(unittest.TestCase):
     def setUp(self):
@@ -77,6 +84,22 @@ class ValidateVehicleTest(unittest.TestCase):
         result = validate_vehicle(payload)
         self.assertFalse(result["accepted"])
         self.assertTrue({"not_a_car", "rear_not_a_car"} & set(result["errors"]))
+
+    def test_portrait_phone_photos_are_not_rejected(self):
+        for size in [(375, 667), (360, 780)]:  # 9:16 et 9:19,5
+            car = noisy_photo(size)
+            card = noisy_photo((420, 280))
+            payload = {
+                "brand": "Dacia",
+                "model": "Logan",
+                "plate": "48213-A-33",
+                "front": encode_image(car),
+                "rear": encode_image(car),
+                "card_recto": encode_image(card),
+                "card_verso": encode_image(card),
+            }
+            result = validate_vehicle(payload)
+            self.assertTrue(result["accepted"], f"{size}: {result['errors']}")
 
     def test_accepts_plausible_photos_in_rules_mode(self):
         car = noisy_photo()

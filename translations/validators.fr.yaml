@@ -48,6 +48,7 @@ vehicle:
     front_unreadable: La photo avant est illisible ou trop petite. Renvoyez une meilleure image.
     rear_unreadable: La photo arrière est illisible ou trop petite. Renvoyez une meilleure image.
     rejected: Les photos du véhicule ont été refusées par le contrôle automatique.
+    service_unavailable: Le service de contrôle des photos est indisponible. Réessayez plus tard.
 
 review:
   rating:

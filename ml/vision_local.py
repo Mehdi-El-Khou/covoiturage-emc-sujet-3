@@ -31,6 +31,8 @@ PLATE_WEIGHTS = Path(__file__).resolve().parent / "models" / "plate_detector.pt"
 # Motifs proches des plaques marocaines (ex. 48213-A-33, 12345 B 1).
 _PLATE_TOKEN = re.compile(r"(?i)(?<![A-Z0-9])(\d{1,6}\s*[-|]?\s*[A-Z]{1,2}\s*[-|]?\s*\d{1,2})(?![A-Z0-9])")
 _COMPACT_PLATE = re.compile(r"(?i)(?<![A-Z0-9])(\d{4,6}[A-Z]{1,2}\d{1,2})(?![A-Z0-9])")
+# Plaque marocaine saisie : numéro - lettre - code région (« 4631-B-40 »).
+_MOROCCAN_PLATE = re.compile(r"^(\d{3,6})-*[A-Z]{1,2}-*(\d{1,2})$")
 
 _lock = threading.Lock()
 _yolo = None
@@ -264,7 +266,22 @@ def plate_found_in_texts(declared: str, texts: list[tuple[str, float]]) -> bool:
     # Fallback : la plaque compacte apparaît dans tout le texte OCR.
     blob = compact_plate(" ".join(text for text, _ in texts))
     needle = compact_plate(declared)
-    return bool(needle) and needle in blob
+    if needle and needle in blob:
+        return True
+    return moroccan_plate_digits_found(declared, texts)
+
+
+def moroccan_plate_digits_found(declared: str, texts: list[tuple[str, float]]) -> bool:
+    """La lettre centrale d'une plaque marocaine est en arabe : l'OCR latin ne lit que le numéro et la région."""
+    match = _MOROCCAN_PLATE.match(normalize_plate(declared))
+    if not match:
+        return False
+    serial, region = match.group(1), match.group(2)
+    joined = " ".join(text for text, _ in texts)
+    groups = re.findall(r"\d+", joined)
+    if serial in groups and region in groups:
+        return True
+    return (serial + region) in re.sub(r"\D", "", joined)
 
 
 def brand_found_in_texts(brand: str, texts: list[tuple[str, float]]) -> bool:

@@ -69,7 +69,7 @@ final class BookingServiceTest extends KernelTestCase
         self::assertSame(70, $booking->getTotalPrice());
         self::assertSame(BookingStatus::Confirmed, $booking->getStatus());
         self::assertNotNull($booking->getId());
-        self::assertStringStartsWith('SIM-', $booking->getPaymentReference());
+        self::assertStringStartsWith('RIH-', $booking->getPaymentReference());
     }
 
     public function testThePriceIsMultipliedByTheNumberOfSeats(): void

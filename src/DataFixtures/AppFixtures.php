@@ -27,7 +27,8 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
  */
 class AppFixtures extends Fixture
 {
-    public const DEMO_PASSWORD = 'demo1234';
+    // Mot de passe public des comptes de démonstration (jeu de données fictif, jamais utilisé en production).
+    public const DEMO_PASSWORD = 'demo1234'; // NOSONAR
     public const DRIVER_EMAIL = 'conducteur@demo.ma';
     public const PASSENGER_EMAIL = 'passager@demo.ma';
 

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,6 +46,15 @@ def scores(truth, predicted) -> dict:
     }
 
 
+def confined(value: str, label: str) -> Path:
+    """Résout un chemin passé en ligne de commande et refuse tout ce qui sort du dossier ml/."""
+    root = os.path.realpath(ROOT)
+    resolved = os.path.realpath(os.path.join(root, value))
+    if os.path.commonpath([root, resolved]) != root:
+        raise SystemExit(f"{label} doit rester dans {root} (reçu : {value})")
+    return Path(resolved)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--n-synthetic", type=int, default=8000, help="taille du jeu simulé")
@@ -55,13 +65,15 @@ def main() -> None:
     parser.add_argument("--out", default=str(ROOT / "models"))
     args = parser.parse_args()
 
-    out = Path(args.out)
+    out = confined(args.out, "--out")
+    cities_path = confined(args.cities, "--cities")
+    real_path = confined(args.real, "--real")
     out.mkdir(parents=True, exist_ok=True)
 
     # 1. Données --------------------------------------------------------------
-    cities = load_cities(args.cities)
+    cities = load_cities(cities_path)
     synthetic = generate_synthetic(cities, args.n_synthetic, args.seed)
-    real = load_real_segments(args.real)
+    real = load_real_segments(real_path)
     print(f"Jeu simulé : {len(synthetic)} tronçons | tronçons de la base : {len(real)}")
 
     x_all = build_features(synthetic)

@@ -29,7 +29,7 @@ PLATE_CROP_MARGIN = 0.08  # marge autour de la boîte (fraction de sa taille)
 PLATE_WEIGHTS = Path(__file__).resolve().parent / "models" / "plate_detector.pt"
 
 # Motifs proches des plaques marocaines (ex. 48213-A-33, 12345 B 1).
-_PLATE_TOKEN = re.compile(r"(?i)(?<![A-Z0-9])(\d{1,6}\s*[-|]?\s*[A-Z]{1,2}\s*[-|]?\s*\d{1,2})(?![A-Z0-9])")
+_PLATE_TOKEN = re.compile(r"(?i)(?<![A-Z0-9])(\d{1,6}[\s|-]{0,3}[A-Z]{1,2}[\s|-]{0,3}\d{1,2})(?![A-Z0-9])")
 _COMPACT_PLATE = re.compile(r"(?i)(?<![A-Z0-9])(\d{4,6}[A-Z]{1,2}\d{1,2})(?![A-Z0-9])")
 # Plaque marocaine saisie : numéro - lettre - code région (« 4631-B-40 »).
 _MOROCCAN_PLATE = re.compile(r"^(\d{3,6})-*[A-Z]{1,2}-*(\d{1,2})$")

@@ -116,6 +116,9 @@ def make_handler(bundle: dict):
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
+            # Réponse JSON uniquement : le navigateur ne doit jamais l'interpréter comme du HTML.
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", "default-src 'none'")
             self.end_headers()
             self.wfile.write(data)
 
@@ -193,7 +196,7 @@ def main() -> None:
         vision = "règles seules — pip install ultralytics easyocr pour le 2e modèle"
 
     server = ThreadingHTTPServer((args.host, args.port), make_handler(bundle))
-    print(f"Service ML prêt sur http://{args.host}:{args.port}")
+    print(f"Service ML prêt sur {args.host}:{args.port} (HTTP local, non exposé sur Internet)")
     print(f"  prix : modèle {bundle['version']} ({bundle['trained_at']})")
     print(f"  vision véhicules : {vision}")
     try:

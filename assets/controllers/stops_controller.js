@@ -138,7 +138,8 @@ export default class extends Controller {
                 return;
             }
 
-            this.fetchSuggestion(row, { from, to, seats, time: time || '' });
+            // Suggestion facultative : fetchSuggestion gère lui-même ses erreurs.
+            void this.fetchSuggestion(row, { from, to, seats, time: time || '' });
         });
     }
 

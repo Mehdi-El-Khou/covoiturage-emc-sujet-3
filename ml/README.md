@@ -85,7 +85,7 @@ Quand un conducteur ajoute un véhicule (photos **avant** + **arrière**, carte 
 | Priorité | Backend | Rôle |
 |---|---|---|
 | 1 | `OPENAI_API_KEY` (optionnel) | GPT-4o-mini : voiture, marque, plaque, carte grise |
-| 2 | **YOLOv8n + EasyOCR** (local, pré-entraînés) | détection véhicule (COCO) + lecture plaque / texte carte |
+| 2 | **YOLOv8n + EasyOCR** (local) + **détecteur de plaques fine-tuné** | détection véhicule (COCO), plaque localisée puis lue par OCR, texte carte grise |
 | 3 | Règles | image lisible, pas un scan blanc |
 
 ```bash
@@ -98,9 +98,24 @@ Variable `EMC_VISION_BACKEND=auto|local|openai|rules` pour forcer un mode.
 
 Sans OpenAI, le 2ᵉ modèle local vérifie déjà : vraie voiture (avant/arrière), plaque lue vs saisie, texte carte grise vs plaque. La marque n’est qu’un **avertissement** en local (OCR), pas un refus dur.
 
+### Fine-tuning du détecteur de plaques marocaines
+
+YOLOv8n (COCO) trouve la voiture mais n'a pas de classe « plaque ». On le **fine-tune** sur le jeu public
+[Moroccan Vehicle Registration Plates](https://www.kaggle.com/datasets/elmehditaf96/moroccan-vehicle-registration-plates)
+(1 596 photos, boîtes de plaques, licence CC0) : même architecture, poids de départ `yolov8n.pt`, entraînement continué sur une classe `plate`.
+
+```bash
+python ml/finetune/prepare_dataset.py              # télécharge + découpe 80/10/10 (train/val/test)
+python ml/finetune/train_plates.py --epochs 30 --imgsz 512   # GPU auto, sinon CPU (~2,5 min/époque)
+```
+
+Sorties : `ml/models/plate_detector.pt` (poids, versionnés, ~6 Mo) et `ml/models/plate_metrics.json` (précision, rappel, mAP50 sur val et test).
+À l'exécution, `vision_local.py` charge ces poids s'ils existent : la plaque est détectée sur la photo arrière,
+recadrée et agrandie, puis lue par EasyOCR (sinon, repli sur l'OCR de l'image entière). Le jeu de données et les `runs/` restent locaux (ignorés par Git).
+
 ## Pistes
 
 - **Distance et durée réelles** via OSRM (niveau 4) ; entraîner sur `road_km` au lieu de l'estimation.
 - **Réentraîner** régulièrement avec les vrais tronçons (la colonne `booked_seats` de l'export permettrait aussi d'apprendre quels prix se remplissent).
 - **Score de fiabilité** des conducteurs : volontairement reporté, il faut d'abord assez de réservations et d'avis réels.
-- **Fine-tuning** d’un détecteur de plaques marocaines si assez d’exemples réels.
+- **Fine-tuning d'EasyOCR** sur des plaques marocaines recadrées (le détecteur est fait ; la lecture reste générique).

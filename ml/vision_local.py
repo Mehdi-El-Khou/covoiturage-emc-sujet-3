@@ -1,9 +1,12 @@
-"""Validation visuelle locale via modèles pré-entraînés.
+"""Validation visuelle locale via modèles pré-entraînés + détecteur de plaques fine-tuné.
 
 - YOLOv8n (Ultralytics, COCO) : détecte voiture / camionnette / bus / moto
+- YOLOv8n fine-tuné (ml/models/plate_detector.pt) : localise la plaque marocaine sur la photo
+  arrière ; l'OCR lit alors la zone recadrée (voir ml/finetune/). Optionnel : sans ces poids,
+  on retombe sur l'OCR de l'image entière.
 - EasyOCR : lit l'immatriculation sur la photo arrière et sur la carte grise
 
-Aucun appel cloud. Les poids se téléchargent au premier lancement.
+Aucun appel cloud. Les poids COCO / EasyOCR se téléchargent au premier lancement.
 """
 
 from __future__ import annotations
@@ -11,6 +14,7 @@ from __future__ import annotations
 import re
 import threading
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -20,6 +24,9 @@ from PIL import Image
 VEHICLE_CLASS_IDS = {2, 3, 5, 7}  # car, motorcycle, bus, truck
 VEHICLE_CONFIDENCE = 0.35
 OCR_MIN_CONFIDENCE = 0.25
+PLATE_CONFIDENCE = 0.30
+PLATE_CROP_MARGIN = 0.08  # marge autour de la boîte (fraction de sa taille)
+PLATE_WEIGHTS = Path(__file__).resolve().parent / "models" / "plate_detector.pt"
 
 # Motifs proches des plaques marocaines (ex. 48213-A-33, 12345 B 1).
 _PLATE_TOKEN = re.compile(r"(?i)(?<![A-Z0-9])(\d{1,6}\s*[-|]?\s*[A-Z]{1,2}\s*[-|]?\s*\d{1,2})(?![A-Z0-9])")
@@ -27,6 +34,7 @@ _COMPACT_PLATE = re.compile(r"(?i)(?<![A-Z0-9])(\d{4,6}[A-Z]{1,2}\d{1,2})(?![A-Z
 
 _lock = threading.Lock()
 _yolo = None
+_plate_yolo = None
 _ocr = None
 _init_error: str | None = None
 
@@ -84,6 +92,27 @@ def _load_yolo():
         return _yolo
 
 
+def plate_detector_available() -> bool:
+    return PLATE_WEIGHTS.is_file()
+
+
+def _load_plate_detector():
+    """Détecteur de plaques fine-tuné ; None si les poids n'existent pas ou échouent."""
+    global _plate_yolo
+    if _plate_yolo is not None or not plate_detector_available():
+        return _plate_yolo
+    with _lock:
+        if _plate_yolo is not None:
+            return _plate_yolo
+        try:
+            from ultralytics import YOLO
+
+            _plate_yolo = YOLO(str(PLATE_WEIGHTS))
+        except Exception:  # noqa: BLE001 — on retombe sur l'OCR image entière
+            _plate_yolo = None
+        return _plate_yolo
+
+
 def _load_ocr():
     global _ocr, _init_error
     if _ocr is not None or _init_error:
@@ -138,6 +167,57 @@ def detect_vehicle(image: Image.Image) -> dict[str, Any]:
                 best_conf = conf
                 best_label = names.get(cls_id, str(cls_id))
     return {"found": boxes > 0, "label": best_label, "confidence": round(best_conf, 3), "boxes": boxes}
+
+
+def detect_plate(image: Image.Image) -> dict[str, Any]:
+    """Localise la plaque avec le YOLO fine-tuné. Retourne {found, confidence, crop}.
+
+    `crop` est l'image PIL recadrée (avec marge) dans la résolution d'origine.
+    """
+    model = _load_plate_detector()
+    if model is None:
+        return {"found": False, "confidence": 0.0, "available": False}
+
+    rgb = image.convert("RGB")
+    width, height = rgb.size
+    results = model.predict(_to_numpy(rgb), verbose=False, conf=PLATE_CONFIDENCE)
+    best = None
+    for result in results:
+        if result.boxes is None:
+            continue
+        for box in result.boxes:
+            conf = float(box.conf.item())
+            if best is None or conf > best[0]:
+                best = (conf, box.xyxyn[0].tolist())
+    if best is None:
+        return {"found": False, "confidence": 0.0, "available": True}
+
+    conf, (x1, y1, x2, y2) = best
+    pad_x, pad_y = (x2 - x1) * PLATE_CROP_MARGIN, (y2 - y1) * PLATE_CROP_MARGIN
+    left = max(0, int((x1 - pad_x) * width))
+    top = max(0, int((y1 - pad_y) * height))
+    right = min(width, int((x2 + pad_x) * width))
+    bottom = min(height, int((y2 + pad_y) * height))
+    crop = rgb.crop((left, top, right, bottom))
+    return {"found": True, "confidence": round(conf, 3), "available": True, "crop": crop}
+
+
+def read_plate_text(image: Image.Image) -> tuple[list[tuple[str, float]], dict[str, Any]]:
+    """OCR de la photo arrière : zone plaque détectée d'abord, puis image entière.
+
+    Retourne (textes, infos de détection sans l'image recadrée).
+    """
+    detection = detect_plate(image)
+    texts: list[tuple[str, float]] = []
+    crop = detection.pop("crop", None)
+    if crop is not None:
+        # Agrandit les petites plaques : EasyOCR lit mieux au-dessus de ~200 px de large.
+        if crop.width < 320:
+            ratio = 320 / crop.width
+            crop = crop.resize((320, max(1, int(crop.height * ratio))), Image.Resampling.LANCZOS)
+        texts.extend(read_text(crop))
+    texts.extend(read_text(image))
+    return texts, detection
 
 
 def read_text(image: Image.Image) -> list[tuple[str, float]]:
@@ -232,7 +312,8 @@ def validate_with_local_models(
     if not rear_det.get("found"):
         errors.append("rear_not_a_car")
 
-    rear_texts = read_text(rear)
+    rear_texts, plate_detection = read_plate_text(rear)
+    details["plate_detection"] = plate_detection
     recto_texts = read_text(card_recto)
     verso_texts = read_text(card_verso)
     card_texts = recto_texts + verso_texts
@@ -286,6 +367,7 @@ def warmup() -> dict[str, str]:
     if not local_vision_available():
         return {"status": "missing_deps"}
     _load_yolo()
+    _load_plate_detector()
     _load_ocr()
     if _init_error:
         return {"status": "error", "detail": _init_error}

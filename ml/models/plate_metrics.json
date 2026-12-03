@@ -1,0 +1,19 @@
+﻿{
+    "base":  "yolov8n.pt",
+    "epochs_demandes":  30,
+    "imgsz":  512,
+    "val":  {
+                "precision":  0.9995,
+                "rappel":  1.0,
+                "map50":  1.0,
+                "map50_95":  0.8459
+            },
+    "test":  {
+                 "precision":  0.9923,
+                 "rappel":  1.0,
+                 "map50":  0.9999,
+                 "map50_95":  0.8325
+             },
+    "device":  "cuda (RTX 5060)",
+    "note":  "Entraînement interrompu à l\u0027époque 19 (mise en veille), repris avec --resume depuis last.pt ; 30 époques au total."
+}

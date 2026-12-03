@@ -45,3 +45,11 @@ ml/_serve_err.txt
 __pycache__/
 *.pyc
 ###< ml ###
+
+###> ml fine-tuning plaques ###
+# Jeu Kaggle (CC0, ~400 Mo) et sorties d'entraînement : régénérés par ml/finetune/*.py
+/ml/data/plates/
+/ml/data/plates_kaggle/
+/ml/runs/
+ml/_train_plates_log.txt
+###< ml fine-tuning plaques ###

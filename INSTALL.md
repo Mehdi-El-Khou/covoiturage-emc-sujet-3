@@ -1,4 +1,4 @@
-# Installation — Covoiturage EMC
+# Installation — Rihla
 
 ## Prérequis
 

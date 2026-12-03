@@ -1,4 +1,4 @@
-# Covoiturage EMC
+# Rihla
 
 Sujet 3 du PFE Challenge Education Media Company — plateforme de covoiturage régional (villes marocaines, trajets à étapes).
 

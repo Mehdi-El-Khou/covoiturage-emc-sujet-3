@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\TripRepository;
+use App\Repository\UserRepository;
 use App\Service\MapRouteBuilder;
 use App\Service\ModeContext;
 use Psr\Clock\ClockInterface;
@@ -24,6 +25,7 @@ final class HomeController extends AbstractController
         TripRepository $trips,
         MapRouteBuilder $mapRoutes,
         ClockInterface $clock,
+        UserRepository $users,
     ): Response {
         if (null !== $this->getUser()) {
             return $this->redirectToRoute($modeContext->isDriver() ? 'app_driver_dashboard' : 'app_trip_search');
@@ -41,6 +43,10 @@ final class HomeController extends AbstractController
 
         return $this->render('home/index.html.twig', [
             'map_routes' => $routes,
+            'stats' => [
+                'trips' => $trips->countCompleted($clock->now()),
+                'users' => $users->count([]),
+            ],
         ]);
     }
 }

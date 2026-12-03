@@ -31,11 +31,11 @@ class VehicleType extends AbstractType
         $builder
             ->add('brand', TextType::class, [
                 'label' => 'form.vehicle_brand',
-                'attr' => ['placeholder' => 'Dacia'],
+                'attr' => [],
             ])
             ->add('model', TextType::class, [
                 'label' => 'form.vehicle_model',
-                'attr' => ['placeholder' => 'Logan'],
+                'attr' => [],
             ])
             ->add('color', TextType::class, [
                 'label' => 'form.vehicle_color',
@@ -43,7 +43,7 @@ class VehicleType extends AbstractType
             ])
             ->add('plate', TextType::class, [
                 'label' => 'form.vehicle_plate',
-                'attr' => ['placeholder' => '12345-A-33', 'dir' => 'ltr'],
+                'attr' => ['dir' => 'ltr'],
             ])
             ->add('seats', IntegerType::class, [
                 'label' => 'form.vehicle_seats',

@@ -35,68 +35,58 @@
     </div>
 </section>
 
-<section class="section" id="features">
-    <div class="container">
-        <div class="section-head section-head-center">
-            <div>
-                <h2>{{ 'home.features_title'|trans }}</h2>
-                <p>{{ 'home.features_subtitle'|trans }}</p>
-            </div>
+<section class="section section-tint" id="features">
+    <div class="container about-grid">
+        <div class="about-copy">
+            <p class="eyebrow">{{ icon('route', 'icon-sm') }}{{ 'about.eyebrow'|trans }}</p>
+            <h2>{{ 'about.title'|trans }}</h2>
+            <p class="about-lead">{{ 'about.intro'|trans }}</p>
+
+            <ul class="about-values">
+                {% for key, icon_name in {safety: 'shield', drivers: 'check', trust: 'star'} %}
+                    <li>{{ icon(icon_name, 'icon-sm') }}<span>{{ ('about.value_' ~ key)|trans }}</span></li>
+                {% endfor %}
+            </ul>
         </div>
 
-        <ul class="features">
-            {% for name, icon_name in {price: 'wallet', seats: 'seat', safe: 'shield', cancel: 'clock', reviews: 'star', lang: 'globe'} %}
-                <li class="feature">
-                    <span class="step-icon">{{ icon(icon_name) }}</span>
-                    <h3>{{ ('home.feature_' ~ name ~ '_title')|trans }}</h3>
-                    <p>{{ ('home.feature_' ~ name ~ '_text')|trans }}</p>
-                </li>
-            {% endfor %}
-        </ul>
+        <figure class="about-figure">
+            <img src="{{ asset('images/about-road.jpg') }}" alt="{{ 'about.image_alt'|trans }}" loading="lazy" width="768" height="1024">
+        </figure>
     </div>
 </section>
 
-<section class="section section-tint" id="modes">
+<section class="section section-tint" id="stats">
     <div class="container">
         <div class="section-head section-head-center">
             <div>
-                <h2>{{ 'home.modes_title'|trans }}</h2>
-                <p>{{ 'home.modes_subtitle'|trans }}</p>
+                <h2>{{ 'stats.title'|trans }}</h2>
             </div>
         </div>
 
-        <div class="audiences">
-            {% for audience, icon_name in {passenger: 'user', driver: 'car'} %}
-                <article class="audience audience-{{ audience }}">
-                    <div class="audience-head">
-                        <span class="audience-icon">{{ icon(icon_name) }}</span>
-                        <div>
-                            <h3>{{ ('home.' ~ audience ~ '_title')|trans }}</h3>
-                            <p>{{ ('home.' ~ audience ~ '_text')|trans }}</p>
-                        </div>
-                    </div>
-                    <ul class="check-list">
-                        {% for i in 1..4 %}
-                            <li>{{ icon('check', 'icon-sm') }}<span>{{ ('home.' ~ audience ~ '_point' ~ i)|trans }}</span></li>
-                        {% endfor %}
-                    </ul>
-                </article>
-            {% endfor %}
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-value">{{ stats.trips|number_format(0, ',', ' ') }}</span>
+                <span class="stat-label">{{ 'stats.trips_label'|trans }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value">{{ stats.users|number_format(0, ',', ' ') }}</span>
+                <span class="stat-label">{{ 'stats.users_label'|trans }}</span>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="section" id="cta">
+<section class="section" id="contact">
     <div class="container">
         <div class="cta">
             <div>
-                <h2>{{ 'home.cta_title'|trans }}</h2>
-                <p>{{ 'home.cta_text'|trans }}</p>
+                <h2>{{ 'contact.title'|trans }}</h2>
+                <p>{{ 'contact.text'|trans }}</p>
+                <p class="contact-mail"><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
             </div>
-            <div class="cta-actions">
-                <a class="btn btn-light btn-lg" href="{{ path('app_register') }}">{{ 'home.cta_register'|trans }}</a>
-                <a class="btn btn-outline-light btn-lg" href="{{ path('app_login') }}">{{ 'home.cta_login'|trans }}</a>
-            </div>
+            <figure class="contact-visual">
+                <img src="{{ asset('images/contact-road.png') }}" alt="{{ 'contact.image_alt'|trans }}" width="683" height="1024">
+            </figure>
         </div>
     </div>
 </section>

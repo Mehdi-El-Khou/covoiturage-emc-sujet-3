@@ -30,11 +30,8 @@
 
         <header class="site-header">
             <div class="container nav">
-                <a class="brand" href="{{ path('app_home') }}" aria-label="{{ app_brand }}">
-                    <span class="brand-mark" aria-hidden="true">{{ icon('route') }}</span>
-                    <span class="brand-text">
-                        <span class="brand-name">{{ app_brand }}</span>
-                    </span>
+                <a class="brand brand-logo-link" href="{{ path('app_home') }}" aria-label="{{ app_brand }}">
+                    <img class="brand-logo" src="{{ asset('images/rihla-logo.png') }}" alt="{{ app_brand }}" width="1024" height="682">
                 </a>
 
                 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
@@ -46,7 +43,7 @@
                     <nav class="nav-links" aria-label="{{ 'nav.menu'|trans }}">
                         {% if not app.user %}
                             <a href="{{ path('app_home') }}#features">{{ 'nav.features'|trans }}</a>
-                            <a href="{{ path('app_home') }}#modes">{{ 'nav.modes'|trans }}</a>
+                            <a href="{{ path('app_home') }}#contact">{{ 'nav.contact'|trans }}</a>
                         {% elseif mode == 'driver' %}
                             <a href="{{ path('app_driver_dashboard') }}" class="{{ route == 'app_driver_dashboard' or route == 'app_driver_trip_show' ? 'is-active' }}">{{ 'nav.my_trips'|trans }}</a>
                             <a href="{{ path('app_driver_trip_new') }}" class="{{ route == 'app_driver_trip_new' ? 'is-active' }}">{{ 'nav.publish'|trans }}</a>
@@ -122,13 +119,12 @@
             <footer class="site-footer">
                 <div class="container footer-inner">
                     <div>
-                        <span class="brand brand-footer">
-                            <span class="brand-mark" aria-hidden="true">{{ icon('route') }}</span>
-                            <span class="brand-name">{{ app_brand }}</span>
+                        <span class="brand brand-footer brand-logo-link">
+                            <img class="brand-logo" src="{{ asset('images/rihla-logo.png') }}" alt="{{ app_brand }}" width="1024" height="682" loading="lazy">
                         </span>
                         <p>{{ 'app.tagline'|trans }}</p>
                     </div>
-                    <p class="footer-note">{{ 'footer.simulated'|trans }}</p>
+                    <p class="footer-copy">{{ 'footer.copyright'|trans({'%year%': 'now'|date('Y'), '%brand%': app_brand}) }}</p>
                 </div>
             </footer>
         {% endif %}

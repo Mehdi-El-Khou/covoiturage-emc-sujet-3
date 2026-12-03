@@ -42,7 +42,7 @@ class ProfileFormType extends AbstractType
             ->add('phone', TelType::class, [
                 'label' => 'form.phone',
                 'required' => false,
-                'attr' => ['placeholder' => '+212 6 12 34 56 78', 'dir' => 'ltr'],
+                'attr' => ['dir' => 'ltr'],
             ])
             ->add('nationalIdRectoFile', FileType::class, [
                 'label' => 'form.national_id_recto',

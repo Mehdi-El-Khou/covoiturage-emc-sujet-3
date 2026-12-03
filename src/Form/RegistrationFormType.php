@@ -32,12 +32,12 @@ class RegistrationFormType extends AbstractType
             ])
             ->add('email', EmailType::class, [
                 'label' => 'form.email',
-                'attr' => ['autocomplete' => 'email', 'placeholder' => 'nom@exemple.ma', 'dir' => 'ltr'],
+                'attr' => ['autocomplete' => 'email', 'dir' => 'ltr'],
             ])
             ->add('phone', TelType::class, [
                 'label' => 'form.phone',
-                'required' => false,
-                'attr' => ['autocomplete' => 'tel', 'placeholder' => '+212 6 12 34 56 78', 'dir' => 'ltr'],
+                'constraints' => [new NotBlank()],
+                'attr' => ['autocomplete' => 'tel', 'dir' => 'ltr'],
             ])
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,

@@ -7,26 +7,36 @@
 {% block title %}{{ departure.city|city }} {{ arrow() }} {{ arrival.city|city }} — {{ app_brand }}{% endblock %}
 
 {% block body %}
-<section class="page">
+<section class="page page-passenger">
     <div class="container">
-        <a class="back-link" href="{{ path('app_trip_search') }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'trip.back_to_search'|trans }}</a>
+        <a class="p-back" href="{{ path('app_trip_search') }}">{{ icon('arrow', 'icon-sm flip-back') }}{{ 'trip.back_to_search'|trans }}</a>
 
-        <header class="page-head">
-            <div>
-                <p class="eyebrow">{{ icon('calendar', 'icon-sm') }}{{ departure.scheduledAt|day_long }}</p>
+        <header class="p-tripbar">
+            <div class="p-tripbar-main">
                 <h1>{{ departure.city|city }} <span class="arrow" aria-hidden="true">{{ arrow() }}</span> {{ arrival.city|city }}</h1>
+                <ul class="p-facts">
+                    <li>{{ icon('calendar', 'icon-sm') }}{{ departure.scheduledAt|day_long }}</li>
+                    <li>{{ icon('clock', 'icon-sm') }}{{ departure.scheduledAt|date('H:i') }} {{ arrow() }} {{ arrival.scheduledAt|date('H:i') }}</li>
+                    <li>{{ icon('route', 'icon-sm') }}{{ 'trip.stops_count'|trans({'%count%': stops|length - 2}) }}</li>
+                    <li>{{ icon('seat', 'icon-sm') }}{{ 'trip.seats_left'|trans({'%count%': offer.availableSeats}) }}</li>
+                </ul>
             </div>
-            {% if trip.cancelled %}
-                <span class="badge badge-danger badge-lg">{{ 'trip.status.cancelled'|trans }}</span>
-            {% elseif departed %}
-                <span class="badge badge-muted badge-lg">{{ 'trip.status.departed'|trans }}</span>
-            {% endif %}
+            <div class="p-tripbar-price">
+                {% if trip.cancelled %}
+                    <span class="badge badge-danger">{{ 'trip.status.cancelled'|trans }}</span>
+                {% elseif departed %}
+                    <span class="badge badge-muted">{{ 'trip.status.departed'|trans }}</span>
+                {% else %}
+                    <strong>{{ offer.price|money }}</strong>
+                    <span>{{ 'trip.per_seat'|trans }}</span>
+                {% endif %}
+            </div>
         </header>
 
         <div class="trip-layout">
             <div class="stack">
                 <article class="card card-pad">
-                    <h2>{{ 'trip.itinerary'|trans }}</h2>
+                    <h2 class="p-card-title"><span class="p-card-icon">{{ icon('route', 'icon-sm') }}</span>{{ 'trip.itinerary'|trans }}</h2>
                     <p class="card-lead">{{ 'trip.itinerary_help'|trans }}</p>
                     {{ include('_partials/timeline.html.twig', {
                         stops: stops,
@@ -44,7 +54,7 @@
                 }) }}
 
                 <article class="card card-pad">
-                    <h2>{{ 'trip.driver'|trans }}</h2>
+                    <h2 class="p-card-title"><span class="p-card-icon">{{ icon('user', 'icon-sm') }}</span>{{ 'trip.driver'|trans }}</h2>
                     <a class="person" href="{{ path('app_profile_show', {id: driver.id}) }}">
                         {{ include('_partials/avatar.html.twig', {user: driver, size: 'lg'}) }}
                         <span class="person-body">
@@ -87,7 +97,7 @@
             </div>
 
             <aside class="card card-pad booking-box">
-                <h2>{{ 'booking.box_title'|trans }}</h2>
+                <h2 class="p-card-title"><span class="p-card-icon">{{ icon('wallet', 'icon-sm') }}</span>{{ 'booking.box_title'|trans }}</h2>
 
                 {% if trip.cancelled %}
                     <div class="alert alert-error">{{ icon('info') }}<span>{{ 'booking.box_cancelled'|trans }}</span></div>
@@ -149,7 +159,6 @@
                         <button class="btn btn-primary btn-block" type="submit" data-booking-target="submit"{% if offer.availableSeats < 1 %} disabled{% endif %}>
                             {{ 'booking.submit'|trans }}
                         </button>
-                        <p class="fine-print">{{ icon('shield', 'icon-sm') }}{{ 'booking.simulated_payment'|trans }}</p>
                     </form>
                 {% else %}
                     <dl class="summary">

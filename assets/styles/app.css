@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Covoiturage EMC — feuille de style
+   Rihla — feuille de style
    Les marges et alignements utilisent les propriétés logiques (inline-start,
    inline-end…) : la même feuille sert en français/anglais (LTR) et en arabe (RTL).
    ========================================================================== */
@@ -710,6 +710,76 @@ hr {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: 56px;
     align-items: center;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.about-copy h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+
+.about-copy h1 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+
+.about-lead {
+    margin-top: 18px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.about-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-values li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.about-values li svg {
+    color: var(--primary-strong);
+}
+
+.about-figure {
+    margin: 0;
+    width: 100%;
+    max-width: 380px;
+    justify-self: end;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -28px rgba(15, 107, 82, 0.45);
+}
+
+.about-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
 }
 
 .eyebrow {
@@ -1895,13 +1965,117 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
 /* ----- Connexion / inscription ------------------------------------------- */
 .auth {
     position: relative;
-    padding: 48px 20px 72px;
+    padding: 40px 20px 64px;
     min-height: calc(100vh - var(--header-h) - 120px);
     display: grid;
     align-content: center;
     background:
-        radial-gradient(640px 280px at 50% -8%, rgba(15, 107, 82, 0.12), transparent 70%),
+        radial-gradient(720px 320px at 12% -6%, rgba(15, 107, 82, 0.16), transparent 70%),
+        radial-gradient(640px 300px at 88% 108%, rgba(180, 83, 9, 0.10), transparent 70%),
         var(--bg);
+}
+
+/* Panneau unifié : photo à gauche, formulaire à droite (miroir en RTL). */
+.auth-split {
+    width: min(1020px, 100%);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.02fr 1fr;
+    align-items: stretch;
+    min-height: 600px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-split-wide {
+    width: min(1120px, 100%);
+    grid-template-columns: 0.92fr 1.08fr;
+    min-height: 640px;
+}
+
+.auth-visual {
+    position: relative;
+    margin: 0;
+    min-height: 280px;
+    overflow: hidden;
+    background: var(--deep);
+}
+
+.auth-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+}
+
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(9, 43, 33, 0.88) 0%, rgba(9, 43, 33, 0.35) 46%, rgba(9, 43, 33, 0.05) 72%);
+}
+
+.auth-visual-overlay {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    gap: 14px;
+    padding: 28px;
+    color: #fff;
+}
+
+.auth-visual-eyebrow {
+    justify-self: start;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+html[lang="ar"] .auth-visual-eyebrow { letter-spacing: 0; }
+
+.auth-visual-quote {
+    max-width: 22rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+html[lang="ar"] .auth-visual-quote { letter-spacing: 0; }
+
+.auth-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    font-size: 0.83rem;
+    font-weight: 600;
 }
 
 .auth-shell {
@@ -1911,8 +2085,19 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
     gap: 18px;
 }
 
+.auth-split .auth-shell {
+    width: 100%;
+    margin-inline: 0;
+    align-content: center;
+    padding: 44px 46px;
+}
+
 .auth-shell-wide {
     width: min(520px, 100%);
+}
+
+.auth-split .auth-shell-wide {
+    width: 100%;
 }
 
 .auth-brand {
@@ -1929,66 +2114,110 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
     color: var(--ink);
 }
 
+/* Le formulaire vit directement sur le panneau : pas de carte dans la carte. */
 .auth-card {
-    padding: 32px 28px 28px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
 
 .auth-card-head {
-    margin-bottom: 22px;
-    text-align: center;
+    margin-bottom: 26px;
+    text-align: start;
 }
 
-.auth-card-head h1 {
-    font-size: 1.55rem;
+.auth-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-size: 0.78rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+html[lang="ar"] .auth-eyebrow { letter-spacing: 0; }
+
+.auth-card-head h1 {
+    font-size: 2rem;
+    font-weight: 800;
     letter-spacing: -0.02em;
 }
+
+html[lang="ar"] .auth-card-head h1 { letter-spacing: 0; }
 
 .auth-card-head p {
     margin-top: 8px;
     color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.45;
+    font-size: 0.98rem;
+    line-height: 1.5;
 }
 
 .auth-form {
-    gap: 14px;
+    gap: 16px;
+}
+
+.auth-form .field > label {
+    font-size: 0.88rem;
 }
 
 .auth-form .field input {
-    min-height: 44px;
-    border-radius: 8px;
-    font-size: 0.95rem;
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 0.97rem;
+}
+
+.auth-form .field input:hover { border-color: var(--muted); }
+
+.auth-form .field input:focus {
+    background: var(--surface);
 }
 
 .auth-form .btn {
-    margin-top: 6px;
-    min-height: 46px;
-    border-radius: 8px;
-    font-weight: 600;
+    margin-top: 8px;
+    min-height: 52px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 20px -12px rgba(15, 107, 82, 0.65);
 }
+
+.auth-form .btn:hover { box-shadow: 0 12px 24px -12px rgba(15, 107, 82, 0.75); }
 
 .auth-card .alert { margin-bottom: 16px; }
 
 .auth-switch {
-    margin-top: 20px;
-    padding-top: 18px;
+    margin-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid var(--line);
     text-align: center;
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.93rem;
 }
 
 .auth-switch a {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary-strong);
 }
 
 .auth-switch a:hover { text-decoration: underline; }
+
+.auth-secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.auth-secure .icon { color: var(--primary); }
 
 .demo-accounts {
     padding: 14px 16px;
@@ -2362,7 +2591,25 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
 
 .brand-footer { font-size: 0.95rem; margin-bottom: 6px; }
 .brand-footer .brand-mark { width: 28px; height: 28px; border-radius: 6px; }
+
+/* Logo officiel Rihla */
+.brand-logo-link {
+    gap: 0;
+}
+.brand-logo {
+    display: block;
+    height: 68px;
+    width: auto;
+    max-width: 100%;
+}
+.brand-footer .brand-logo { height: 96px; }
 .footer-note { max-width: 30rem; color: var(--muted); }
+.footer-copy {
+    margin-inline-start: auto;
+    align-self: flex-end;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
 
 /* ----- Adaptation aux petits écrans -------------------------------------- */
 @media (max-width: 1100px) {
@@ -2437,7 +2684,8 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
     .menu-list { inset-inline: 0 auto; }
     .menu-user-name { max-width: none; }
 
-    .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 34px; }
+    .about-figure { justify-self: center; max-width: 320px; }
     .features { grid-template-columns: repeat(2, 1fr); }
     .trip-layout, .trip-layout-even { grid-template-columns: 1fr; }
     .booking-box { position: static; }
@@ -2466,6 +2714,27 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
 
     .booking-actions { justify-content: flex-start; }
     .stop-row-fields { grid-template-columns: 1fr; }
+
+    .auth-split,
+    .auth-split-wide {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .auth-visual {
+        height: 240px;
+        min-height: 240px;
+    }
+
+    .auth-visual-overlay { padding: 20px; }
+
+    .auth-visual-quote { font-size: 1.1rem; }
+
+    .auth-points { display: none; }
+
+    .auth-split .auth-shell { padding: 28px 24px 32px; }
+
+    .auth { padding: 24px 14px 48px; }
 }
 
 @media (max-width: 560px) {
@@ -2502,7 +2771,7 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
     }
 
     .offer-seats { margin-top: 0; }
-    .card-pad, .auth-card { padding: 20px; }
+    .card-pad { padding: 20px; }
     .cta { padding: 26px 22px; }
     .profile-head { flex-direction: column; align-items: flex-start; }
     .account-hero {
@@ -2520,4 +2789,579 @@ a.person:hover { background: var(--surface-2); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 40px 24px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -30px rgba(15, 107, 82, 0.45);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--primary-strong);
+}
+
+.stat-label {
+    font-weight: 600;
+    color: var(--ink-2);
+}
+
+@media (max-width: 560px) {
+    .stats-grid { grid-template-columns: 1fr; }
+}
+.contact-mail {
+    margin-top: 10px;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.contact-mail a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-visual {
+    margin: 0;
+    width: 168px;
+    flex: none;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.contact-visual img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+/* Petit bouton « Afficher / Masquer » juste sous le champ, dans le formulaire. */
+.password-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    position: static;
+}
+
+.password-box input {
+    width: 100%;
+}
+
+.password-toggle {
+    position: static;
+    inset: auto;
+    transform: none;
+    margin: 0;
+    padding: 5px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--primary-strong);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.password-toggle:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.password-toggle[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+/* ----- Espace passager (recherche, fiche trajet, réservations) ----------- */
+.page-passenger { padding-top: 0; }
+
+.p-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 0 84px;
+    color: #fff;
+    background:
+        radial-gradient(520px 260px at 92% -10%, rgba(255, 255, 255, 0.14), transparent 70%),
+        radial-gradient(460px 240px at 0% 120%, rgba(180, 83, 9, 0.28), transparent 70%),
+        linear-gradient(120deg, #114b3b, var(--deep));
+}
+
+.p-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events: none;
+}
+
+.p-hero > .container { position: relative; z-index: 1; }
+
+.p-hero-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.p-hero h1 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+
+.p-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.p-hero-sub { margin-top: 8px; max-width: 40rem; opacity: 0.85; }
+.p-hero .arrow { color: rgba(255, 255, 255, 0.7); }
+
+.p-hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--primary-strong);
+    font-weight: 700;
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5);
+}
+
+.p-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.p-back:hover { color: #fff; }
+
+.p-hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.p-hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.p-hero-price {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: end;
+}
+
+.p-hero-price strong { font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1; }
+.p-hero-price span { opacity: 0.8; font-size: 0.9rem; }
+
+.p-hero-side {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.p-stats { display: flex; gap: 10px; }
+
+.p-stat {
+    display: grid;
+    min-width: 96px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.p-stat strong { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.p-stat span { font-size: 0.8rem; opacity: 0.85; }
+
+/* Contenu qui remonte sur le bandeau */
+.p-search { position: relative; z-index: 2; margin-top: -42px; }
+.p-search .search-card-compact { box-shadow: var(--shadow-lg); border-radius: 20px; }
+.p-raise { position: relative; z-index: 2; margin-top: -52px; }
+
+.page-passenger .card { border-radius: 18px; }
+
+.p-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.p-card-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.page-passenger .booking-box {
+    border-top: 4px solid var(--primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.page-passenger .booking-box .btn-primary {
+    min-height: 50px;
+    box-shadow: 0 10px 20px -12px rgba(15, 107, 82, 0.65);
+}
+
+/* Cartes de trajet et de réservation */
+.page-passenger .offer,
+.page-passenger .booking {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 20px 22px;
+}
+
+.page-passenger .offer::before,
+.page-passenger .booking::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 4px;
+    background: var(--primary);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.page-passenger .offer:hover::before { opacity: 1; }
+
+.page-passenger .offer:hover {
+    border-color: color-mix(in srgb, var(--primary) 35%, white);
+    box-shadow: var(--shadow-lg);
+}
+
+.page-passenger .booking-confirmed::before { opacity: 1; background: var(--primary); }
+.page-passenger .booking-completed::before { opacity: 1; background: var(--line-strong); }
+.page-passenger .booking-cancelled::before { opacity: 1; background: var(--danger); }
+
+.page-passenger .offer-date {
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.page-passenger .booking-off .offer-date { background: var(--surface-2); color: var(--muted); }
+
+.page-passenger .offer-point time { font-size: 1.45rem; }
+.page-passenger .offer-city { font-size: 0.95rem; }
+
+/* Points de départ et d'arrivée aux extrémités du tracé */
+.page-passenger .offer-track {
+    background:
+        radial-gradient(circle, var(--primary) 0 3.5px, transparent 4.5px) left center / 10px 10px no-repeat,
+        radial-gradient(circle, var(--primary) 0 3.5px, transparent 4.5px) right center / 10px 10px no-repeat;
+}
+
+.page-passenger .offer-track::before {
+    inset-inline: 8px;
+    background: color-mix(in srgb, var(--primary) 35%, var(--line));
+}
+
+.page-passenger .offer-price { font-size: 1.6rem; }
+
+.page-passenger .offer-seats {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    font-size: 0.8rem;
+}
+
+.page-passenger .offer-seats-low { background: var(--accent-soft); color: var(--accent); }
+
+.offer-cta { display: none; }
+
+.page-passenger .offer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color 0.15s;
+}
+
+.page-passenger .offer:hover .offer-cta { background: var(--primary-strong); }
+
+.page-passenger .list-title-first { margin-top: 30px; }
+
+@media (max-width: 820px) {
+    .p-hero { padding: 28px 0 74px; }
+    .p-hero-price { justify-items: start; text-align: start; }
+    .p-raise { margin-top: -46px; }
+}
+
+@media (max-width: 560px) {
+    .p-hero-chip { font-size: 0.86rem; }
+    .p-stat { min-width: 0; flex: 1; }
+    .p-stats { width: 100%; }
+    .page-passenger .offer-cta { margin-top: 0; }
+}
+
+/* ----- Espace passager : compact professionnel (remplace le bandeau) ----- */
+.page-passenger {
+    padding: 20px 0 56px;
+    background: var(--surface-2, #f6f7f6);
+}
+
+/* En-tête compact, une ligne */
+.p-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+
+.p-top-main { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.p-top h1 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.01em; }
+.p-top-main p { color: var(--muted); font-size: 0.88rem; }
+.p-top .arrow { color: var(--muted); }
+
+.p-count {
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.p-top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+/* Compteurs façon onglets */
+.p-tabs {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.p-tabs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.p-tabs span.is-on { background: var(--primary-soft); color: var(--primary-strong); }
+.p-tabs strong { font-variant-numeric: tabular-nums; }
+
+/* Barre de recherche fine */
+.p-toolbar { margin-bottom: 16px; }
+
+.p-toolbar .search-card-compact {
+    margin-bottom: 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+/* Barre d'en-tête de la fiche trajet */
+.p-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.p-back:hover { color: var(--primary-strong); }
+
+.p-tripbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.p-tripbar h1 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
+.p-tripbar .arrow { color: var(--muted); }
+
+.p-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 5px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.p-facts li { display: inline-flex; align-items: center; gap: 5px; }
+
+.p-tripbar-price { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.p-tripbar-price strong { font-size: 1.3rem; font-weight: 800; color: var(--primary-strong); }
+.p-tripbar-price span { color: var(--muted); font-size: 0.82rem; }
+
+/* Cartes resserrées */
+.page-passenger .card { border-radius: 10px; box-shadow: none; }
+
+.page-passenger .offer,
+.page-passenger .booking {
+    border-radius: 10px;
+    padding: 12px 14px;
+    gap: 14px;
+    box-shadow: none;
+}
+
+.page-passenger .offer::before,
+.page-passenger .booking::before { width: 3px; }
+
+.page-passenger .offer:hover { transform: none; box-shadow: 0 4px 14px -10px rgba(13, 59, 47, 0.35); }
+
+.page-passenger .offer-main,
+.page-passenger .booking-main { gap: 8px; }
+
+.page-passenger .offer-date {
+    justify-self: auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.page-passenger .booking-off .offer-date { background: transparent; }
+
+.page-passenger .offer-point time { font-size: 1.1rem; }
+.page-passenger .offer-city { font-size: 0.88rem; }
+.page-passenger .offer-price { font-size: 1.2rem; color: var(--primary-strong); }
+.page-passenger .offer-per-seat { font-size: 0.78rem; }
+
+.page-passenger .offer-seats {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.page-passenger .offer-seats-low { background: transparent; color: var(--accent); font-weight: 700; }
+
+.page-passenger .offer-cta {
+    margin-top: 6px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary);
+    font-size: 0.82rem;
+}
+
+.page-passenger .offer:hover .offer-cta { background: transparent; color: var(--primary-strong); text-decoration: underline; }
+
+/* Titres de cartes : petite icône discrète */
+.page-passenger .p-card-title { gap: 8px; font-size: 1rem; }
+
+.page-passenger .p-card-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+}
+
+/* Bloc réservation : net, sans effet vedette */
+.page-passenger .booking-box {
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.page-passenger .booking-box .btn-primary { min-height: 44px; box-shadow: none; }
+
+.page-passenger .list-title { margin: 22px 0 10px; font-size: 1rem; }
+.page-passenger .list-title-first { margin-top: 4px; }
+.page-passenger .stack { gap: 10px; }
+.page-passenger .offer-list { gap: 10px; }
+
+@media (max-width: 560px) {
+    .page-passenger { padding-top: 14px; }
+    .p-top h1 { font-size: 1.15rem; }
+    .p-tripbar { padding: 10px 12px; }
+    .p-tripbar h1 { font-size: 1.05rem; }
+    .p-tripbar-price strong { font-size: 1.15rem; }
+    .page-passenger .offer-cta { margin-top: 6px; }
 }

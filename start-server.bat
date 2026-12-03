@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 
 echo.
-echo  Covoiturage EMC — demarrage rapide
+echo  Rihla — demarrage rapide
 echo  ----------------------------------
 echo  Utilisez toujours ce script (routeur + OPcache + assets compiles).
 echo.

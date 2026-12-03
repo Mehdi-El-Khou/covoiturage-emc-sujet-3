@@ -35,9 +35,7 @@ fi
 
 php bin/console cache:clear --no-warmup || true
 php bin/console cache:warmup || true
-# Le cache vit dans /tmp (Kernel::getCacheDir) et vient d'être généré par root :
-# Apache (www-data) doit pouvoir le régénérer, sinon erreur 500.
-chown -R www-data:www-data /tmp/covoiturage-emc 2>/dev/null || true
+# Le conteneur tourne en www-data : le cache (/tmp, Kernel::getCacheDir) lui appartient déjà.
 
-echo "[entrypoint] Apache prêt sur le port 80."
+echo "[entrypoint] Apache prêt sur le port 8080."
 exec "$@"

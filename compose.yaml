@@ -27,12 +27,18 @@ services:
       APP_DEBUG: "0"
       APP_SECRET: change_me_docker_demo_secret_32b
       DATABASE_URL: mysql://app:app@db:3306/covoiturage_emc?serverVersion=8.0.32&charset=utf8mb4
-      ML_SERVICE_URL: ""
+      # Service IA lancé sur la machine hôte (python ml/serve.py) ; s'il est arrêté, l'appli repasse en estimation.
+      ML_SERVICE_URL: http://host.docker.internal:5001
       OSRM_URL: https://router.project-osrm.org
       NOMINATIM_URL: https://nominatim.openstreetmap.org
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - uploads:/var/www/html/public/uploads
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   db_data:
+  uploads:

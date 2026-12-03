@@ -51,5 +51,6 @@ __pycache__/
 /ml/data/plates/
 /ml/data/plates_kaggle/
 /ml/runs/
+/runs/
 ml/_train_plates_log.txt
 ###< ml fine-tuning plaques ###

@@ -14,6 +14,8 @@
         <ini name="display_errors" value="1" />
         <ini name="error_reporting" value="-1" />
         <server name="APP_ENV" value="test" force="true" />
+        <server name="ML_SERVICE_URL" value="" force="true" />
+        <env name="ML_SERVICE_URL" value="" force="true" />
         <server name="SHELL_VERBOSITY" value="-1" />
     </php>
 

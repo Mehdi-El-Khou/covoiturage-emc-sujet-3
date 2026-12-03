@@ -1,4 +1,4 @@
-# Journal des décisions — Covoiturage EMC
+# Journal des décisions — Rihla
 
 ## Questions à trancher (sujet 3)
 

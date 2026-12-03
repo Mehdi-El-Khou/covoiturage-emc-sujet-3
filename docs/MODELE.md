@@ -1,4 +1,4 @@
-# Modèle de données — Covoiturage EMC
+# Modèle de données — Rihla
 
 ## Vue d’ensemble
 

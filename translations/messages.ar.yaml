@@ -1,5 +1,5 @@
 app:
-  name: EMC Carpooling
+  name: Rihla
   tagline: سافر بين مدن المغرب وادفع فقط ثمن الجزء الذي تقطعه من الرحلة.
 
 common:
@@ -12,6 +12,7 @@ nav:
   skip: الانتقال إلى المحتوى
   menu: القائمة
   features: لماذا نحن
+  contact: تواصل معنا
   modes: لمن المنصة
   how: كيف تبدأ
   search: الرحلات
@@ -33,7 +34,27 @@ mode:
   driver: سائق
 
 footer:
-  simulated: عرض أكاديمي — الدفع وهمي ولا يُخصم أي مبلغ.
+  copyright: "© %year% %brand%. جميع الحقوق محفوظة."
+
+contact:
+  title: تواصل معنا
+  text: "لديك سؤال عن المشروع أو المنصة أو رحلة؟ راسلنا وسنرد عليك في أقرب وقت."
+  button: أرسل بريدًا إلكترونيًا
+  image_alt: سيارة مرسيدس على طريق مغربي
+
+stats:
+  title: على الطريق بالفعل
+  trips_label: رحلة مكتملة
+  users_label: مستخدم مسجل
+
+about:
+  title: من نحن
+  eyebrow: رسالتنا
+  value_safety: سلامتكم
+  value_drivers: حقوق السائقين
+  value_trust: ثقة متبادلة
+  intro: "Rihla منصة لتقاسم الرحلات تربط بين مدن المغرب. مهمتنا أن نجعل كل رحلة أكثر أمانًا وأقل تكلفة وأقرب إلى الإنسان. نحرص على سلامتكم، ونحمي حقوق السائقين والركاب على حد سواء، ونبني مجتمعًا قائمًا على الثقة، يعرف فيه كل مسافر ما ينتظره من الانطلاق حتى الوصول."
+  image_alt: منظر من داخل سيارة على طريق خضراء
 
 date:
   format:
@@ -175,6 +196,8 @@ search:
   empty_title: لا توجد رحلة مطابقة
   empty_text: جرّب تاريخًا آخر، أو احذف مدينة الوصول لعرض كل الرحلات.
   reset: عرض كل الرحلات
+  eyebrow: فضاء المسافر
+  view: عرض
 
 trip:
   direct: مباشرة
@@ -225,7 +248,6 @@ booking:
   total: المبلغ الإجمالي
   portion_full: لم يبق أي مقعد في هذا الجزء. جرّب جزءًا آخر.
   submit: احجز وادفع
-  simulated_payment: أداء وهمي — لا تُطلب أي بطاقة بنكية.
   login_to_book: سجّل الدخول للحجز
   view_trip: عرض الرحلة
   cancel: إلغاء
@@ -370,6 +392,11 @@ profile:
 auth:
   login_title: تسجيل الدخول
   login_subtitle: ادخل إلى رحلاتك وحجوزاتك.
+  login_image_alt: طريق جبلي من داخل سيارة
+  visual_eyebrow: رحلة — المغرب
+  welcome_back: مرحبًا بعودتك
+  join_us: انضم إلى رحلة
+  secure_note: تسجيل دخول آمن — بياناتك تبقى سرية.
   login_submit: دخول
   no_account: ليس لديك حساب؟
   create_account: أنشئ حسابًا
@@ -384,11 +411,12 @@ form:
   email: البريد الإلكتروني
   password: كلمة السر
   password_help: 8 أحرف على الأقل.
+  show_password: إظهار
+  hide_password: إخفاء
   password_confirm: تأكيد كلمة السر
   first_name: الاسم الشخصي
   last_name: الاسم العائلي
-  phone: الهاتف (اختياري)
-  bio: نبذة عنك
+  phone: الهاتف
   bio_help: كلمات قليلة تعرّف بك رفقاء الطريق.
   profile_photo: صورة الملف الشخصي
   profile_photo_help: JPEG أو PNG أو WebP — 3 ميغابايت كحد أقصى. اختيارية.
@@ -431,8 +459,7 @@ form:
 flash:
   registered: مرحبًا! تم إنشاء حسابك.
   invalid_token: انتهت الجلسة. أعد تحميل الصفحة وحاول من جديد.
-  booked: تم تأكيد الحجز. الأداء كان وهميًا.
-  booking_cancelled: تم إلغاء حجزك.
+  booked: تم تأكيد الحجز.
   review_saved: شكرًا، تم نشر تقييمك.
   vehicle_needed: أضف مركبة قبل نشر رحلة.
   vehicle_added: تمت إضافة المركبة.

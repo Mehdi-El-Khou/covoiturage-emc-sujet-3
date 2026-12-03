@@ -1,5 +1,5 @@
 app:
-  name: EMC Carpooling
+  name: Rihla
   tagline: Travel between Moroccan cities — and pay only for the part of the ride you take.
 
 common:
@@ -12,6 +12,7 @@ nav:
   skip: Skip to content
   menu: Menu
   features: Why us
+  contact: Contact us
   modes: Who it's for
   how: How it works
   search: Rides
@@ -33,7 +34,27 @@ mode:
   driver: Driver
 
 footer:
-  simulated: Academic demo — payments are simulated; nothing is charged.
+  copyright: "© %year% %brand%. All rights reserved."
+
+contact:
+  title: Contact us
+  text: "A question about the project, the platform or a ride? Write to us and we will get back to you as soon as possible."
+  button: Send an email
+  image_alt: Mercedes on a Moroccan road
+
+stats:
+  title: Already on the road
+  trips_label: completed trips
+  users_label: registered users
+
+about:
+  title: About us
+  eyebrow: Our mission
+  value_safety: Your safety
+  value_drivers: Driver rights
+  value_trust: Mutual trust
+  intro: "Rihla is a ride-sharing platform connecting Moroccan cities. Our mission is to make every journey safer, more affordable and more human. We take your safety seriously, we protect the rights of drivers as well as passengers, and we are building a community of trust where every traveller knows what to expect, from departure to arrival."
+  image_alt: View from inside a car on a green country road
 
 date:
   format:
@@ -175,6 +196,8 @@ search:
   empty_title: No ride matches your search
   empty_text: Try another date, or clear the destination to see every departure.
   reset: See all rides
+  eyebrow: Passenger area
+  view: View
 
 trip:
   direct: Direct
@@ -225,7 +248,6 @@ booking:
   total: Total to pay
   portion_full: There are no seats left on this leg. Try another one.
   submit: Book and pay
-  simulated_payment: Simulated payment — no card details are requested.
   login_to_book: Log in to book
   view_trip: View ride
   cancel: Cancel
@@ -370,6 +392,11 @@ profile:
 auth:
   login_title: Log in
   login_subtitle: Access your rides and bookings.
+  login_image_alt: Mountain road seen from inside a car
+  visual_eyebrow: Rihla — Morocco
+  welcome_back: Welcome back
+  join_us: Join Rihla
+  secure_note: Secure sign-in — your data stays private.
   login_submit: Log in
   no_account: No account yet?
   create_account: Sign up
@@ -384,11 +411,12 @@ form:
   email: Email address
   password: Password
   password_help: At least 8 characters.
+  show_password: Show
+  hide_password: Hide
   password_confirm: Confirm password
   first_name: First name
   last_name: Last name
-  phone: Phone (optional)
-  bio: About you
+  phone: Phone
   bio_help: A few words to introduce yourself to your travel companions.
   profile_photo: Profile photo
   profile_photo_help: JPEG, PNG or WebP — 3 MB max. Optional.
@@ -431,8 +459,7 @@ form:
 flash:
   registered: Welcome! Your account has been created.
   invalid_token: Your session has expired. Reload the page and try again.
-  booked: Booking confirmed. The payment was simulated.
-  booking_cancelled: Your booking has been cancelled.
+  booked: Booking confirmed.
   review_saved: Thank you, your review is published.
   vehicle_needed: Add a vehicle before offering a ride.
   vehicle_added: Vehicle added.

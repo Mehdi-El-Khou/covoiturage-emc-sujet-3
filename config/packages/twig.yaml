@@ -4,7 +4,9 @@ twig:
         - 'form/theme.html.twig'
     globals:
         # Nom de marque fixe — jamais traduit (FR / EN / AR).
-        app_brand: 'EMC Carpooling'
+        app_brand: 'Rihla'
+        # Adresse affichée dans la section « Contactez-nous ».
+        contact_email: 'Rihla@gmail.com'
 
 when@test:
     twig:

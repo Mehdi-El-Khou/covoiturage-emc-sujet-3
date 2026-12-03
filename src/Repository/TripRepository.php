@@ -100,6 +100,19 @@ class TripRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
+    /** Nombre total de trajets effectués sur la plateforme (non annulés, arrivée passée). */
+    public function countCompleted(\DateTimeImmutable $now): int
+    {
+        return (int) $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->andWhere('t.status = :status')
+            ->andWhere('(SELECT MAX(s.scheduledAt) FROM '.Stop::class.' s WHERE s.trip = t) <= :now')
+            ->setParameter('status', TripStatus::Published)
+            ->setParameter('now', $now)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     public function countCancelledByDriver(User $driver): int
     {
         return (int) $this->createQueryBuilder('t')

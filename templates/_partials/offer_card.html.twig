@@ -48,5 +48,6 @@
         <p class="offer-seats{{ offer.availableSeats == 1 ? ' offer-seats-low' }}">
             {{ icon('seat', 'icon-sm') }}{{ 'trip.seats_left'|trans({'%count%': offer.availableSeats}) }}
         </p>
+        <span class="offer-cta">{{ 'search.view'|trans }}{{ icon('arrow', 'icon-sm flip') }}</span>
     </div>
 </a>

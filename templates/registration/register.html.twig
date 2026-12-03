@@ -1,36 +1,50 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'auth.register_title'|trans }} — {{ app_brand }}{% endblock %}
+{% block title %}{{ 'auth.join_us'|trans }} — {{ app_brand }}{% endblock %}
 
 {% block body %}
 <section class="auth">
-    <div class="auth-shell auth-shell-wide">
-        <div class="auth-card">
-            <header class="auth-card-head">
-                <h1>{{ 'auth.register_title'|trans }}</h1>
-                <p>{{ 'auth.register_subtitle'|trans }}</p>
-            </header>
+    <div class="auth-split auth-split-wide">
+        <figure class="auth-visual">
+            <img src="{{ asset('images/auth-register.jpg') }}" alt="{{ 'auth.register_image_alt'|trans }}" width="768" height="1152">
+            <figcaption class="auth-visual-overlay">
+                <span class="auth-visual-eyebrow">{{ 'auth.visual_eyebrow'|trans }}</span>
+                <p class="auth-visual-quote">{{ 'app.tagline'|trans }}</p>
+                <ul class="auth-points">
+                    <li>{{ icon('shield', 'icon-sm') }} {{ 'about.value_safety'|trans }}</li>
+                    <li>{{ icon('car', 'icon-sm') }} {{ 'about.value_drivers'|trans }}</li>
+                    <li>{{ icon('users', 'icon-sm') }} {{ 'about.value_trust'|trans }}</li>
+                </ul>
+            </figcaption>
+        </figure>
 
-            {{ form_start(form, {attr: {class: 'form auth-form'}}) }}
-                {{ form_errors(form) }}
-                <div class="field-pair">
-                    {{ form_row(form.firstName) }}
-                    {{ form_row(form.lastName) }}
-                </div>
-                {{ form_row(form.email) }}
-                {{ form_row(form.phone) }}
-                <div class="field-pair">
-                    {{ form_row(form.plainPassword.first) }}
-                    {{ form_row(form.plainPassword.second) }}
-                </div>
-                {{ form_errors(form.plainPassword) }}
-                <button class="btn btn-primary btn-block btn-lg" type="submit">{{ 'auth.register_submit'|trans }}</button>
-            {{ form_end(form) }}
+        <div class="auth-shell auth-shell-wide">
+            <div class="auth-card">
+                <header class="auth-card-head">
+                    <h1>{{ 'auth.join_us'|trans }}</h1>
+                </header>
 
-            <p class="auth-switch">
-                {{ 'auth.have_account'|trans }}
-                <a href="{{ path('app_login') }}">{{ 'auth.login_submit'|trans }}</a>
-            </p>
+                {{ form_start(form, {attr: {class: 'form auth-form'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="field-pair">
+                        {{ form_row(form.firstName) }}
+                        {{ form_row(form.lastName) }}
+                    </div>
+                    {{ form_row(form.email) }}
+                    {{ form_row(form.phone) }}
+                    <div class="field-pair">
+                        {{ form_row(form.plainPassword.first) }}
+                        {{ form_row(form.plainPassword.second) }}
+                    </div>
+                    {{ form_errors(form.plainPassword) }}
+                    <button class="btn btn-primary btn-block btn-lg" type="submit">{{ 'auth.register_submit'|trans }} {{ icon('arrow', 'icon-sm flip') }}</button>
+                {{ form_end(form) }}
+
+                <p class="auth-switch">
+                    {{ 'auth.have_account'|trans }}
+                    <a href="{{ path('app_login') }}">{{ 'auth.login_submit'|trans }}</a>
+                </p>
+            </div>
         </div>
     </div>
 </section>

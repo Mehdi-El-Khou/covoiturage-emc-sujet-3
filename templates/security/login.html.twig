@@ -4,36 +4,54 @@
 
 {% block body %}
 <section class="auth">
-    <div class="auth-shell">
-        <div class="auth-card">
-            <header class="auth-card-head">
-                <h1>{{ 'auth.login_title'|trans }}</h1>
-                <p>{{ 'auth.login_subtitle'|trans }}</p>
-            </header>
+    <div class="auth-split">
+        <figure class="auth-visual">
+            <img src="{{ asset('images/auth-login.jpg') }}" alt="{{ 'auth.login_image_alt'|trans }}" width="768" height="1152">
+            <figcaption class="auth-visual-overlay">
+                <span class="auth-visual-eyebrow">{{ 'auth.visual_eyebrow'|trans }}</span>
+                <p class="auth-visual-quote">{{ 'app.tagline'|trans }}</p>
+                <ul class="auth-points">
+                    <li>{{ icon('shield', 'icon-sm') }} {{ 'about.value_safety'|trans }}</li>
+                    <li>{{ icon('car', 'icon-sm') }} {{ 'about.value_drivers'|trans }}</li>
+                    <li>{{ icon('users', 'icon-sm') }} {{ 'about.value_trust'|trans }}</li>
+                </ul>
+            </figcaption>
+        </figure>
 
-            {% if error %}
-                <div class="alert alert-error" role="alert">
-                    {{ icon('info') }}<span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>
-                </div>
-            {% endif %}
+        <div class="auth-shell">
+            <div class="auth-card">
+                <header class="auth-card-head">
+                    <span class="auth-eyebrow">{{ 'auth.welcome_back'|trans }}</span>
+                    <h1>{{ 'auth.login_title'|trans }}</h1>
+                </header>
 
-            <form method="post" action="{{ path('app_login') }}" class="form auth-form">
-                <div class="field">
-                    <label for="username">{{ 'form.email'|trans }}</label>
-                    <input type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="email" dir="ltr" required autofocus placeholder="vous@email.com">
-                </div>
-                <div class="field">
-                    <label for="password">{{ 'form.password'|trans }}</label>
-                    <input type="password" id="password" name="_password" autocomplete="current-password" required>
-                </div>
-                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-                <button class="btn btn-primary btn-block btn-lg" type="submit">{{ 'auth.login_submit'|trans }}</button>
-            </form>
+                {% if error %}
+                    <div class="alert alert-error" role="alert">
+                        {{ icon('info') }}<span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>
+                    </div>
+                {% endif %}
 
-            <p class="auth-switch">
-                {{ 'auth.no_account'|trans }}
-                <a href="{{ path('app_register') }}">{{ 'auth.create_account'|trans }}</a>
-            </p>
+                <form method="post" action="{{ path('app_login') }}" class="form auth-form">
+                    <div class="field">
+                        <label for="username">{{ 'form.email'|trans }}</label>
+                        <input type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="email" dir="ltr" required autofocus>
+                    </div>
+                    <div class="field">
+                        <label for="password">{{ 'form.password'|trans }}</label>
+                        <div class="password-box" data-controller="password">
+                            <input type="password" id="password" name="_password" autocomplete="current-password" required data-password-target="input">
+                            <button type="button" class="password-toggle" data-action="password#toggle" data-password-target="button" data-show="{{ 'form.show_password'|trans }}" data-hide="{{ 'form.hide_password'|trans }}" aria-pressed="false" aria-label="{{ 'form.show_password'|trans }}">{{ 'form.show_password'|trans }}</button>
+                        </div>
+                    </div>
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+                    <button class="btn btn-primary btn-block btn-lg" type="submit">{{ 'auth.login_submit'|trans }} {{ icon('arrow', 'icon-sm flip') }}</button>
+                </form>
+
+                <p class="auth-switch">
+                    {{ 'auth.no_account'|trans }}
+                    <a href="{{ path('app_register') }}">{{ 'auth.create_account'|trans }}</a>
+                </p>
+            </div>
         </div>
     </div>
 </section>

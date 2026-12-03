@@ -6,7 +6,8 @@
     {% set booking = row.booking %}
     {% set trip = booking.trip %}
     {% set driver = trip.driver %}
-    <article class="card booking{{ booking.active ? '' : ' booking-off' }}">
+    {% set state = not booking.active ? 'cancelled' : (row.completed ? 'completed' : 'confirmed') %}
+    <article class="card booking booking-{{ state }}{{ booking.active ? '' : ' booking-off' }}">
         <div class="booking-main">
             <p class="offer-date">{{ icon('calendar', 'icon-sm') }}{{ booking.fromStop.scheduledAt|day_long }}</p>
 
@@ -82,17 +83,23 @@
 {% endmacro %}
 
 {% block body %}
-<section class="page">
+<section class="page page-passenger">
     <div class="container">
-        <header class="page-head">
-            <div>
+        <header class="p-top">
+            <div class="p-top-main">
                 <h1>{{ 'booking.title'|trans }}</h1>
                 <p>{{ 'booking.subtitle'|trans }}</p>
             </div>
-            <a class="btn btn-primary" href="{{ path('app_trip_search') }}">{{ icon('search') }}{{ 'nav.search'|trans }}</a>
+            <div class="p-top-actions">
+                <p class="p-tabs" aria-hidden="true">
+                    <span class="is-on">{{ 'booking.upcoming'|trans }} <strong>{{ upcoming|length }}</strong></span>
+                    <span>{{ 'booking.past'|trans }} <strong>{{ past|length }}</strong></span>
+                </p>
+                <a class="btn btn-primary btn-sm" href="{{ path('app_trip_search') }}">{{ icon('search', 'icon-sm') }}{{ 'nav.search'|trans }}</a>
+            </div>
         </header>
 
-        <h2 class="list-title">{{ 'booking.upcoming'|trans }} <span class="count">{{ upcoming|length }}</span></h2>
+        <h2 class="list-title list-title-first">{{ 'booking.upcoming'|trans }} <span class="count">{{ upcoming|length }}</span></h2>
         {% if upcoming is empty %}
             <div class="empty">
                 {{ icon('seat') }}

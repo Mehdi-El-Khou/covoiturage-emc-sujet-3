@@ -1,5 +1,5 @@
 app:
-  name: EMC Carpooling
+  name: Rihla
   tagline: Voyagez entre les villes du Maroc, en ne payant que votre portion de trajet.
 
 common:
@@ -12,6 +12,7 @@ nav:
   skip: Aller au contenu
   menu: Menu
   features: Pourquoi nous
+  contact: Contactez-nous
   modes: Pour qui
   how: En pratique
   search: Trajets
@@ -33,7 +34,27 @@ mode:
   driver: Conducteur
 
 footer:
-  simulated: Démonstration académique — les paiements sont simulés, aucun débit n'est effectué.
+  copyright: "© %year% %brand%. Tous droits réservés."
+
+contact:
+  title: Contactez-nous
+  text: "Une question sur le projet, la plateforme ou un trajet ? Écrivez-nous, nous vous répondrons dans les meilleurs délais."
+  button: Écrire un e-mail
+  image_alt: Mercedes sur une route du Maroc
+
+stats:
+  title: Déjà sur la route
+  trips_label: trajets complets
+  users_label: utilisateurs inscrits
+
+about:
+  title: À propos de nous
+  eyebrow: Notre mission
+  value_safety: Votre sécurité
+  value_drivers: Droits des conducteurs
+  value_trust: Confiance mutuelle
+  intro: "Rihla est une plateforme de covoiturage qui relie les villes du Maroc. Notre mission : rendre chaque trajet plus sûr, plus économique et plus humain. Nous veillons à votre sécurité, nous protégeons les droits des conducteurs comme ceux des passagers, et nous construisons une communauté de confiance où chaque voyageur sait à quoi s'attendre, du départ jusqu'à l'arrivée."
+  image_alt: Vue depuis l'intérieur d'une voiture sur une route verdoyante
 
 date:
   format:
@@ -175,6 +196,8 @@ search:
   empty_title: Aucun trajet ne correspond
   empty_text: Essayez une autre date, ou retirez la ville d'arrivée pour voir tous les départs.
   reset: Voir tous les trajets
+  eyebrow: Espace passager
+  view: Voir
 
 trip:
   direct: Direct
@@ -225,7 +248,6 @@ booking:
   total: Total à payer
   portion_full: Il n'y a plus de place sur cette portion. Essayez une autre portion.
   submit: Réserver et payer
-  simulated_payment: Paiement simulé — aucune carte bancaire n'est demandée.
   login_to_book: Se connecter pour réserver
   view_trip: Voir le trajet
   cancel: Annuler
@@ -370,12 +392,18 @@ profile:
 auth:
   login_title: Connexion
   login_subtitle: Accédez à vos trajets et réservations.
+  login_image_alt: Route de montagne vue depuis une voiture
+  visual_eyebrow: Rihla — Maroc
+  welcome_back: Bon retour
+  join_us: Rejoignez Rihla
+  secure_note: Connexion sécurisée — vos données restent confidentielles.
   login_submit: Se connecter
   no_account: Pas encore de compte ?
   create_account: Créer un compte
   have_account: Vous avez déjà un compte ?
   register_title: Créer un compte
   register_subtitle: Inscrivez-vous pour voyager ou proposer vos places.
+  register_image_alt: Voitures sur une route de collines au Maroc
   register_submit: Créer mon compte
   demo_title: Comptes de démonstration
   demo_password: 'Mot de passe :'
@@ -383,11 +411,13 @@ auth:
 form:
   email: Adresse e-mail
   password: Mot de passe
+  show_password: Afficher
+  hide_password: Masquer
   password_help: 8 caractères au minimum.
   password_confirm: Confirmer le mot de passe
   first_name: Prénom
   last_name: Nom
-  phone: Téléphone (facultatif)
+  phone: Téléphone
   bio: Présentation
   bio_help: Quelques mots pour vous présenter à vos compagnons de route.
   profile_photo: Photo de profil
@@ -432,7 +462,7 @@ form:
 flash:
   registered: Bienvenue ! Votre compte est créé.
   invalid_token: Votre session a expiré. Rechargez la page et réessayez.
-  booked: Réservation confirmée. Le paiement a été simulé.
+  booked: Réservation confirmée.
   booking_cancelled: Votre réservation est annulée.
   review_saved: Merci, votre avis est publié.
   vehicle_needed: Ajoutez un véhicule avant de publier un trajet.

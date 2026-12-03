@@ -108,23 +108,13 @@ def suggest(bundle: dict, payload: dict) -> dict:
     }
 
 
-def escape_markup(value):
-    """Neutralise <, > et & dans toutes les chaînes d'une réponse (texte issu d'un modèle ou d'une photo)."""
-    if isinstance(value, str):
-        return html.escape(value, quote=False)
-    if isinstance(value, dict):
-        return {escape_markup(key): escape_markup(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [escape_markup(item) for item in value]
-    return value
-
-
 def make_handler(bundle: dict):
     class Handler(BaseHTTPRequestHandler):
         server_version = "EMCMl/1.1"
 
         def _send(self, status: int, body: dict) -> None:
-            data = json.dumps(escape_markup(body), ensure_ascii=False).encode("utf-8")
+            # html.escape neutralise <, > et & du JSON (texte issu d'un modèle ou d'une photo) avant envoi.
+            data = html.escape(json.dumps(body, ensure_ascii=False), quote=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))

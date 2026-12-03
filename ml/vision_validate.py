@@ -57,7 +57,8 @@ def basic_image_ok(image: Image.Image) -> bool:
 def looks_like_blank_scan(image: Image.Image) -> bool:
     """Refuse les scans presque blancs / sans contraste (souvent pas une photo de voiture)."""
     width, height = image.size
-    if height / max(width, 1) > 1.55:
+    # Une photo de téléphone en portrait va jusqu'à 9:19,5 (≈ 2,17) : seules les bandes extrêmes sont refusées.
+    if height / max(width, 1) > 2.4:
         return True
 
     small = image.resize((96, 96), Image.Resampling.BILINEAR)

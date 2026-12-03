@@ -64,7 +64,7 @@ class Booking
         ?\DateTimeImmutable $createdAt = null,
     ) {
         $this->createdAt = $createdAt ?? new \DateTimeImmutable();
-        $this->paymentReference = 'SIM-'.strtoupper(bin2hex(random_bytes(5)));
+        $this->paymentReference = 'RIH-'.strtoupper(bin2hex(random_bytes(5)));
         $this->reviews = new ArrayCollection();
     }
 

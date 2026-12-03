@@ -63,11 +63,13 @@ final class PagesTest extends WebTestCase
             $crawler->filter('[data-controller="morocco-map"]')->count() + $crawler->filter('.hero-map-empty')->count(),
             'The landing page shows either the mini map or its empty state.'
         );
-        self::assertCount(6, $crawler->filter('#features .feature'));
-        self::assertCount(2, $crawler->filter('#modes .audience'));
+        self::assertCount(3, $crawler->filter('#features .about-values li'));
+        self::assertCount(1, $crawler->filter('#features .about-figure img'));
+        self::assertCount(2, $crawler->filter('#stats .stat-card'));
+        self::assertCount(1, $crawler->filter('#contact a[href^="mailto:"]'));
         self::assertCount(0, $crawler->filter('#how'), 'The "how it works" section was removed.');
-        self::assertGreaterThanOrEqual(2, $crawler->filter('main a[href="/register"]')->count());
-        self::assertGreaterThanOrEqual(2, $crawler->filter('main a[href="/login"]')->count());
+        self::assertGreaterThanOrEqual(1, $crawler->filter('main a[href="/register"]')->count());
+        self::assertGreaterThanOrEqual(1, $crawler->filter('main a[href="/login"]')->count());
 
         $this->assertFullyTranslated($client);
     }

@@ -35,8 +35,9 @@ class VehicleVisionChecker
         string $model,
         string $plate,
     ): VehicleVisionResult {
+        // Mode strict : sans service IA, aucune photo n'est acceptée sans contrôle.
         if ('' === trim($this->serviceUrl)) {
-            return VehicleVisionResult::ok('offline', ['vehicle.ai.offline_warning']);
+            return VehicleVisionResult::reject(['vehicle.ai.service_unavailable'], 'offline');
         }
 
         try {
@@ -57,7 +58,7 @@ class VehicleVisionChecker
         } catch (\Throwable $e) {
             $this->logger->warning('Validation visuelle du véhicule indisponible.', ['reason' => $e->getMessage()]);
 
-            return VehicleVisionResult::ok('offline', ['vehicle.ai.offline_warning']);
+            return VehicleVisionResult::reject(['vehicle.ai.service_unavailable'], 'offline');
         }
 
         $errors = $this->mapCodes($data['errors'] ?? []);
@@ -70,6 +71,11 @@ class VehicleVisionChecker
                 $source,
                 $warnings
             );
+        }
+
+        // Le service a répondu sans modèle IA (repli « rules ») : refus strict.
+        if ('rules' === $source) {
+            return VehicleVisionResult::reject(['vehicle.ai.service_unavailable'], $source, $warnings);
         }
 
         return VehicleVisionResult::ok($source, $warnings);
@@ -106,7 +112,7 @@ class VehicleVisionChecker
             'not_a_car', 'brand_mismatch', 'plate_mismatch', 'rear_not_a_car',
             'front_unreadable', 'rear_unreadable', 'rejected', 'offline_warning',
             'card_unreadable', 'plate_card_mismatch',
-            'plate_unreadable', 'card_plate_unreadable',
+            'plate_unreadable', 'card_plate_unreadable', 'service_unavailable',
         ];
         $mapped = [];
         foreach ($codes as $code) {

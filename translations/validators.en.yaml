@@ -48,6 +48,7 @@ vehicle:
     front_unreadable: The front photo is unreadable or too small. Please resubmit a better image.
     rear_unreadable: The rear photo is unreadable or too small. Please resubmit a better image.
     rejected: The vehicle photos were rejected by the automatic check.
+    service_unavailable: The photo-check service is unavailable. Try again later.
 
 review:
   rating:
